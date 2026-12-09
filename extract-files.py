@@ -86,12 +86,15 @@ blob_fixups: blob_fixups_user_type = {
         .patchelf_version(patchelf_version)
         .replace_needed("libprotobuf-cpp-lite-3.9.1.so", "libprotobuf-cpp-full-3.9.1.so"),
     (
-        "vendor/bin/mnld",
         "vendor/lib64/libaalservice.so",
         "vendor/lib64/libcam.utils.sensorprovider.so",
         "vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so",
     ): blob_fixup()
         .patchelf_version(patchelf_version)
+        .add_needed("android.hardware.sensors@1.0-convert-shared.so"),
+    "vendor/bin/mnld": blob_fixup()
+        .patchelf_version(patchelf_version)
+        .replace_needed("libmnl.so", "libmnl_mtk.so")
         .add_needed("android.hardware.sensors@1.0-convert-shared.so"),
     (
         "vendor/lib64/lib3a.flash.so",
@@ -116,11 +119,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed("libutils.so", "libutils-v32.so")
         .add_needed("android.hardware.camera.device@3.6.so")
         .add_needed("libcamera_metadata_shim.so"),
-    (
-        "vendor/lib64/libmnl.so",
-        "vendor/lib64/mt6893/libmnl.so",
-    ): blob_fixup()
+    "vendor/lib64/libmnl_mtk.so": blob_fixup()
         .patchelf_version(patchelf_version)
+        .fix_soname()
         .add_needed("libcutils.so"),
     "vendor/lib64/librt_extamp_intf.so": blob_fixup()
         .patchelf_version(patchelf_version)

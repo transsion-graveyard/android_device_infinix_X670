@@ -34,6 +34,10 @@ allow hal_power_default sysfs_fbt_cpu:file rw_file_perms;
 allow hal_power_default proc_perfmgr:dir r_dir_perms;
 allow hal_power_default proc_perfmgr:file rw_file_perms;
 
+# Allow libperfmgr read/write MTK cpufreq proc nodes (cpufreq_cci_mode, cpufreq_power_mode)
+allow hal_power_default proc_cpufreq:dir r_dir_perms;
+allow hal_power_default proc_cpufreq:file rw_file_perms;
+
 # Allow libperfmgr to get/set powerhal state property
 set_prop(hal_power_default, vendor_power_prop)
 

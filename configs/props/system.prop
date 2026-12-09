@@ -11,6 +11,7 @@ activity_anim_perf_override=true
 # Audio
 ro.audio.silent=0
 ro.audio.usb.period_us=16000
+ro.config.vc_call_vol_steps=15
 ro.config.vc_call_vol_default=11
 ro.config.media_vol_default=13
 ro.config.alarm_vol_default=13

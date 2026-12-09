@@ -36,3 +36,4 @@ type tneengine_tnek_file, dev_type, mlstrustedobject;
 type sysfs_sfc_thermal_file, fs_type, sysfs_type;
 type sysfs_aichg_file, fs_type, sysfs_type;
 type sysfs_chg_mode_file, fs_type, sysfs_type;
+type audio_vendor_data_file, file_type, data_file_type;

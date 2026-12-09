@@ -16,7 +16,7 @@
 - Proprietary vendor: `vendor/infinix/X670/X670-vendor.mk` (`device.mk:414`), `BoardConfigVendor.mk` (`BoardConfig.mk:201`). Generate via extraction (below).
 - Soong namespaces: `hardware/mediatek`, `hardware/mediatek/libmtkperf_client`, `hardware/google/interfaces`, `hardware/google/pixel` (`device.mk:35-40`).
 - SEPolicy base: `device/mediatek/sepolicy_vndr/SEPolicy.mk` (`BoardConfig.mk:163`).
-- Optional compat: `hardware/lineage/compat/vndk/v32/...` ships only `libhidlbase-v32`/`libutils-v32`; `libbinder-v32` is provided by `hardware/millennium` in the Axion tree — `vendorsetup.sh:54-58` conditionally patches `vndk/` if millennium provides `libbinder-v32.so`.
+- Optional compat: `hardware/lineage/compat/vndk/v32/...` ships only `libhidlbase-v32`/`libutils-v32`, no `libbinder-v32`. `hardware/millennium` ships a byte-identical `libbinder-v32.so` but its namespace is NOT in `PRODUCT_SOONG_NAMESPACES`, so it is invisible to this product ("non-existent modules in PRODUCT_PACKAGES: libbinder-v32") — do not rely on it; see VNDK section.
 - Requires `vendor/infinity/config/BoardConfigReservedSize.mk` when `WITH_GMS != true` (`BoardConfig.mk:117`).
 
 ## Build
@@ -39,7 +39,6 @@ m -j$(nproc)                    # full ROM; output at out/target/product/X670/
 - Idempotent `apply_patch` helper (`vendorsetup.sh:9-32`) — checks `apply --check` and `apply --reverse --check` before applying.
 - `patches/0001-ax_deviceinfo-use-power-profile...` → `axion_sdk` if present (`vendorsetup.sh:35-48`); unshallows shallow clone first.
 - `patches/0001-libfs_avb...fenrir...` + `0002-fastbootd...` → `system/core` (`vendorsetup.sh:51-52`).
-- `patches/0003-vndk-drop-libbinder-v32...` → this repo itself if `hardware/millennium/vndk/v32/.../libbinder-v32.so` exists (`vendorsetup.sh:54-58`).
 - Clones/updates `fuck-bpf` (`https://github.com/ardiandideyashidiq/fuck-bpf`) to top-level `fuck-bpf/` and runs `python3 fuck-bpf/apply.py --mb` (`vendorsetup.sh:60-76`). Requires network; fails silently if offline. Re-run `lunch` after cleaning it.
 
 ## Power / thermal / SurfaceFlinger — hard-won quirks
@@ -60,7 +59,7 @@ m -j$(nproc)                    # full ROM; output at out/target/product/X670/
 - `vendor.powerhal.game` property → `vendor_power_prop` (`property_contexts`), **not** custom `vendor_powerhal_prop`. Needs `set_prop(hal_power_default, vendor_power_prop)`.
 
 ## VNDK / shims
-- `vndk/Android.bp:1` prebuilt: only `libssl-v33` (`v33/arm64/libssl-v33.so`, `check_elf_files: false`, `compile_multilib: "64"`). No local `libbinder-v32`: the library itself is still required (`device.mk` pin + `extract-files.py` rewrites `libbinder.so`→`libbinder-v32.so` for pq/isphal blobs), but in the Axion tree it is provided byte-identical by `hardware/millennium/vndk/`; a local definition collides as a duplicate module. Lineage compat does not ship it.
+- `vndk/Android.bp:1` prebuilts: `libbinder-v32` (`v32/arm64/libbinder-v32.so`) and `libssl-v33` (`v33/arm64/libssl-v33.so`). `check_elf_files: false`, `compile_multilib: "64"`. The local `libbinder-v32` is REQUIRED: `device.mk` pins it and `extract-files.py` rewrites `libbinder.so`→`libbinder-v32.so` for pq/isphal blobs, and no other visible namespace provides it (lineage/compat doesn't ship it; millennium's copy is in a namespace not imported by this product). Dropping the local module = `includes non-existent modules in PRODUCT_PACKAGES: libbinder-v32`. Former `patches/0003…` drop-patch was removed for this reason — do not re-add it.
 - Shims: `libshims/engineering_mode/libjni_shim.c` (`Android.bp`), `libbinder_shim`, `libbase_shim` (`device.mk:245-247`), plus `libprocessgroup_shim`, `libhidlbase_shim`, `libcamera_metadata_shim` injected via `extract-files.py` blob_fixups. Prefer patching `extract-files.py` blob_fixups over hand-editing `vendor/`.
 - `device.mk:248-254` pins `libtinyxml2-v34`, `libbinder-v32`, `libhidlbase-v32`, `libutils-v32` for vendor blobs.
 

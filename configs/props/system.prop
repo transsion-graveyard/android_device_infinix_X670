@@ -124,3 +124,6 @@ mediatek.wlan.ctia=0
 wifi.direct.interface=p2p0
 wifi.interface=wlan0
 wifi.tethering.interface=ap0
+
+# HWUI
+ro.hwui.render_ahead=0

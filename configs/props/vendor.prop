@@ -287,5 +287,4 @@ zygote.critical_window.minute=10
 
 # Performance & SurfaceFlinger tuning
 ro.surface_flinger.use_content_detection_for_refresh_rate=false
-ro.hwui.render_ahead=0
 debug.sf.enable_cached_set_render_scheduling=0

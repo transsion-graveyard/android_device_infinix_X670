@@ -130,3 +130,5 @@ ro.hwui.render_ahead=0
 
 # Camera
 ro.camera.sound.forced=0
+ro.mtk_cam_dualzoom_support=1
+ro.mtk_cam_stereo_camera_support=1

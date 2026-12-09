@@ -115,6 +115,8 @@ on post-fs-data
     chown system system /proc/perfmgr/tchbst/user/usrtch
     chmod 0664 /proc/perfmgr/tchbst/user/usrtch
     # PowerHAL libperfmgr - ensure system HAL can write boost nodes (fixes Permission denied for INTERACTION/LAUNCH)
+    chown system system /proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq
+    chmod 0660 /proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq
     chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_uclamp_min
     chmod 0660 /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_uclamp_min
     chown system system /proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_uclamp_min

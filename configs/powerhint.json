@@ -26,21 +26,6 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
-      "Values": [
-        "2000000",
-        "1800000",
-        "1500000",
-        "1275000",
-        "1075000",
-        "774000",
-        "500000"
-      ],
-      "DefaultIndex": 6,
-      "ResetOnInit": true
-    },
-    {
       "Name": "CPUBigClusterMaxFreq",
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
       "Values": [
@@ -66,18 +51,14 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
+      "Name": "PerfservCpuFreq",
+      "Path": "/proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq",
       "Values": [
-        "2050000",
-        "1860000",
-        "1670000",
-        "1419000",
-        "1169000",
-        "919000",
-        "774000"
+        "1800000 -1 2050000 -1",
+        "1500000 -1 1670000 -1",
+        "-1 -1 -1 -1"
       ],
-      "DefaultIndex": 6,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -442,15 +423,15 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterMinFreq",
+      "Node": "PerfservCpuFreq",
       "Duration": 600,
-      "Value": "1500000"
+      "Value": "1500000 -1 1670000 -1"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterMinFreq",
+      "Node": "DRAMOppMin",
       "Duration": 600,
-      "Value": "1670000"
+      "Value": "1"
     },
     {
       "PowerHint": "INTERACTION",
@@ -504,19 +485,13 @@
       "PowerHint": "INTERACTION",
       "Node": "GPUBlockBoost",
       "Duration": 600,
-      "Value": "50"
+      "Value": "80"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPULittleClusterMinFreq",
+      "Node": "PerfservCpuFreq",
       "Duration": 3000,
-      "Value": "1800000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
-      "Value": "2050000"
+      "Value": "1800000 -1 2050000 -1"
     },
     {
       "PowerHint": "LAUNCH",

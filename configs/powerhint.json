@@ -193,9 +193,11 @@
       "Name": "DRAMOppMin",
       "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
       "Values": [
+        "0",
         "1",
         "-1"
       ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -276,7 +278,7 @@
         "75",
         "50"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -304,7 +306,8 @@
         "0-3",
         "0-7"
       ],
-      "ResetOnInit": false
+      "DefaultIndex": 0,
+      "ResetOnInit": true
     },
     {
       "Name": "TaskTurbo",
@@ -339,11 +342,13 @@
       "Name": "GPUDVFSMargin",
       "Path": "/sys/kernel/ged/hal/timer_base_dvfs_margin",
       "Values": [
+        "798",
         "75",
-        "45",
+        "60",
         "50",
-        "60"
+        "45"
       ],
+      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -355,6 +360,7 @@
         "4",
         "0"
       ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -431,7 +437,7 @@
       "PowerHint": "INTERACTION",
       "Node": "DRAMOppMin",
       "Duration": 600,
-      "Value": "1"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
@@ -503,7 +509,7 @@
       "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
       "Duration": 3000,
-      "Value": "1"
+      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",

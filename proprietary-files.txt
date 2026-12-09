@@ -53,7 +53,12 @@ vendor/lib/hw/sound_trigger.primary.default.so
 vendor/lib/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib/vendor.mediatek.hardware.audio@7.1.so
 
-vendor/lib/libbluetooth_audio_session.so
+# libbluetooth_audio_session.so intentionally NOT extracted: the generated
+# vendor prebuilt (prefer:true, 32-bit) shadows the source module in
+# hardware/interfaces/bluetooth/audio/utils, hiding its exported session/
+# include dir and breaking packages/modules/Bluetooth audio.bluetooth.default
+# (device_port_proxy_hidl.cc: #include "BluetoothAudioSessionControl_2_1.h").
+# Source libbluetooth_audio_session is packaged from device.mk instead.
 vendor/lib/libfsmaudio.so
 vendor/lib/libnbaio_mono.so
 vendor/lib64/hw/audio.primary.mt6781.so

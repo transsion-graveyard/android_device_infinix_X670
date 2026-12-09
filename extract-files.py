@@ -54,10 +54,10 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libbase_shim.so'),    
     'vendor/lib64/hw/fingerprint.default.so': blob_fixup()
         .binary_regex_replace(b'fpsensor_fingerprint', b'fingerprint\x00\x00\x00\x00\x00\x00\x00\x00\x00'),
-    "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
+    "vendor/lib/hw/audio.primary.mt6781.so": blob_fixup()
         .replace_needed("libutils.so", "libutils-v32.so")
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
-        .replace_needed("libalsautils.so", "libalsautils-v32.so"),
+        .replace_needed("libalsautils.so", "libalsautils-mtk.so"),
     "vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc": blob_fixup().regex_replace(
         "on property:vts(.|\n)*", ""
     ),

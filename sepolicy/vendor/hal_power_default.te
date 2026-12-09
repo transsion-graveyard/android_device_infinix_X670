@@ -39,3 +39,6 @@ set_prop(hal_power_default, vendor_power_prop)
 
 # Allow libperfmgr to access panel sysfs
 allow hal_power_default vendor_sysfs_panel:file r_file_perms;
+
+# Allow libperfmgr to monitor CPU perf events
+allow hal_power_default self:perf_event { cpu open read write };

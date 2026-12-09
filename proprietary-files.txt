@@ -722,7 +722,6 @@ vendor/lib64/libst_sr_models.so
 vendor/lib64/lib_sr_indep_ocl.so
 vendor/lib64/libstblur_capture_api.so
 vendor/lib64/libstereoinfoaccessor_vsdof.so
-vendor/lib64/libtranlog.so
 vendor/lib64/libtranssion_beauty.so
 vendor/lib64/libtranssion_bodybeauty.so
 vendor/lib64/libtranssion_cal.so

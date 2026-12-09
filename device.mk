@@ -39,7 +39,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel/pixelstats \
     hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr
+    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/millennium/libtranlog
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31

@@ -1,4 +1,3 @@
-
 cc_prebuilt_library_shared {
     name: "libssl-v33",
     vendor: true,

@@ -3,15 +3,18 @@ From: X670 Maintainer <maintainer@example.com>
 Date: Sun, 02 Aug 2026 00:00:00 +0000
 Subject: [PATCH] vndk: drop device-local libbinder-v32 prebuilt
 
-hardware/lineage/compat also ships a vendor libbinder-v32 prebuilt, so
-defining it here collides with it at build time:
+hardware/millennium also ships a vendor libbinder-v32 prebuilt
+(byte-identical, v32/arm64/libbinder-v32.so), so defining it here
+collides with it at build time:
 
   MODULE.TARGET.SHARED_LIBRARIES.libbinder-v32 already defined by
-  hardware/lineage/compat
+  hardware/millennium
 
 Drop the device-local module; libbinder-v32 is still provided by
-hardware/lineage/compat when present (vendorsetup.sh only applies this
-patch in that case). Keep libssl-v33 as-is.
+hardware/millennium when present (vendorsetup.sh only applies this
+patch in that case). hardware/lineage/compat does NOT ship
+libbinder-v32 (only libhidlbase-v32/libutils-v32 for v32). Keep
+libssl-v33 as-is.
 
 Change-Id: I11111f0b657a47a19f8e07cee31db2fd5f4c5555
 ---

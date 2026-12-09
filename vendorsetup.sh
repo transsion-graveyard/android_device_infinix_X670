@@ -51,8 +51,10 @@ fi
 apply_patch "$d/patches/0001-libfs_avb-Allow-LKs-patched-with-fenrir-to-boot-on-A.patch" "$root/system/core" || true
 apply_patch "$d/patches/0002-fastbootd-Always-return-false-for-GetDeviceLockStatu.patch" "$root/system/core" || true
 
-# ── vndk: drop device-local libbinder-v32 if lineage compat provides it ──
-if [ -f "$root/hardware/lineage/compat/vndk/v32/arm64/libbinder-v32.so" ]; then
+# ── vndk: drop device-local libbinder-v32 if millennium provides it ──
+# hardware/lineage/compat ships only libhidlbase-v32/libutils-v32 (v32);
+# libbinder-v32 comes from hardware/millennium in the Axion tree.
+if [ -f "$root/hardware/millennium/vndk/v32/arm64/libbinder-v32.so" ]; then
     apply_patch "$d/patches/0003-vndk-drop-libbinder-v32-prebuilt.patch" "$d"
 fi
 

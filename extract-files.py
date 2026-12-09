@@ -30,6 +30,7 @@ namespace_imports = [
     "hardware/mediatek",
     "hardware/mediatek/libmtkperf_client",
     "hardware/mediatek/libion_mtk",
+    "hardware/mediatek/libaedv",
     "hardware/millennium/libtranlog",
     "device/infinix/X670",
 ]

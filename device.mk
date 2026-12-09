@@ -166,7 +166,6 @@ PRODUCT_PACKAGES += \
     android.hardware.soundtrigger@2.3-impl
 
 PRODUCT_PACKAGES += \
-    audio.r_submix.default:32 \
     audio.usb.default
 
 TARGET_EXCLUDES_AUDIOFX := true

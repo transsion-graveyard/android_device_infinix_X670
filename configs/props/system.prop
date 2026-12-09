@@ -127,3 +127,6 @@ wifi.tethering.interface=ap0
 
 # HWUI
 ro.hwui.render_ahead=0
+
+# Camera
+ro.camera.sound.forced=0

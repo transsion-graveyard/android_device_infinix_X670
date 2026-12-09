@@ -19,7 +19,6 @@ ro.vendor.mtk.bt_sap_enable=true
 ro.vendor.bt.platform=connac1x
 
 # Camera
-ro.camera.sound.forced=0
 ro.mtk_cam_dualzoom_support=1
 ro.mtk_cam_stereo_camera_support=1
 camera.disable_zsl_mode=1
@@ -235,7 +234,9 @@ ro.surface_flinger.protected_contents=true
 ro.surface_flinger.enable_frame_rate_override=false
 debug.sf.use_phase_offsets_as_durations=1
 debug.sf.cpupolicy.legacy=1
-debug.sf.enable_adpf_cpu_hint=true
+debug.renderengine.backend=skiaglthreaded
+debug.sf.enable_adpf_cpu_hint=false
+debug.sf.enable_layer_caching=true
 debug.sf.enable_gl_backpressure=true
 debug.sf.disable_backpressure=0
 debug.sf.auto_latch_unsignaled=0

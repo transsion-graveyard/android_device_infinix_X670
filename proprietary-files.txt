@@ -872,10 +872,10 @@ vendor/lib64/libwvhidl.so
 # EngineerMode
 system/priv-app/EngineerMode/EngineerMode.apk
 system/lib64/libem_aoltest_jni.so
-system/lib64/libem_audio_jni.so
+system/lib64/libem_audio_jni.so;DISABLE_CHECKELF
 system/lib64/libem_support_jni.so
 system/lib64/libem_wifi_jni.so
-system_ext/lib64/libaudiotoolkit.so
+system_ext/lib64/libaudiotoolkit.so;DISABLE_CHECKELF
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.0.so
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.1.so
 vendor/lib64/vendor.mediatek.hardware.engineermode@1.2.so

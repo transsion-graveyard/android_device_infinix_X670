@@ -117,9 +117,9 @@
     <integer-array name="config_autoBrightnessDisplayValuesNits">
         <item>5</item>
         <item>5</item>
-        <item>5</item>
-        <item>5</item>
-        <item>15</item>
+        <item>22</item>
+        <item>22</item>
+        <item>22</item>
         <item>24</item>
         <item>37</item>
         <item>47</item>
@@ -149,10 +149,10 @@
          The brightness values must be between 0 and 255 and be non-decreasing.
          This must be overridden in platform specific overlays -->
     <array name="config_autoBrightnessLcdBacklightValues">
-        <item>3</item>
-        <item>3</item>
-        <item>3</item>
-        <item>3</item>
+        <item>15</item>
+        <item>15</item>
+        <item>15</item>
+        <item>15</item>
         <item>8</item>
         <item>13</item>
         <item>20</item>

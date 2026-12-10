@@ -8,7 +8,6 @@ ro.vendor.camera_tran_fake_stereo_support   u:object_r:vendor_mtk_camera_prop:s0
 # Display
 
 # MTK legacy
-vendor.mtk.omx.core.log                     u:object_r:vendor_mtk_omx_core_prop:s0
 vendor.debuglog.drv                                u:object_r:vendor_mtk_camera_prop:s0
 vendor.debuglog.drv.                               u:object_r:vendor_mtk_camera_prop:s0
 

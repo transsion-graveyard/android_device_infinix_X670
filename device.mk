@@ -400,9 +400,6 @@ PRODUCT_PACKAGES += \
     libkeystore-engine-wifi-hidl:64
 
 PRODUCT_PACKAGES += \
-    wpa_supplicant.conf
-    
-PRODUCT_PACKAGES += \
     android.hardware.tetheroffload.config@1.0.vendor \
     android.hardware.tetheroffload.control@1.0.vendor \
     android.hardware.tetheroffload.control@1.1.vendor

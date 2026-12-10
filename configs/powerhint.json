@@ -407,7 +407,7 @@
       "Name": "ForegroundCpuset",
       "Path": "/dev/cpuset/foreground/cpus",
       "Values": [
-        "0-7",
+        "0-5",
         "0-3"
       ],
       "ResetOnInit": true,
@@ -421,6 +421,16 @@
         ""
       ],
       "Type": "Property"
+    },
+    {
+      "Name": "ExtLaunchMon",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ext_launch_mon",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
     }
   ],
   "Actions": [
@@ -1004,6 +1014,36 @@
       "Node": "GPUDVFSLoadingStep",
       "Duration": 0,
       "Value": "15"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "ExtLaunchMon",
+      "Duration": 3000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "PerfservCpuFreq",
+      "Duration": 200,
+      "Value": "1800000 -1 1923000 -1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "TABoostPerf",
+      "Duration": 200,
+      "Value": "70"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "FGPreferIdle",
+      "Duration": 200,
+      "Value": "1 1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "DRAMOppMin",
+      "Duration": 200,
+      "Value": "0"
     }
   ]
 }

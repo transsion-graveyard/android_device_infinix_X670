@@ -395,7 +395,7 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     wlan_assistant \
     wpa_supplicant \
-    lib_driver_cmd_mt66xx \
+    lib_driver_cmd_mtk \
     hostapd \
     libkeystore-wifi-hidl:64 \
     libkeystore-engine-wifi-hidl:64

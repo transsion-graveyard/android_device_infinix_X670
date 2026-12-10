@@ -15,9 +15,6 @@ vendor.mtk.omx.core.log                     u:object_r:vendor_mtk_omx_core_prop:
 vendor.debuglog.drv                                u:object_r:vendor_mtk_camera_prop:s0
 vendor.debuglog.drv.                               u:object_r:vendor_mtk_camera_prop:s0
 
-# Dynamic sensor
-vendor.dynamic_sensor.                          u:object_r:vendor_dynamic_sensor_prop:s0
-
 # Fingerprint
 persist.vendor.goodix.dump_data             u:object_r:vendor_fingerprint_prop:s0
 persist.vendor.sys.fp.goodix.spmt.flag      u:object_r:vendor_fingerprint_prop:s0

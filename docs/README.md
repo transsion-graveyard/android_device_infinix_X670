@@ -25,3 +25,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 009 | Hasil Eksperimen Minimal Booting Tree (Batas 8 Service) | Accepted / Verified | [009-minimal-boot-results.md](009-minimal-boot-results.md) |
 | 010 | Barebone Device Tree Pass (`vendor.img` 64 MB) | Accepted / Verified | [010-barebone-tree.md](010-barebone-tree.md) |
 | 011 | Pure 64-bit (`arm64-v8a` only) & `ext4` `vendor.img` | Accepted / Verified | [011-pure-64-bit-ext4-vendor.md](011-pure-64-bit-ext4-vendor.md) |
+| 012 | Audit Trim Pass (Sepolicy, `ueventd.rc`, MEOW/EGL & `mcRegistry`) | Accepted / Verified | [012-audit-trim-pass.md](012-audit-trim-pass.md) |

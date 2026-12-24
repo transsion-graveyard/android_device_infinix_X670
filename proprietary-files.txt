@@ -67,3 +67,6 @@ vendor/bin/mcDriverDaemon
 vendor/etc/init/tee.rc
 vendor/etc/init/trustonic.rc
 vendor/lib64/libMcClient.so
+
+# Ueventd
+vendor/etc/ueventd.rc

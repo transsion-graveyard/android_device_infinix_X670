@@ -30,6 +30,11 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    "vendor/etc/ueventd.rc": blob_fixup()
+        .regex_replace(
+            r"(/dev/mali\s+0666\s+system\s+graphics)",
+            r"\1\n/dev/mali0                0666   system     graphics",
+        ),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
 }  # fmt: skip

@@ -20,8 +20,6 @@ PRODUCT_MANUFACTURER := Infinix
 PRODUCT_BRAND := Infinix
 PRODUCT_MODEL := Infinix X670
 
-PRODUCT_GMS_CLIENTID_BASE := android-transsion
-
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sys_tssi_64_infinix-user 13 TP1A.220624.014 548390 release-key" \
     BuildFingerprint=Infinix/X670-GL/Infinix-X670:13/TP1A.220624.014/240224V556:user/release-keys \
@@ -31,10 +29,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
 WITH_GMS := false
-WITH_GAPPS := false
-
-# Time
-LINEAGE_VERSION_APPEND_TIME_OF_DAY := true
 
 TARGET_BOOT_ANIMATION_RES := 1080
-TARGET_ENABLE_BLUR := false

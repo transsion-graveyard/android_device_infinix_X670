@@ -21,16 +21,21 @@
   `connfem.ko`, menyiapkan direktori data, lalu menjalankan loader/launcher.
   Pakai `libnl` dan `libwifi-system-iface` dari system crDroid 15.
 
-Build source berhasil. Deployed lewat overlay 45 file (termasuk `libnl.so`).
-Setelah reboot, `vendor.wifi_hal_legacy` dan `wlan_assistant` running, service
-`wifi` ditemukan, `vendor.connsys.driver.ready=yes`. Namun belum ada `wlan0`:
-`wmt_launcher` melaporkan `power on 6781 failed` dan HAL gagal menulis
-`/dev/wmtWifi` (`I/O error`). Modul stock di `vendor/lib/modules` dari kernel
-4.19.191 ditolak kernel aktif 4.19.325 (`disagrees about version of symbol
-module_layout`); driver custom juga dibangun built-in (`CONFIG_WLAN_DRV_BUILD_IN=y`).
-Log kernel menunjukkan firmware patch terbaca tetapi kalibrasi WMT gagal (-36).
-Langkah berikutnya: selesaikan inisialisasi WMT/calibration atau sediakan modul
-yang cocok dengan kernel aktif sebelum menguji scan.
+Build source berhasil. Deploy overlay 45 file awal lalu tambahan `fm_cust.cfg`,
+FM patch/coeff, firmware BT/SCP, `libnl.so`, `libssl.so` dan tiga library NDK
+(source dependency). Setelah reboot, `wlan0` terbentuk, WMT power-on berhasil,
+`vendor.wifi_hal_legacy`/`wlan_assistant`/`wpa_supplicant` running dan service
+`wifi` ditemukan. `cmd wifi set-wifi-enabled enabled`, `cmd wifi status`,
+`cmd wifi start-scan`, dan `cmd wifi list-scan-results` berhasil; daftar scan
+berisi jaringan sekitar dengan SSID/BSSID/RSSI. Koneksi WPA, WPS, soft AP dan
+stabilitas belum diuji.
+
+Catatan modul: stock `vendor/lib/modules` dari kernel 4.19.191 tidak cocok
+dengan kernel aktif 4.19.325 (`disagrees about version of symbol module_layout`).
+Custom kernel sudah membangun WLAN/WMT built-in (`CONFIG_WLAN_DRV_BUILD_IN=y`),
+sehingga jangan mengandalkan `insmod` stock. Library NDK (`keystore2`, `keymint`,
+`secureclock`) dan OpenSSL vendor ditambahkan otomatis oleh Soong sebagai
+dependensi source service; verifikasi ada di image setelah clean build.
 
 Uji yang dibuktikan: service `wifi`, modul dan interface wlan0, `cmd wifi
 status`, scan dan hasil scan. Pemicu koneksi nyata, keamanan WPA, dan soft AP

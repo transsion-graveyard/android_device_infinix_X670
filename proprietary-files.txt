@@ -94,6 +94,13 @@ vendor/firmware/soc2_2_ram_wifi_2_1_hdr.bin
 vendor/firmware/soc2_2_ram_wifi_2a_1_hdr.bin
 vendor/firmware/soc2_2_ram_mcu_2_1_hdr.bin
 vendor/firmware/soc2_2_ram_mcu_2a_1_hdr.bin
+vendor/firmware/soc2_2_ram_bt_2_1_hdr.bin
+vendor/firmware/soc2_2_ram_bt_2a_1_hdr.bin
+vendor/firmware/BT_FW.cfg
+vendor/firmware/fm_cust.cfg
+vendor/firmware/mt6631_fm_v1_coeff.bin
+vendor/firmware/mt6631_fm_v1_patch.bin
+vendor/firmware/remoteproc_scp
 vendor/firmware/WMT_SOC.cfg
 vendor/firmware/wifi.cfg
 vendor/lib64/libconnfem.so

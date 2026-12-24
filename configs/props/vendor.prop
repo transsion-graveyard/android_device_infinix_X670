@@ -24,6 +24,3 @@ ro.hardware.kmsetkey=trustonic
 ro.vendor.mtk_trustonic_tee_support=1
 ro.vendor.mtk_tee_gp_support=1
 ro.vendor.keymaster_version=4.1
-
-# Shutdown
-init.userspace_reboot.is_supported=true

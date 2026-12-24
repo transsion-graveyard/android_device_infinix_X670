@@ -23,5 +23,5 @@ Tahap 4 rewrite (2026-12-24).
 
 ## How (Bagaimana)
 1. Pindahkan `*.ko` + `modules.load` dari `vendor/infinix/X670/proprietary/vendor/lib/modules/` ke `device/infinix/X670-kernel/modules/`.
-2. Hapus entri `vendor/lib/modules/*` dari `vendor/infinix/X670/X670-vendor.mk` (atau regenerate dengan `setup-makefiles.py`).
+2. Regenerate `vendor/infinix/X670` dengan **`./extract-files.py /home/ikanbandengultra/Infinix-X670`** (jangan edit vendor tree secara manual).
 3. Verifikasi dengan **`m vendorimage`** (tidak perlu `m bacon`).

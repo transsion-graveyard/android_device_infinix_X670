@@ -39,10 +39,3 @@ prebuilt_etc {
     vendor: true
 }
 
-prebuilt_etc {
-    name: "init.project.rc",
-    src: "etc/init/hw/init.project.rc",
-    sub_dir: "init/hw",
-    vendor: true
-}
-

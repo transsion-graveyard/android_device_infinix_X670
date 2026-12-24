@@ -85,7 +85,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.mt6781.rc \
     init.mt6781.usb.rc \
-    init.project.rc \
     ueventd.mt6781.rc \
     init.recovery.usb.rc \
     fstab.mt6781 \

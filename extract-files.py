@@ -19,6 +19,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     "hardware/mediatek",
+    "hardware/mediatek/libaedv",
     "hardware/mediatek/libmtkperf_client",
     "device/infinix/X670",
 ]

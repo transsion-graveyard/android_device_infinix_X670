@@ -13,9 +13,6 @@ genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:2/block
 # Extcon
 genfscon sysfs /devices/platform/extcon_usb                                                        u:object_r:sysfs_extcon:s0
 
-# OTG
-genfscon sysfs /devices/virtual/otg_ftm/otg_ftm                                                    u:object_r:sysfs_OTG_STATE_file:s0
-
 # GPU
 genfscon sysfs /devices/platform/13000000.mali/dvfs_period                                         u:object_r:vendor_sysfs_mali:s0
 genfscon sysfs /devices/platform/13000000.mali/js_ctx_scheduling_mode                              u:object_r:vendor_sysfs_mali:s0

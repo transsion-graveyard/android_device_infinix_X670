@@ -1,9 +1,6 @@
 # BatteryInfo
 /sys/devices/platform/soc/11017000.i2c/i2c-5/5-006b/power_supply/charger(/.*)?						u:object_r:sysfs_batteryinfo:s0
 
-# Extcon
-/sys/devices/platform/extcon_usb/extcon/extcon0/cable.1/state                           u:object_r:sysfs_OTG_STATE_file:s0
-
 /sys/devices/platform/soc/11017000.i2c/i2c-5/5-0053/power_supply/charger(/.*)?                     u:object_r:sysfs_batteryinfo:s0
 
 # tkv block device
@@ -11,6 +8,3 @@
 
 # Tranfs
 /dev/block/by-name/tranfs                                                                        u:object_r:tranfs_block_device:s0
-
-# USB OTG
-/sys/devices/platform/odm/odm:tran_battery/OTG_CTL                                     u:object_r:sysfs_OTG_CTL_file:s0

@@ -3,5 +3,4 @@ allow init tranfs_block_device:blk_file { read relabelto };
 allow init tranfs_block_device:lnk_file { getattr read relabelto };
 allow init socket_device:sock_file { create write };
 
-get_prop(init, vendor_mtk_service_nvram_restore_prop)
 get_prop(init, vts_status_prop)

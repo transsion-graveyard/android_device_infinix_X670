@@ -11,7 +11,6 @@
 #include <android-base/properties.h>
 #include <android-base/strings.h>
 #include <cutils/uevent.h>
-#include <sys/epoll.h>
 #include <unistd.h>
 
 #include <cstring>

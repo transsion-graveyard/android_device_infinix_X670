@@ -31,8 +31,7 @@ PRODUCT_PACKAGES += \
 # Permissions (core hardware)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
-    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
-    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml
 
 # Audio (minimal AOSP default policy — required so audioserver does not crash)
 $(call soong_config_set,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
@@ -40,12 +39,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@7.0-impl \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service \
-    audio.primary.default \
-    audioclient-types-aidl-cpp.vendor \
-    libaudioroute.vendor \
-    libaudiofoundation.vendor \
-    libprocessgroup.vendor \
-    libunwindstack.vendor
+    audio.primary.default
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \

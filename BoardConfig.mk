@@ -15,15 +15,11 @@ TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a76
 
-# Enable 64-bit for non-zygote.
-ZYGOTE_FORCE_64 := true
-
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := X670
 TARGET_NO_BOOTLOADER := true
 
-# Plaform
-BOARD_HAS_MTK_HARDWARE := true
+# Platform
 TARGET_BOARD_PLATFORM := mt6781
 
 # Boot Image
@@ -129,8 +125,6 @@ VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # VINTF
 DEVICE_MANIFEST_FILE := $(CONFIGS_PATH)/vintf/manifest.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-    hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
 
 # VNDK
 BOARD_VNDK_VERSION := current

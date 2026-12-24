@@ -72,6 +72,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.sensors@2.0-service.multihal
 
+# Wi-Fi
+PRODUCT_PACKAGES += \
+    android.hardware.wifi-service \
+    hostapd \
+    libwifi-hal-wrapper:64 \
+    wpa_supplicant
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek-legacy
@@ -95,6 +102,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.mt6781.rc \
     init.mt6781.usb.rc \
+    init.wifi.rc \
     init.recovery.usb.rc \
     fstab.mt6781 \
     fstab.mt6781.ramdisk

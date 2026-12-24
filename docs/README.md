@@ -36,3 +36,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 020 | Fuel gauge MTK dan kalibrasi NVRAM | Level terverifikasi, kalibrasi tertunda | [020-fuel-gauge.md](020-fuel-gauge.md) |
 | 021 | Validasi fitur X670 terhadap charter LineageOS | Baseline ADB | [021-charter-validation.md](021-charter-validation.md) |
 | 022 | Multi-HAL sensor MT6781 | Enumerasi berhasil; gyro/proximity tertunda | [022-sensors.md](022-sensors.md) |
+| 023 | Wi-Fi MT6631 / MT6781 | Service source aktif; WMT power-on belum | [023-wifi.md](023-wifi.md) |

@@ -32,3 +32,10 @@ prebuilt_etc {
     vendor: true
 }
 
+prebuilt_etc {
+    name: "init.wifi.rc",
+    src: "etc/init/hw/init.wifi.rc",
+    sub_dir: "init/hw",
+    vendor: true
+}
+

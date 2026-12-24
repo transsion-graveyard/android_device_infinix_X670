@@ -1,0 +1,23 @@
+# Minimal Wi-Fi bootstrap for MediaTek MT6781
+
+on post-fs-data
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+    mkdir /data/vendor/macwifi 0771 system wifi
+    mkdir /data/vendor/nvramwifi 0771 system wifi
+
+on boot
+    insmod /vendor/lib/modules/wmt_drv.ko
+    insmod /vendor/lib/modules/connfem.ko
+
+service wmt_loader /vendor/bin/wmt_loader
+    class early_hal
+    user system
+    group system
+    oneshot
+
+service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/firmware/ -o 1
+    class early_hal
+    user system
+    group system

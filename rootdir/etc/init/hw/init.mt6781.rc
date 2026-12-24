@@ -28,6 +28,8 @@ on late-fs
     mount_all --late
 
 on post-fs
+    chown root system /dev/MT_pmic_adc_cali
+    chmod 0660 /dev/MT_pmic_adc_cali
     chmod 0666 /dev/mali0
     chmod 0640 /dev/mtk_mdp
     chown system system /dev/mtk_mdp
@@ -42,6 +44,9 @@ on post-fs-data
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg
+    chown system system /mnt/vendor/nvcfg/fg
+    chown system system /mnt/vendor/nvcfg/fg/old_fg_data
+    chown system system /mnt/vendor/nvcfg/fg/car_tune_value
     chown root system /mnt/vendor/nvdata
     chmod 0771 /mnt/vendor/nvdata
     restorecon_recursive /mnt/vendor/nvdata

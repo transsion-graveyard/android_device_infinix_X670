@@ -33,3 +33,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 017 | Investigasi ADB/`ro.debuggable` crDroid 15, Offline Edit `system.img`, & SELinux Permissive Kernel | Accepted / Verified | [017-crdroid15-adb-debug-and-selinux-permissive.md](017-crdroid15-adb-debug-and-selinux-permissive.md) |
 | 018 | Lineage Lights HAL (`android.hardware.light-service.lineage`) | Accepted / Build Verified | [018-lineage-light.md](018-lineage-light.md) |
 | 019 | Runtime ARM32 untuk daemon vendor, Zygote 64-bit | Belum diuji | [019-native-multilib.md](019-native-multilib.md) |
+| 020 | Fuel gauge MTK dan kalibrasi NVRAM | Belum diuji di perangkat | [020-fuel-gauge.md](020-fuel-gauge.md) |

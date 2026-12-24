@@ -1,3 +1,14 @@
+# Fuel gauge
+vendor/bin/fuelgauged
+vendor/bin/fuelgauged_nvram
+vendor/etc/init/fuelgauged_init.rc
+vendor/etc/init/fuelgauged_nvram_init.rc
+vendor/lib/libfgauge_gm30.so
+vendor/lib/libmtk_drvb.so
+vendor/lib64/libcustom_nvram.so
+vendor/lib64/libnvram.so
+vendor/lib64/libnvram_sec.so
+
 # Gatekeeper
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.trustonic.so
 

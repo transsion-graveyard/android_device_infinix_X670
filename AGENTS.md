@@ -6,7 +6,7 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - **Device:** Infinix X670 (Infinix NOTE 12), SoC **MT6781** (Helio G96), **UFS**, Virtual A/B, shipping API level **31**.
 - **Target ROM / Android:** crDroid 15 / LineageOS 22.2 (**Android 15**, `TARGET_RELEASE=bp1a`).
 - **Build flavor:** **Vanilla** (default di crDroid 15; `WITH_GMS` hanya dicek untuk `true`, sehingga `WITH_GMS`/`WITH_GAPPS`/`PRODUCT_BUILD_PROP_OVERRIDES` sudah dihapus dari `lineage_X670.mk`).
-- **Filesystem:** Semua partisi dinamis (`system`, `system_ext`, `product`, `vendor`) saat ini memakai **`ext4`** di `BoardConfig.mk` (memudahkan `adb root && adb remount` / edit offline). `rootdir/etc/fstab.mt6781` mendukung keduanya (`erofs` dan `ext4`).
+- **Filesystem:** Semua partisi dinamis (`system`, `system_ext`, `product`, `vendor`) saat ini memakai **`erofs`** di `BoardConfig.mk` (hemat ruang & flash cepat). `rootdir/etc/fstab.mt6781` mendukung keduanya (`erofs` dan `ext4`).
 - **Tujuan branch saat ini:** **Ultra-minimal barebone booting tree** (`sys.boot_completed=1`, SELinux `Enforcing`, 0 crash) — bukan menjaga semua fitur hardware tetap aktif.
   - Ukuran `vendor.img` (`erofs`) berhasil dipangkas dari **551 MB → 61 MB** (~88.5% lebih kecil; flash via `fastbootd` ~2 detik).
   - Detail lengkap hasil uji empiris: `docs/009-minimal-boot-results.md` & `docs/010-barebone-tree.md`.

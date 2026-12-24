@@ -15,6 +15,17 @@ TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a76
 
+# Native ARM32 runtime for stock vendor daemons
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv8-a
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+
+# Build both server variants for zygote-based selection
+TARGET_DYNAMIC_64_32_MEDIASERVER := true
+TARGET_DYNAMIC_64_32_DRMSERVER := true
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := X670
 TARGET_NO_BOOTLOADER := true

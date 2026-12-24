@@ -30,8 +30,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     ProductModel=$(PRODUCT_SYSTEM_DEVICE) \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
-WITH_GMS := true
-WITH_GAPPS := true
+WITH_GMS := false
+WITH_GAPPS := false
 
 # Time
 LINEAGE_VERSION_APPEND_TIME_OF_DAY := true

@@ -19,3 +19,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 003 | Evaluasi & Pembersihan Overlay | Accepted / Removed | [003-overlay-cleanup-plan.md](003-overlay-cleanup-plan.md) |
 | 004 | Trim Down Device Tree (`P661N/minimal` ref) | Accepted | [004-trim-down.md](004-trim-down.md) |
 | 005 | Migrasi Modul Kernel ke `BOARD_VENDOR_KERNEL_MODULES` | In Progress | [005-vendor-kernel-modules.md](005-vendor-kernel-modules.md) |
+| 006 | Build Vanilla (Tanpa GMS/GApps) | Accepted | [006-vanilla-build.md](006-vanilla-build.md) |

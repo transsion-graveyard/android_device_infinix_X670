@@ -10,6 +10,6 @@
   `BoardConfig.mk` menetapkan `ZYGOTE_FORCE_64 := true`, target ARM32
   (`armv8-2a`, `cortex-a55`) dan kedua varian mediaserver/drmserver.
 
-Belum diuji. Setelah build, cek `ro.zygote=zygote64`, `/system/bin/linker`
-dan dependensi ELF32 dari namespace vendor. Integrasi `fuelgauged` terpisah;
-validasi kapasitas kernel dan `dumpsys battery` setelah daemon berjalan.
+Build `64f9352` menghasilkan `ro.zygote=zygote64`, ABI vendor `arm64-v8a`
+dan symlink `system/bin/linker` ke `/apex/com.android.runtime/bin/linker`.
+Uji runtime tetap perlu memastikan linker di dalam APEX dapat memuat ELF32.

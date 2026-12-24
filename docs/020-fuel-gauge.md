@@ -18,7 +18,11 @@ Build pertama gagal di `check_elf_files` karena `libnvram.so` mengimpor
 extract-utils. `hardware/lineage/compat/libbase/strings.cpp` menyediakan
 overload itu dan meneruskan ke `Trim(std::string_view)`. Pertahankan cek ELF.
 
-Setelah build, cek linker dan library ARM32, status daemon, log linker dan AVC.
+Build `64f9352`: `m systemimage vendorimage systemextimage productimage`
+berhasil setelah regen. Sembilan file stock dan shim ada di staging vendor.
+`readelf` membuktikan `DT_NEEDED` baru dan ekspor `Trim` pada shim ARM64.
+
+Setelah flash, cek linker dan library ARM32, status daemon, log linker dan AVC.
 Bandingkan `/sys/class/power_supply/battery/capacity` dengan `dumpsys battery`
 saat charger terpasang dan dilepas. Pastikan keduanya berubah konsisten di
 rentang 0–100. Helper oneshot boleh berhenti setelah sukses.

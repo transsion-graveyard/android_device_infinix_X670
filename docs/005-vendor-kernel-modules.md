@@ -1,6 +1,6 @@
 # 005 — Migrasi Modul Kernel ke `BOARD_VENDOR_KERNEL_MODULES`
 
-**Status:** In Progress (lokal selesai; menunggu `task-190` selesai untuk pindah file di server)
+**Status:** Accepted / Verified (`m vendorimage` & `m bacon` lulus tanpa `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES`)
 
 ## What (Apa)
 Memindahkan 16 modul kernel `*.ko` dan `modules.load` dari `vendor/infinix/X670` (`PRODUCT_COPY_FILES`) ke `device/infinix/X670-kernel/modules/` menggunakan `BOARD_VENDOR_KERNEL_MODULES`, serta menghapus `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true` dari `BoardConfig.mk`.

@@ -1,6 +1,3 @@
-# Display configs
-vendor/etc/AbnormalDisplayLog_dynamic.xml
-
 # Gatekeeper
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.trustonic.so
 vendor/lib64/hw/libSoftGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.default.so

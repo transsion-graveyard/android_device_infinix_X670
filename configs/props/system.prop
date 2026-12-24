@@ -1,7 +1,0 @@
-# Minimal system properties for Infinix X670 (MT6781)
-ro.product.marketname=Infinix NOTE 12
-
-# Display
-ro.opengles.version=196610
-ro.sf.blurs_are_expensive=1
-ro.surface_flinger.supports_background_blur=0

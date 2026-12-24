@@ -294,17 +294,6 @@ PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 # AudioFX
 TARGET_EXCLUDES_AUDIOFX := true
 
-# Overlays (temporarily disabled for cleanup experiment — see docs/003-overlay-cleanup-plan.md)
-# PRODUCT_ENFORCE_RRO_TARGETS := *
-#
-# PRODUCT_PACKAGES += \
-#     FrameworksResTarget \
-#     SettingsResTarget \
-#     SettingsProviderResTarget \
-#     SystemUIResTarget \
-#     TetheringConfigTarget \
-#     WifiResTarget
-
 # Power
 PRODUCT_PACKAGES += \
     android.hardware.power@1.3.vendor \

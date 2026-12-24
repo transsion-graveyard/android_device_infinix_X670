@@ -29,3 +29,5 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 013 | Trim Lanjutan (`init.mt6781.usb.rc`, `init.mt6781.rc`, `device.mk`) | Accepted / Verified | [013-usb-rc-and-device-mk-trim.md](013-usb-rc-and-device-mk-trim.md) |
 | 014 | PoC Source-Built AIDL `IUsb` v3 (`extcon` Backend) | Accepted / Verified (PoC) | [014-aidl-usb-extcon-poc.md](014-aidl-usb-extcon-poc.md) |
 | 015 | Second-Pass Barebone Trim | Accepted | [015-second-pass-trim.md](015-second-pass-trim.md) |
+| 016 | Migrasi `erofs`, Stock `ueventd.rc`, VINTF/OTA `m bacon`, & Fix MDP Wallpaper | Accepted / Verified | [016-erofs-vintf-bacon-and-mdp-fix.md](016-erofs-vintf-bacon-and-mdp-fix.md) |
+| 017 | Investigasi ADB/`ro.debuggable` crDroid 15, Offline Edit `system.img`, & SELinux Permissive Kernel | Accepted / Verified | [017-crdroid15-adb-debug-and-selinux-permissive.md](017-crdroid15-adb-debug-and-selinux-permissive.md) |

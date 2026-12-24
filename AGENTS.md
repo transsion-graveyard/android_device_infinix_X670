@@ -3,7 +3,7 @@
 Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_infinix_X670`.
 
 ## Device & Target Baseline
-- **Device:** Infinix X670 (Infinix NOTE 12), SoC **MT6781** (Helio G96), **eMMC**, Virtual A/B, shipping API level **31**.
+- **Device:** Infinix X670 (Infinix NOTE 12), SoC **MT6781** (Helio G96), **UFS**, Virtual A/B, shipping API level **31**.
 - **Target ROM / Android:** crDroid 15 / LineageOS 22.2 (**Android 15**, `TARGET_RELEASE=bp1a`).
 - **Build flavor:** **Vanilla** (`WITH_GMS := false`, `WITH_GAPPS := false` di `lineage_X670.mk`).
   - Saat `WITH_GMS` bukan `true`, partisi SSI (`product`, `system`, `system_ext`) otomatis memakai `ext4` dan menyertakan `BoardConfigReservedSize.mk`; `vendor` tetap `erofs`.

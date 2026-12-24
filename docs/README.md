@@ -3,7 +3,7 @@
 Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tree **Infinix X670 (NOTE 12 / MT6781 / Helio G96)** dari awal dengan format **5W+1H** (What, Why, Who, When, Where, How).
 
 ## Konteks Dasar
-- **Device:** Infinix X670 (`MT6781`, eMMC, Virtual A/B, shipping API 31)
+- **Device:** Infinix X670 (`MT6781`, UFS, Virtual A/B, shipping API 31)
 - **Target ROM / Android:** LineageOS 22.2 (Android 15)
 - **Source of Truth (Firmware Dump):** `/home/rd/Projects/android/kernel/x670/Infinix-Note-12-X670-13-11`
   - System fingerprint: `Infinix/TSSI/FULL-64:13/TP1A.220624.014/240224V142:user/release-keys` (Android 13 / SDK 33)

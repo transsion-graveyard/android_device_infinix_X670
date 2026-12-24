@@ -40,7 +40,7 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
   7. `android.hardware.memtrack-service.mediatek`
   8. `android.hardware.usb-service.mediatek-legacy` (source-built AIDL `IUsb` v3 di `aidl/usb/`, menggantikan prebuilt `usb@1.2-service-mediatekv2` + `libbase_shim`; memakai `extcon0/state` + `mt_usb/usb_role/mt_usb-role-switch/role`, bukan `/sys/class/typec/` yang tidak ada di MT6781).
 - **USB Gadget (`init.mt6781.usb.rc`):** Dipangkas 922 → 102 baris. **Jangan** memakai syarat `vendor.usb.ffs.{mtp,ptp}.ready=1` di trigger `mtp`/`ptp` (property legacy MTK itu tidak diset di Android 15 sehingga `idProduct` nyangkut di mode sebelumnya). 4/4 mode terverifikasi end-to-end (`ptp 0e8d:200c`, `rndis 0e8d:2005`, `mtp 0e8d:201d`, `adb 0e8d:201c`). Untuk `dumpsys usb` / `UsbService`, `android.hardware.usb.{host,accessory}.xml` harus ada di `device.mk`.
-- **Backlight / Panel AMOLED (tanpa `light-service.lineage`):** Menulis `/sys/class/leds/lcd-backlight/brightness` saat layar `OFF` tidak memicu `tianma_setbacklight_cmdq`. Toggle `0 → 255` saat layar `ON` (`state ON`). `ro.hardware.egl=mali` (tanpa `libGLES_meow.so`/`libMEOW_*`/`egl.cfg`) terbukti merender lockscreen dengan `GLES: ARM, Mali-G57 MC2, OpenGL ES 3.2`.
+- **Backlight / Panel AMOLED & Lights HAL:** `android.hardware.light-service.lineage` sudah masuk `PRODUCT_PACKAGES` (`device.mk`, docs/018). Tidak perlu entri `file_contexts`/`manifest.xml` tambahan: label `hal_light_default_exec` sudah ada di `device/lineage/sepolicy/common/vendor/file_contexts`, dan VINTF fragment AIDL `android.hardware.light` v2 (`ILights/default`) otomatis terpasang dari modul. Service rc Lineage melakukan `chown system system` `/sys/class/leds/lcd-backlight/{brightness,max_brightness}` saat `early-boot`; `lcd-backlight` sudah dikenali `kLedBacklightDevices` sehingga tidak butuh soong config `lineagelight`. Hardware note: menulis `/sys/class/leds/lcd-backlight/brightness` saat layar `OFF` tidak memicu `tianma_setbacklight_cmdq`; toggle `0 → 255` saat layar `ON` (`state ON`). `ro.hardware.egl=mali` (tanpa `libGLES_meow.so`/`libMEOW_*`/`egl.cfg`) terbukti merender lockscreen dengan `GLES: ARM, Mali-G57 MC2, OpenGL ES 3.2`.
 - **Lantai minimum `proprietary-files.txt` (69 baris):** Hanya `gralloc.default.so` yang punya padanan AOSP (risiko tinggi karena ION/metadata MTK). Mali GPU, HWC/PQ/MMS (tidak ada source di `hardware/mediatek/`/`vendor/mediatek/`), dan Trustonic TEE wajib prebuilt.
 - **Shim:** Hanya tersisa 1 shim (`libprocessgroup_shim.so` untuk `hwcomposer.mt6781.so`). `libbase_shim` sudah dihapus bersamaan dengan `usb@1.2`.
 - **Stock `vendor/etc/ueventd.rc`:** `rootdir/etc/ueventd.mt6781.rc` sudah dihapus; `vendor/etc/ueventd.rc` stock di-copy langsung lewat `proprietary-files.txt` tanpa `blob_fixup` (node hardware tak terpakai bersifat harmless). Stock Infinix X670 sendiri mengatur `/dev/mali0` via `chmod 666 /dev/mali0` di `init.mt6781.rc`, bukan di `ueventd.rc`.
@@ -64,7 +64,7 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - **Recovery USB:** `rootdir/etc/init.recovery.usb.rc` (`setprop sys.usb.configfs 1`) **WAJIB dipertahankan** karena `bootable/recovery/etc/init.rc:13` menset default `sys.usb.configfs 0`.
 - **Storage:** `emulated_storage.mk` **WAJIB dipertahankan** (mengatur `projid`, `casefold`, `sdcardfs=0` untuk F2FS `/data/media`).
 - **Hapus service dari VINTF:** Jangan pernah menghapus entri `<hal>` dari `manifest.xml` tanpa menghapus binary + `.rc`-nya dari `vendor.img` — jika masih ada (contoh: `mtk_secure_element_hal_service`), proses akan gagal register 4× sebelum `boot_completed` dan menggagalkan boot.
-- **SELinux contexts:** Setiap kali menghapus file `.te` di `sepolicy/vendor/`, bersihkan juga entri yang menggantung di `sepolicy/vendor/file_contexts` & `hwservice_contexts` (contoh sebelumnya: `trancamserver_exec`).
+- **SELinux contexts:** Setiap kali menghapus file `.te` di `sepolicy/vendor/`, bersihkan juga entri yang menggantung di `sepolicy/vendor/file_contexts` & `hwservice_contexts` (contoh sebelumnya: `trancamserver_exec`). **Sebelum menambah `file_contexts` untuk HAL Lineage**, cek dulu `device/lineage/sepolicy/common/vendor/file_contexts` — binary seperti `light-service.lineage`, camera provider, fingerprint, health, IR, LiveDisplay sudah dilabel di sana; entri duplikat (walau beda spasi) menggagalkan build dengan `Multiple same specifications for ...`.
 - **GPU node `/dev/mali0`:** `ueventd.mt6781.rc` harus memiliki `/dev/mali0 0666 system graphics` (bukan hanya `/dev/mali`), dan `init.mt6781.rc` memiliki `chmod 0666 /dev/mali0` di `on post-fs`. Tanpa ini `surfaceflinger` crash (`uku_open: failed to open device file /dev/mali0`).
 - **Struktur ramping saat ini:**
   - `configs/` hanya berisi: `props/vendor.prop`, `vintf/manifest.xml`, `vintf/framework_compatibility_matrix.xml` (`props/system.prop` sudah dihapus).
@@ -81,9 +81,9 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - **SSH:** `ssh ikanbandengultra@kitkat.serverhive.in -p 5156`
 - **ROM root:** `/home/ikanbandengultra/crdroid/`
 - **Aturan build:**
+  - Lunch combo yang valid di tree ini: `source build/envsetup.sh && lunch lineage_X670-bp1a-userdebug` (format 3 bagian `<product>-<release>-<variant>`; `lineage_X670-userdebug` ditolak). Jangan pipe `lunch` agar `TARGET_RELEASE=bp1a` tidak hilang.
   - Gunakan **`m installclean`** (JANGAN full clean build kecuali diminta eksplisit).
   - Selalu gunakan **`set -eo pipefail`** agar kegagalan `ninja` tidak tertutup oleh `tee`.
-  - **JANGAN pipe `lunch`** (hindari `lunch ... | tee`), karena subshell menghilangkan `TARGET_RELEASE=bp1a`.
   - Jika build sebelumnya terputus/cancel dan muncul timeout `out/.lock`, cek proses `soong_ui`/`ninja` milik `ikanbandengultra` yang masih nyangkut sebelum rebuild.
   - Build hanya partisi yang berubah untuk iterasi cepat:
     - `vendor.prop`, `manifest.xml`, `init/*.rc`, `ueventd`, `sepolicy/vendor/`, `BOARD_VENDOR_KERNEL_MODULES` → `m vendorimage`
@@ -91,7 +91,7 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
     - `sepolicy/private/` → `m systemextimage`
     - `fstab.mt6781`, `init.recovery.usb.rc`, kernel/DTB → `m bootimage` (`BOARD_USES_RECOVERY_AS_BOOT := true`)
     - Lintas partisi / rilis OTA zip → `m bacon`
-  - Sync commit lokal ke server dengan `git format-patch --stdout <base>..HEAD | ssh ... 'git -C /home/ikanbandengultra/crdroid/device/infinix/X670 am --3way'`. Jika `git am` gagal pada penghapusan file, fallback dengan `rsync -az --delete --exclude='.git' --exclude='__pycache__'`.
+  - Sync commit lokal ke server dengan `git format-patch --stdout <base>..HEAD | ssh ... 'git -C /home/ikanbandengultra/crdroid/device/infinix/X670 am --3way'`. Jika `git am` gagal pada penghapusan file, fallback dengan `rsync -az --delete --exclude='.git' --exclude='__pycache__'`. Untuk iterasi cepat saat server masih di branch `crdroid15` dirty, sync file spesifik dengan `rsync -azR device.mk sepolicy/vendor/file_contexts ...:/home/ikanbandengultra/crdroid/device/infinix/X670/` (selalu pakai `-R` bila >1 file; tanpa `-R` rsync menaruh file di root tujuan).
 
 ## Eksperimen Minimization (Hemat Bandwidth)
 - Gunakan image baseline lokal di `/home/rd/Projects/android/custom-rom/x670/imgs/` (`vendor.img`, `system_ext.img`, `product.img`).

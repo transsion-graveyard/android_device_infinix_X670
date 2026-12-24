@@ -31,3 +31,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 015 | Second-Pass Barebone Trim | Accepted | [015-second-pass-trim.md](015-second-pass-trim.md) |
 | 016 | Migrasi `erofs`, Stock `ueventd.rc`, VINTF/OTA `m bacon`, & Fix MDP Wallpaper | Accepted / Verified | [016-erofs-vintf-bacon-and-mdp-fix.md](016-erofs-vintf-bacon-and-mdp-fix.md) |
 | 017 | Investigasi ADB/`ro.debuggable` crDroid 15, Offline Edit `system.img`, & SELinux Permissive Kernel | Accepted / Verified | [017-crdroid15-adb-debug-and-selinux-permissive.md](017-crdroid15-adb-debug-and-selinux-permissive.md) |
+| 018 | Lineage Lights HAL (`android.hardware.light-service.lineage`) | Accepted / Build Verified | [018-lineage-light.md](018-lineage-light.md) |

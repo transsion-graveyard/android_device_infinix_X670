@@ -48,7 +48,7 @@ lib_fixups: lib_fixups_user_type = {
 
 
 blob_fixups: blob_fixups_user_type = {
-    ('vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2', 'vendor/lib64/libgoodixhwfingerprint.so', 'vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron', 'vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so'): blob_fixup()
+    ('vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2', 'vendor/lib64/libgoodixhwfingerprint.so', 'vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron', 'vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so', 'vendor/lib64/libtflite_mtk.so'): blob_fixup()
         .add_needed('libbase_shim.so'),    
     'vendor/lib64/hw/fingerprint.default.so': blob_fixup()
         .binary_regex_replace(b'fpsensor_fingerprint', b'fingerprint\x00\x00\x00\x00\x00\x00\x00\x00\x00'),
@@ -112,21 +112,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed("libutils.so", "libutils-v32.so")
         .add_needed("android.hardware.camera.device@3.6.so")
         .add_needed("libcamera_metadata_shim.so"),
-    (
-        "vendor/lib64/libmnl.so",
-        "vendor/lib64/mt6893/libmnl.so",
-    ): blob_fixup()
+    "vendor/lib64/libmnl.so": blob_fixup()
         .patchelf_version(patchelf_version)
         .add_needed("libcutils.so"),
-    "vendor/lib64/librt_extamp_intf.so": blob_fixup(),
-    (
-        "vendor/lib/libnvram.so",
-        "vendor/lib64/libnvram.so",
-        "vendor/lib64/libsysenv.so",
-        "vendor/lib64/libtflite_mtk.so",
-        "vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron",
-    ): blob_fixup()
-        .add_needed('libbase_shim.so'),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed('libprocessgroup_shim.so'),
     "vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal@1.0-impl.so": blob_fixup()

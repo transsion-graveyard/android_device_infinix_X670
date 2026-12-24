@@ -1,11 +1,11 @@
-# Unpinned blobs from X6812B-H6912KL-R-OP-241128V1218
+# Unpinned blobs from Infinix/X670-GL/Infinix-X670:12/SP1A.210812.016/240224V150:user/release-keys
 
 gz.img;AB
 lk.img;AB
 logo.bin:logo.img;AB
 md1img.img;AB
 pi_img.img;AB
-preloader_x6812_h6912.bin:preloader_raw.img;AB
+preloader_x670_h814.bin:preloader_raw.img;AB
 scp.img;AB
 spmfw.img;AB
 sspm.img;AB

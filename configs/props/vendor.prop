@@ -20,7 +20,6 @@ ro.surface_flinger.protected_contents=true
 
 # TEE / Keymaster / Gatekeeper
 ro.hardware.gatekeeper=trustonic
-ro.hardware.kmsetkey=trustonic
 ro.vendor.mtk_trustonic_tee_support=1
 ro.vendor.mtk_tee_gp_support=1
 ro.vendor.keymaster_version=4.1

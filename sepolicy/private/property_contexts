@@ -1,6 +1,3 @@
-# Fingerprint
-gf.debug.                                   u:object_r:vendor_gf_debug_prop:s0
-
 # Hardware
 ro.hardware.chipname                        u:object_r:exported_default_prop:s0
 

@@ -5,10 +5,6 @@ genfscon sysfs /devices/platform/mt_charger/power_supply/ac                     
 genfscon sysfs /devices/platform/mt_charger/power_supply/usb                                        u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/mt_charger/power_supply/charger                                    u:object_r:sysfs_batteryinfo:s0
 
-# AI Charging (Transsion bypass)
-genfscon sysfs /devices/platform/charger/tran_aichg_bigdata                                         u:object_r:sysfs_aichg_file:s0
-genfscon sysfs /devices/platform/charger/tran_aichg_disable_charger                                 u:object_r:sysfs_aichg_file:s0
-
 # Devices (UFS block)
 genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:0/block/sda/queue         u:object_r:sysfs_devices_block:s0
 genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:1/block/sdb/queue         u:object_r:sysfs_devices_block:s0
@@ -17,16 +13,8 @@ genfscon sysfs /devices/platform/11270000.ufshci/host0/target0:0:0/0:0:0:2/block
 # Extcon
 genfscon sysfs /devices/platform/extcon_usb                                                        u:object_r:sysfs_extcon:s0
 
-# Fingerprint
-genfscon sysfs /devices/platform/fingerprint                                                       u:object_r:vendor_sysfs_fingerprint:s0
-genfscon sysfs /devices/platform/odm/odm:fingerprint                                               u:object_r:vendor_sysfs_fingerprint:s0
-
 # OTG
 genfscon sysfs /devices/virtual/otg_ftm/otg_ftm                                                    u:object_r:sysfs_OTG_STATE_file:s0
-
-# Gesture
-genfscon proc /gesture_function                                                                    u:object_r:proc_gesture_function:s0
-genfscon proc /gesture_state                                                                       u:object_r:proc_gesture_state:s0
 
 # GPU
 genfscon sysfs /devices/platform/13000000.mali/dvfs_period                                         u:object_r:vendor_sysfs_mali:s0
@@ -49,7 +37,3 @@ genfscon sysfs /devices/platform/mt_charger/wakeup                              
 # Memory
 genfscon proc /sys/vm/lowmem_reserve_ratio                                                         u:object_r:proc_watermark_boost_factor:s0
 genfscon proc /sys/vm/min_free_kbytes                                                              u:object_r:proc_watermark_boost_factor:s0
-
-# Torch
-genfscon sysfs /devices/virtual/sub_torch/sub_torch/sub_torch_level                                u:object_r:sysfs_sub_torch_file:s0
-genfscon sysfs /devices/virtual/torch/torch/torch_level                                            u:object_r:sysfs_torch_file:s0

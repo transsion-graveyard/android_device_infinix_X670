@@ -11,7 +11,7 @@ ro.vendor.mtk_f2fs_enable=1
 ro.vendor.mtk_ufs_support=1
 
 # Display / Graphics
-ro.hardware.egl=meow
+ro.hardware.egl=mali
 ro.hardware.hwcomposer=mtk_common
 ro.hardware.vulkan=mali
 ro.vendor.composer_version=2.3

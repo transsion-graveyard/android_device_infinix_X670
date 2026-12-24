@@ -83,6 +83,9 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES` sudah dihapus — jangan ditambahkan kembali.
 
 ## Remote Build Server Workflow
+- **MCP lokal:** `/home/rd/Projects/ai/aosp/android-rom-mcp/.venv/bin/android-rom-mcp`. Jika sesi lama belum menampilkan tool baru, sambungkan ulang atau gunakan klien stdio pada entry point itu. `ROM_MCP_RELOAD=1` memuat perubahan implementasi sinkron tertentu; perubahan skema perlu reconnect. Jalankan sebagai `rd`, `ROM_MCP_ADB=1` memakai key pengguna. Jangan cetak key atau serial.
+- **Hemat konteks dan bandwidth:** gunakan `adb_rom_probe` (`boot`, `battery`, `sensors`) dan `adb_logcat(subsystem=...)` lalu `logcat_close`. `elf_dependency_tree` memisahkan `wrong_abi`, `missing` dan `dlopen_candidates`; `patch_resolve_elf` hanya membuat draf bila bukti cocok. Untuk build gunakan `rom_sync_input`, `rom_build`, `rom_fetch` dengan profil tepercaya sesuai `docs/setup.md` di repo MCP. Simpan log penuh di server, tampilkan error pertama dan bukti verifikasi singkat.
+- **Deploy:** hanya untuk sesi yang diizinkan, set `ROM_MCP_DEPLOY=X670`. Gunakan `adb_vendor_push` untuk file baru di overlay atau bind file lama jika linker, VINTF, init dan policy sudah cocok. Perubahan runtime APEX perlu image. Verifikasi `device_backup_logical` dan SHA-256 sebelum `device_fastbootd`; cocokkan produk, slot, userspace, unlocked dan snapshot. Tanpa sideload, wipe, atau pindah slot. Jangan reboot setelah flash parsial.
 - **SSH:** `ssh ikanbandengultra@kitkat.serverhive.in -p 5156`
 - **ROM root:** `/home/ikanbandengultra/crdroid/`
 - **Aturan build:**

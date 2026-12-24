@@ -1,12 +1,5 @@
-# infinity props
+# Market name
 ro.product.marketname=Infinix NOTE 12
-ro.infinity.soc=Mediatek Helio G96
-ro.infinity.camera=50MP + 16MP
-
-# lunaris
-ro.lunaris.maintainer=R
-
-activity_anim_perf_override=true
 
 # Audio
 ro.audio.silent=0
@@ -43,9 +36,6 @@ ro.vendor.mtk_fast_charging_support=1
 
 # Cached app compaction
 persist.device_config.activity_manager.use_compaction=true
-
-# Dalvik
-dalvik.vm.dex2oat64.enabled=true
 
 # Dex / Dalvik
 dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5
@@ -113,7 +103,6 @@ ro.kom_telephony_support=0
 
 # Radio
 persist.sys.radio.force_lte_ca=true
-ro.vendor.mtk_telephony_add_on_policy=0
 vendor.rild.libargs=-d /dev/ttyC0
 vendor.rild.libpath=mtk-ril.so
 

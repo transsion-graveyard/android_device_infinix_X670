@@ -36,38 +36,5 @@ WITH_GAPPS := true
 # Time
 LINEAGE_VERSION_APPEND_TIME_OF_DAY := true
 
-PERF_ANIM_OVERRIDE := true
-
-# AxionOS
-
-# Define rear camera specs (multiple sensors supported)
-AXION_CAMERA_REAR_INFO := 50  # Example: 50MP + 48MP
-
-# Define front camera specs
-AXION_CAMERA_FRONT_INFO := 16  # Example: 42MP
-
-# Maintainer name (use "_" for spaces, e.g., "rmp_22" → "rmp 22" in UI)
-AXION_MAINTAINER := R
-
-# Processor name (use "_" for spaces)
-AXION_PROCESSOR := Mediatek_Helio_G96
-
-# AXION_DEBUGGING_ENABLED := true
-
-TARGET_INCLUDES_LOS_PREBUILTS := true
-
-# Maintainer Name
-INFINITY_MAINTAINER := "R"
-
-SURFACE_FLINGER_BOOST := true
 TARGET_BOOT_ANIMATION_RES := 1080
-
-$(call soong_config_set,surfaceflinger,frame_rate_category_high,60)
-$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
-
 TARGET_ENABLE_BLUR := false
-# TARGET_INCLUDE_AXFX := true
-
-# PRODUCT_PRODUCT_PROPERTIES += persist.sys.ax_debug_enabled=1
-
-TARGET_NEEDS_VULKAN_MEDIA_FIX := true

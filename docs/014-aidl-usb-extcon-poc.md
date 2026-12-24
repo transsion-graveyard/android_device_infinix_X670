@@ -38,6 +38,11 @@ Dikerjakan dan diverifikasi langsung oleh agen utama atas permintaan pengguna ("
    - Node `/sys/devices/platform/mt_usb/{portmode,usb_role/mt_usb-role-switch/role}` berpemilik `system:system` (`0664`).
    - **0 SELinux denial** dari `mtk_hal_usb`.
 
+## Verifikasi `UsbService` Penuh (`android.hardware.usb.{host,accessory}.xml`)
+Kedua permission XML ditambahkan ke `device.mk` dan diuji offline pada `vendor_aidl_usb_test.img` (96 MB `ext4`). Hasil `dumpsys usb` di perangkat (`Enforcing`, `BOOT_OK=1` pada 140s, **0 crash**):
+- `feature:android.hardware.usb.accessory` & `feature:android.hardware.usb.host` aktif.
+- `device_manager`: `current_functions_applied=true`, `connected=true`, `configured=true`, `sink_power=true`, `kernel_state=CONFIGURED`.
+- `port_manager`: `usb_hal_version=20` (AIDL `IUsb` v3), `id=port0`, `supported_modes=dual`, `connected=true`, `current_mode=ufp`, `power_role=sink`, `data_role=device`, `can_change_mode=true`, `can_change_data_role=true`, `usb_data_status=enabled`.
+
 ## Follow-up
-- Untuk mengaktifkan & menguji `UsbService` penuh (MTP, PTP, USB tethering/RNDIS, dan OTG host switching via Settings), tambahkan `android.hardware.usb.host.xml` & `android.hardware.usb.accessory.xml` ke `device.mk` (saat ini sengaja belum ada di barebone sehingga `dumpsys usb` melaporkan `Can't find service: usb`).
-- Uji fisik kabel OTG untuk memastikan apakah `usb_role-switch` saja cukup atau perlu tambahan kontrol VBUS/charger.
+- Uji fisik kabel MTP / PTP / USB tethering (RNDIS) dan kabel OTG untuk memastikan apakah `usb_role-switch` saja cukup atau perlu tambahan kontrol VBUS/charger.

@@ -1,6 +1,6 @@
 # 010 — Barebone Device Tree Pass (`rootdir/`, `configs/`, `sepolicy/`, `proprietary-files.txt`, `extract-files.py`)
 
-**Status:** Accepted (siap regen `vendor/infinix/X670` & build final)
+**Status:** Accepted / Verified on Hardware (`vendor.img` **64 MB**, boot bersih!)
 
 ## What (Apa)
 Memangkas 30+ file tidak terpakai dan ~1,000 baris `proprietary-files.txt` serta menyederhanakan `extract-files.py` agar selaras dengan batas minimal 8 service yang sudah terbukti boot bersih (`009-minimal-boot-results.md`):
@@ -26,4 +26,8 @@ Tahap 9 rewrite (2026-12-24), setelah matriks batas minimal 8 service (`009`) te
 1. Hapus file `.rc`, config, dan `.te` yang hanya melayani service hasil drop.
 2. Pangkas `proprietary-files.txt` dan `extract-files.py`.
 3. Validasi sintaks `extract-files.py`.
-4. Langkah berikutnya saat build final: sync commit ke server, jalankan **`./extract-files.py /home/ikanbandengultra/Infinix-X670`**, lalu jalankan **`m installclean && m vendorimage`** (atau **`m bacon`**) dan verifikasi `sepolicy_neverallows` + boot.
+4. Verifikasi hardware (`ASALE37681000041`) — **2026-12-24**:
+   - Ukuran `vendor.img`: **551 MB → 64 MB (`62M` ter-mount, turun 88.5%!)**
+   - Waktu flash via `fastbootd`: **2.009 detik**
+   - `sys.boot_completed = 1`, `init.svc.bootanim = stopped`, SELinux **`Enforcing`**, **0 crash**
+   - `android.hardware.audio.service` + AOSP `audio.primary.default` berjalan bersih **tanpa satu pun blob audio MTK**.

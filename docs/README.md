@@ -23,4 +23,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 007 | Split Kernel Headers ke `device/common/kernel-headers` | Accepted | [007-common-kernel-headers.md](007-common-kernel-headers.md) |
 | 008 | Drop Service Batch 1 (Minimal Booting Tree) | Accepted / Verified | [008-drop-batch-1.md](008-drop-batch-1.md) |
 | 009 | Hasil Eksperimen Minimal Booting Tree (Batas 8 Service) | Accepted / Verified | [009-minimal-boot-results.md](009-minimal-boot-results.md) |
-| 010 | Barebone Device Tree Pass (`rootdir`, `configs`, `sepolicy`, blobs) | Accepted | [010-barebone-tree.md](010-barebone-tree.md) |
+| 010 | Barebone Device Tree Pass (`vendor.img` 64 MB) | Accepted / Verified | [010-barebone-tree.md](010-barebone-tree.md) |

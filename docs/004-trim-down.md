@@ -12,7 +12,8 @@ Memangkas file, flag, duplikasi, dan konfigurasi yang tidak dibutuhkan dengan re
   - `libhidlbase-v32` (line 477)
   - `libutils-v32` (line 605)
   - `libstagefright_foundation-v33` (line 794)
-  Sehingga prebuilt lokal `vndk/v32/arm64/libbinder-v32.so` redundan. Sementara `libssl-v33` tidak ada di `hardware/lineage/compat/Android.bp`, sehingga `vndk/v33/arm64/libssl-v33.so` + `vndk/Android.bp` dipertahankan sementara.
+  Sehingga prebuilt lokal `vndk/v32/arm64/libbinder-v32.so` redundan.
+- Targeted check di `device/infinix/`, `vendor/infinix/`, dan `hardware/mediatek/` menunjukkan **tidak ada satupun referensi ke `libssl-v33`** (`vendor/infinix/X670/Android.bp` hanya memakai `libssl` dan `libssl-md`). Sehingga seluruh direktori `vndk/` dapat dihapus.
 - Pada `vendorsetup.sh`, 2 dari 4 patch (`0002-fastbootd`, `0003-vndk-drop-libbinder-v32`) sudah **FAILED** dan `ax_deviceinfo` **SKIPPED**. Catatan: `0001-libfs_avb-Allow-LKs-patched-with-fenrir-to-boot-on-A.patch` sudah ter-apply di `system/core` server; jika nanti melakukan repo sync ulang pada `system/core` dan masih memakai LK fenrir, patch tersebut perlu diterapkan ulang secara manual.
 - `proprietary-firmware.txt` sebelumnya mengarah ke `X6812B` (`preloader_x6812_h6912.bin`), bukan dump resmi X670 (`preloader_x670_h814.bin`).
 

@@ -104,8 +104,12 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - Jika perlu download ulang image dari server, gunakan `rsync -azP --inplace` (simpan image sebelumnya untuk delta transfer).
 
 ## Pencarian & Verifikasi di Source AOSP/crDroid
+- **WAJIB cari referensi device tree lain via GitHub MCP dulu** sebelum membaca source AOSP/crDroid atau menulis implementasi/konfigurasi baru: `search_code` lalu `get_file_contents` (contoh: pola `android.hardware.light-service.lineage` dan `androidboot.selinux=permissive` di `BoardConfig.mk` device lain).
+- **JANGAN mengintip history X670** (`git log -p`/`git show` commit lama) sebagai referensi implementasi awal rewrite — patokan adalah device tree lain + source AOSP/crDroid saat ini.
+- Setelah dapat pola dari device tree lain, verifikasi di source tree server (`hardware/lineage`, `device/lineage/sepolicy`, `system/sepolicy`, `build/make`) sebelum menyalin; jangan salin mentah tanpa cek.
 - **Hindari broad search** di root AOSP (jutaan file). Selalu lakukan **targeted search** ke direktori spesifik (`hardware/lineage/compat/`, `hardware/mediatek/`, `vendor/infinix/X670/`, `vendor/lineage/config/`, `build/make/core/`, `bootable/recovery/etc/init.rc`).
 - **DILARANG mengandalkan memori/asumsi AOSP standar** — selalu verifikasi flag, property, dan default value langsung di source atau hasil build (`out/target/product/X670/system/build.prop`, `vendor/lineage/config/common.mk`, `build/soong/scripts/gen_build_prop.py`).
+- **SELinux permissive (saat ini):** `BoardConfig.mk` menambahkan `androidboot.selinux=permissive` di `BOARD_KERNEL_CMDLINE` (sudah boot verified: `getenforce` = `Permissive`). Untuk `setenforce` runtime, kernel tetap butuh `CONFIG_SECURITY_SELINUX_DEVELOP=y` & `CONFIG_SECURITY_SELINUX_BOOTPARAM=y`.
 
 ## Konvensi Perubahan & Dokumentasi
 - **Satu perubahan logis = satu commit.**

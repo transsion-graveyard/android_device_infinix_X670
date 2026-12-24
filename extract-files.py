@@ -37,9 +37,6 @@ blob_fixups: blob_fixups_user_type = {
         "vendor/lib64/libsysenv.so",
     ): blob_fixup()
         .add_needed("libbase_shim.so"),
-    "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
-        .replace_needed("libutils.so", "libutils-v32.so")
-        .replace_needed("libalsautils.so", "libalsautils-v32.so"),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
 }  # fmt: skip

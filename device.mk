@@ -217,10 +217,6 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service \
     android.hardware.gatekeeper@1.0-impl:64
 
-# Keylayout
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/keylayout/mtk-tpd.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/mtk-tpd.kl
-
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore.km41.xml
@@ -241,13 +237,9 @@ TARGET_EXCLUDES_AUDIOFX := true
 
 # Init scripts
 PRODUCT_PACKAGES += \
-    init.connectivity.rc \
     init.mt6781.rc \
-    init.mt6781.power.rc \
     init.mt6781.usb.rc \
     init.project.rc \
-    init.modem.rc \
-    init.sensor_1_0.rc \
     ueventd.mt6781.rc \
     init.recovery.usb.rc \
     fstab.mt6781 \

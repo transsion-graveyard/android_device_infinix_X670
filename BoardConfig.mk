@@ -4,9 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Required while vendor/infinix/X670 copies *.ko modules via PRODUCT_COPY_FILES
-BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
-
 DEVICE_PATH := device/infinix/X670
 KERNEL_PATH := device/infinix/X670-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
@@ -78,6 +75,10 @@ PRODUCT_COPY_FILES += \
 
 # DTB
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
+
+# Kernel Modules
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/modules/*.ko)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules/modules.load))
 
 # Partitions
 SSI_PARTITIONS := product system system_ext

@@ -21,4 +21,5 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 005 | Migrasi Modul Kernel ke `BOARD_VENDOR_KERNEL_MODULES` | Accepted / Verified | [005-vendor-kernel-modules.md](005-vendor-kernel-modules.md) |
 | 006 | Build Vanilla (Tanpa GMS/GApps) | Accepted | [006-vanilla-build.md](006-vanilla-build.md) |
 | 007 | Split Kernel Headers ke `device/common/kernel-headers` | Accepted | [007-common-kernel-headers.md](007-common-kernel-headers.md) |
-| 008 | Drop Service Batch 1 (Minimal Booting Tree) | In Progress | [008-drop-batch-1.md](008-drop-batch-1.md) |
+| 008 | Drop Service Batch 1 (Minimal Booting Tree) | Accepted / Verified | [008-drop-batch-1.md](008-drop-batch-1.md) |
+| 009 | Hasil Eksperimen Minimal Booting Tree (Batas 8 Service) | Accepted / Verified | [009-minimal-boot-results.md](009-minimal-boot-results.md) |

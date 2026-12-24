@@ -191,37 +191,12 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml
 
-# Bluetooth
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth-service.mediatek \
-    android.hardware.bluetooth.audio-impl \
-    audio.bluetooth.default \
-    libbluetooth_audio_session
-
-PRODUCT_PACKAGES += \
-    vendor.mediatek.hardware.bluetooth.audio@2.1.vendor \
-    vendor.mediatek.hardware.bluetooth.audio@2.2.vendor
-
-PRODUCT_COPY_FILES += \
-    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
-    frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml
-
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.3-service \
     android.hardware.memtrack-service.mediatek \
     android.software.vulkan.deqp.level-2021-03-01.prebuilt.xml \
     android.software.opengles.deqp.level-2021-03-01.prebuilt.xml
-
-# DRM (Clearkey)
-PRODUCT_PACKAGES += \
-    android.hardware.drm-service.clearkey
-
-# Camera
-PRODUCT_PACKAGES += \
-    android.hardware.camera.common@1.0.vendor:64 \
-    android.hardware.camera.device@3.6.vendor:64 \
-    android.hardware.camera.provider@2.6.vendor:64
 
 # Shims
 PRODUCT_PACKAGES += \
@@ -250,26 +225,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore.km41.xml
 
-# Light
-PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage
-
 # Health
 PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
     android.hardware.health-service.mediatek-recovery
-
-# Media (C2)
-$(call soong_config_set_bool,android_hardware_mediatek_codec2,link_v33_libstagefright_foundation,true)
-PRODUCT_PACKAGES += \
-    android.hardware.media.c2-mtk-service \
-    libcodec2_vndk.vendor:64 \
-    libeffects:64 \
-    libeffectsconfig.vendor:64
-
-# Media
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/media/,$(TARGET_COPY_OUT_VENDOR)/etc) \
 
 PRODUCT_PACKAGES += \
     vndservicemanager \
@@ -279,65 +238,6 @@ PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
 # AudioFX
 TARGET_EXCLUDES_AUDIOFX := true
-
-# Power
-PRODUCT_PACKAGES += \
-    android.hardware.power@1.3.vendor \
-    android.hardware.power-service.lineage-libperfmgr \
-    vendor.mediatek.hardware.mtkpower@1.2-service.stub \
-    vendor.mediatek.hardware.mtkpower@1.0.vendor \
-    vendor.mediatek.hardware.mtkpower@1.1.vendor \
-    libmtkperf_client_vendor \
-    libmtkperf_client \
-    libpowerhalwrap_vendor
-
-# Power configurations
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
-
-# Radio
-PRODUCT_PACKAGES += \
-    android.hardware.radio@1.6.vendor \
-    android.hardware.radio.config@1.3.vendor
-
-# Sensors
-PRODUCT_PACKAGES += \
-    android.hardware.sensors@2.0-service.multihal \
-    android.hardware.sensors@2.0-subhal-impl-1.0:64 \
-    libsensorndkbridge:64 \
-    android.hardware.sensors@1.0.vendor:64 \
-    android.hardware.sensors@2.1.vendor:64 \
-    android.frameworks.sensorservice@1.0:64 \
-    android.frameworks.sensorservice@1.0.vendor:64 \
-    android.hardware.sensors@2.0-ScopedWakelock.vendor:64
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
-
-# Thermal
-PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.mediatek
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
-
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.mediatek
-
-# Wi-Fi
-PRODUCT_PACKAGES += \
-    libwifi-hal-wrapper \
-    android.hardware.wifi-service \
-    wpa_supplicant \
-    lib_driver_cmd_mt66xx \
-    hostapd \
-    libkeystore-wifi-hidl:64 \
-    libkeystore-engine-wifi-hidl:64
-
-# Wifi configs
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
 # Init scripts
 PRODUCT_PACKAGES += \

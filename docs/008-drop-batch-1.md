@@ -1,6 +1,6 @@
 # 008 — Drop Service Batch 1 (Eksperimen Minimal Booting Tree)
 
-**Status:** In Progress
+**Status:** Accepted / Verified — lihat hasil lengkap & batas minimal 8 service di [009-minimal-boot-results.md](009-minimal-boot-results.md)
 
 ## What (Apa)
 Menghapus service dan paket non-esensial Batch 1 dari `device.mk` beserta entri VINTF terkait di `configs/vintf/manifest.xml`:

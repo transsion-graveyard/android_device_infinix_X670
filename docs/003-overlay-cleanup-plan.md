@@ -1,6 +1,6 @@
 # 003 — Evaluasi & Pembersihan Overlay
 
-**Status:** Planned
+**Status:** In Progress / Experiment
 
 ## What (Apa)
 Mencoba menghapus seluruh atau sebagian RRO overlay di `overlay/` sementara, melakukan build, lalu menambahkan kembali hanya value overlay yang benar-benar diperlukan oleh hardware/ROM Infinix X670.

@@ -22,7 +22,22 @@ Build `64f9352`: `m systemimage vendorimage systemextimage productimage`
 berhasil setelah regen. Sembilan file stock dan shim ada di staging vendor.
 `readelf` membuktikan `DT_NEEDED` baru dan ekspor `Trim` pada shim ARM64.
 
-Setelah flash, cek linker dan library ARM32, status daemon, log linker dan AVC.
+Uji slot A, 25 Desember 2026: fastbootd `is-userspace=yes`, `unlocked=yes`,
+snapshot `none`. Flash `system`, `vendor`, `system_ext`, `product` setelah
+SHA-256 cocok. `sys.boot_completed=1`, `zygote64`, linker ARM32 tersedia,
+`fuelgauged` berjalan. Kernel, HAL, framework dan UI sama-sama 100% (sebelum:
+-1), charge counter 5.000.000 µAh, status Charging lalu Full. `fuelgauged_nvram`
+masih berjalan setelah 152 detik; `vendor.service.nvram_init` kosong. Binary
+mereferensikan properti ini. Belum terbukti kalibrasi selesai. Jangan memalsukan
+status siap atau mereset NVRAM.
+
+USB awalnya MTP saja (`0e8d:2008`). Hash ketiga rc USB/init system dan rc USB
+vendor identik dengan backup. Image baru tidak membawa `persist.sys.usb.config=adb`
+yang ada pada image edit lama. Setelah ADB kembali, nilai `adb` ditemukan di
+`/data/property/persistent_properties`, dengan `ro.adb.secure=1`, `ro.debuggable=0`.
+Tidak perlu menonaktifkan autentikasi. Uji persistensi pada reboot berikutnya.
+
+Sisa pengujian:
 Bandingkan `/sys/class/power_supply/battery/capacity` dengan `dumpsys battery`
 saat charger terpasang dan dilepas. Pastikan keduanya berubah konsisten di
 rentang 0–100. Helper oneshot boleh berhenti setelah sukses.

@@ -2,6 +2,8 @@
 
 Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_infinix_X670`.
 
+> **ATURAN KERAS — JANGAN PERNAH RECALL DARI MEMORI.** Selalu verifikasi flag, property (`ro.debuggable`, `ro.adb.secure`, dll.), perilaku build variant (`eng`/`userdebug`/`user`), dan konfigurasi langsung dari source crDroid 15 / output `out/target/product/X670/` (mis. `system/build.prop`) sebelum menjawab atau mengubah file. Contoh nyata: crDroid 15 `userdebug` meng-set `ro.debuggable=0` & `ro.adb.secure=1` (berbeda dari asumsi AOSP standar).
+
 ## Device & Target Baseline
 - **Device:** Infinix X670 (Infinix NOTE 12), SoC **MT6781** (Helio G96), **UFS**, Virtual A/B, shipping API level **31**.
 - **Target ROM / Android:** crDroid 15 / LineageOS 22.2 (**Android 15**, `TARGET_RELEASE=bp1a`).
@@ -96,7 +98,7 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 
 ## Pencarian & Verifikasi di Source AOSP/crDroid
 - **Hindari broad search** di root AOSP (jutaan file). Selalu lakukan **targeted search** ke direktori spesifik (`hardware/lineage/compat/`, `hardware/mediatek/`, `vendor/infinix/X670/`, `vendor/lineage/config/`, `build/make/core/`, `bootable/recovery/etc/init.rc`).
-- **Selalu verifikasi flag langsung di source**, jangan menebak dari ingatan.
+- **DILARANG mengandalkan memori/asumsi AOSP standar** — selalu verifikasi flag, property, dan default value langsung di source atau hasil build (`out/target/product/X670/system/build.prop`, `vendor/lineage/config/common.mk`, `build/soong/scripts/gen_build_prop.py`).
 
 ## Konvensi Perubahan & Dokumentasi
 - **Satu perubahan logis = satu commit.**

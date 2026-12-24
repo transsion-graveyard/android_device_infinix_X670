@@ -14,9 +14,3 @@ PRODUCT_DEVICE := X670
 PRODUCT_MANUFACTURER := Infinix
 PRODUCT_BRAND := Infinix
 PRODUCT_MODEL := Infinix X670
-
-# Barebone bringup: force ADB + root debugging even on userdebug
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.adb.secure=0 \
-    persist.sys.usb.config=adb \
-    ro.debuggable=1

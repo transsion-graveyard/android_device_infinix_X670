@@ -22,4 +22,7 @@ Tahap 2 rewrite, setelah perubahan full 64-bit (`002`) di-commit.
 1. Hapus/nonaktifkan overlay di `device.mk` dan/atau direktori `overlay/`.
 2. Lakukan test build untuk memverifikasi tidak ada error dependensi RRO.
 3. Boot & audit kebutuhan minimum (power_profile, cutout/rounded corners, brightness, Wi-Fi/tethering config, defaults SettingsProvider).
-4. Tambahkan kembali hanya overlay minimal yang tervalidasi dan bersih dari branding ROM lain.
+## Hasil Build (2026-12-24)
+Build `lunch lineage_X670-bp1a-eng && m installclean && m bacon` dengan seluruh 6 overlay dinonaktifkan **SUKSES (`exit 0`, 13m30s)**.
+
+Langkah selanjutnya: boot test hasil build untuk mengecek apakah ada kekurangan fungsional (brightness, cutout, rounded corner, `power_profile`, tethering/Wi-Fi, defaults SettingsProvider) sebelum menghapus direktori `overlay/` secara permanen.

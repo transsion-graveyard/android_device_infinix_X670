@@ -24,7 +24,8 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
   ```
 
 ## Kernel & Modules
-- Prebuilt kernel & DTB berada di `device/infinix/X670-kernel/` (`Image.gz`, `dtb/`, `kernel-headers/`).
+- Prebuilt kernel & DTB berada di `device/infinix/X670-kernel/` (`Image.gz`, `dtb/`, `modules/`).
+- `TARGET_KERNEL_SOURCE := device/common/kernel-headers` (di-clone di server dari `ardiandideyashidiq/android_device_common_kernel-headers`).
 - Modul runtime Android (`16 *.ko` + `modules.load`) dipasang via `BOARD_VENDOR_KERNEL_MODULES` dari `device/infinix/X670-kernel/modules/` (hanya masuk ke `vendor/lib/modules/`, bukan `boot.img`/recovery).
 - `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES` sudah dihapus — jangan ditambahkan kembali.
 
@@ -42,6 +43,14 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
     - `fstab.mt6781`, `init.recovery.usb.rc`, kernel/DTB → `m bootimage` (`BOARD_USES_RECOVERY_AS_BOOT := true`)
     - Lintas partisi / ubah GMS↔Vanilla / rilis OTA zip → `m bacon`
   - Sync commit lokal ke server dengan `git format-patch --stdout <base>..HEAD | ssh ... 'git -C /home/ikanbandengultra/crdroid/device/infinix/X670 am --3way'`.
+
+## Eksperimen Minimization (Hemat Bandwidth)
+- Untuk menguji service mana yang bisa di-drop tanpa berulang kali mendownload image besar:
+  - Gunakan image baseline lokal di `/home/rd/Projects/android/custom-rom/x670/imgs/` (`vendor.img`, `system_ext.img`, `product.img`).
+  - **`vendor.img` (`erofs`):** extract dengan `fsck.erofs --extract=...`, hapus `.rc`/binary/`.so`/XML manifest terkait, repack dengan `mkfs.erofs` (**wajib** pertahankan label `security.selinux` via `--file-contexts=.../vendor/etc/selinux/vendor_file_contexts` atau xattr dari `cp -a`), lalu `fastboot flash vendor <img_baru>` di `fastbootd`.
+  - **`system_ext.img` / `product.img` (`ext4`):** konversi `simg2img` bila sparse, `mount -o loop,rw`, edit/hapus, lalu `umount` dan flash.
+  - Setelah kombinasi minimal terbukti boot bersih (`sys.boot_completed=1`, SELinux `Enforcing`, 0 crash), baru terapkan ke `device.mk` / `manifest.xml` / `proprietary-files.txt` lalu build final sekali.
+  - Jika perlu download ulang image dari server, gunakan `rsync -azP --inplace` (simpan image sebelumnya untuk delta transfer).
 
 ## Pencarian di Source AOSP/crDroid
 - **Hindari broad search** di root AOSP (jutaan file). Selalu lakukan **targeted search** ke direktori spesifik (mis. `hardware/lineage/compat/`, `hardware/mediatek/`, `vendor/infinix/X670/`, `prebuilts/vndk/v32/`).

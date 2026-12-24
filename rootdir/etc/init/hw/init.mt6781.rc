@@ -205,9 +205,6 @@ on post-fs-data
     chmod 0771 /data/vendor/shading_otp
 
     #Create NDD mount point
-    mkdir /data/vendor/camera_dump
-    chown root system /data/vendor/camera_dump
-    chmod 0771 /data/vendor/camera_dump
 
     #Create flicker mount point
     mkdir /data/vendor/flicker
@@ -236,7 +233,6 @@ on post-fs-data
 
 # GPS
     chmod 0775 /vendor/xbin/MPED
-    chmod 0666 /dev/gps_emi
 
 # -----------------------
 # Add by MTK
@@ -271,8 +267,6 @@ on post-fs-data
     #insmod /vendor/lib/modules/mali.ko
     chmod 666 /dev/mali0
     #chown system graphics /dev/mali
-
-
 
     # Touch Panel
     # chmod 0664 /dev/touch
@@ -381,8 +375,6 @@ on post-fs-data
     chmod 0666 /sys/devices/platform/odm/odm:tran_battery/chg_mode
     #BSP: modify for battery aging feature XLBEPUB-6 by fan.hong 20200723 start
     #BSP:CHG add super fast charger thermal parameter control by XLQEHBY-1890 minglong.li 20220121 start
-    chmod 0666 /sys/devices/platform/pca_dv2_algo/super_fast_charge_thermal
-    chown system system /sys/devices/platform/pca_dv2_algo/super_fast_charge_thermal
     #BSP:CHG add super fast charger thermal parameter control by XLQEHBY-1890 minglong.li 20220121 end
     #MG-CHG(Bypass):bypass function by jianqiang.ouyang 20230110 start
     chown system system /sys/devices/platform/charger/tran_aichg_bigdata
@@ -406,12 +398,6 @@ on post-fs-data
 
     chmod 0660 /data/misc/acdapi/calib.dat
     chmod 0660 /data/misc/acdapi/param.dat
-    chmod 0660 /data/misc/acdapi/sensors.dat
-    chown system /sys/devices/platform/msensor/driver/cpsopmode
-    chown system /sys/devices/platform/msensor/driver/cpsreptxy
-    chown system /sys/devices/platform/msensor/driver/cpsreptz
-    chown system /sys/devices/platform/gsensor/driver/cpsopmode
-    chown system /sys/devices/platform/gsensor/driver/cpsrange
 
     chown system /sys/class/input/input1/enable
     chown system /sys/class/input/input1/delay
@@ -524,10 +510,8 @@ on post-fs-data
     chown root system /dev/devmap
 
     # bluetooth
-    chown bluetooth bluetooth /dev/hid-keyboard
     chmod 0660 /dev/hid-keyboard
     #Use uinput's default permission
-    chown system net_bt_admin /dev/uinput
 
     # UIBC
     chown system media /dev/uibc
@@ -539,7 +523,6 @@ on post-fs-data
     #HDMI
     chown media system /dev/hdmitx
     chmod 0664 /dev/hdmitx
-
 
     # JPEG
     #chmod 0444 /dev/mtk_jpeg
@@ -565,22 +548,8 @@ on post-fs-data
     mkdir /data/vendor/meg_working_dir/anc_yuvllhdr 0777 system system
     mkdir /data/vendor/meg_working_dir/anc_fullhdr 0777 system system
     #watermark 2.0
-    mkdir /data/vendor/camera_watermark 0777 system system
-    chmod 0660 /dev/camera-sysram
-    chmod 0660 /dev/camera-isp
-    chmod 0660 /dev/camera-dip
-    chmod 0660 /dev/camera-tsf
-    chmod 0660 /dev/camera-dpe
-    chmod 0660 /dev/camera-mfb
-    chmod 0660 /dev/camera-rsc
-    chmod 0660 /dev/camera-owe
-    chmod 0660 /dev/camera-fdvt
-    chmod 0660 /dev/camera-wpe
-    chmod 0660 /dev/camera-pipemgr
-    chmod 0660 /dev/kd_camera_hw
     chmod 0660 /dev/seninf
     chmod 0660 /dev/flashlight
-    chmod 0660 /dev/kd_camera_hw_bus2
     chmod 0660 /dev/FM50AF
     chmod 0660 /dev/CAM_CAL_DRV
     chmod 0660 /dev/MAINAF
@@ -592,10 +561,7 @@ on post-fs-data
 #ITD: Add vi5300 By isp_team 20220303 Start
     #Laser
     chmod 0660 /dev/cwvi5300
-    chmod 0664 /sys/devices/virtual/laser/laser/enable_cali_sensor
     chmod 0666 /sys/devices/virtual/laser/laser/calibration_data
-    chmod 0666 /sys/devices/virtual/laser/laser/enable_ps_sensor
-    chmod 0666 /sys/devices/virtual/laser/laser/laser_sensor_info
 #ITD: Add vi5300 By isp_team 20220303 End
     #OIS
     chmod 0660 /dev/dw9781_ois
@@ -609,45 +575,18 @@ on post-fs-data
     mkdir /data/vendor/laser 0777 system system
 #ITD: Modify Camera By Jie.Liu 220113 End
     mkdir /data/vendor/meghumaneffect 0777 system system
-    chown system camera /dev/camera-sysram
-    chown system camera /dev/camera-isp
-    chown system camera /dev/camera-dip
-    chown system camera /dev/camera-dpe
-    chown system camera /dev/camera-mfb
-    chown system camera /dev/camera-rsc
-    chown system camera /dev/camera-owe
-    chown system camera /dev/camera-tsf
-    chown system camera /dev/camera-fdvt
-    chown system camera /dev/camera-wpe
-    chown system camera /dev/camera-pipemgr
-    chown system camera /dev/kd_camera_hw
-    chown system camera /dev/seninf
-    chown system camera /dev/flashlight
-    chown system camera /dev/kd_camera_hw_bus2
-    chown system camera /dev/FM50AF
-    chown system camera /dev/CAM_CAL_DRV
-    chown system camera /dev/MAINAF
-    chown system camera /dev/MAIN2AF
-    chown system camera /dev/MAIN3AF
-    chown system camera /dev/SUBAF
-    chown system camera /dev/vpu
 #ITD: Modify Camera By Jie.Liu 220113 Start
     #OIS
-    chown system camera /dev/dw9781_ois
     #Fake DualCam
     chown root root /sys/class/main2_light/main2_light/main2_light
     chmod 0666 /sys/class/main2_light/main2_light/main2_light
 #ITD: Add vi5300 By isp_team 20220303 Start
     #Laser
-    chown system camera /dev/cwvi5300
-    chown system system /sys/devices/virtual/laser/laser/enable_cali_sensor
     chown system system /sys/devices/virtual/laser/laser/calibration_data
-    chown system system /sys/devices/virtual/laser/laser/enable_ps_sensor
 #ITD: Add vi5300 By isp_team 20220303 End
 #ITD: Modify Camera By Jie.Liu 220113 End
     #CCU
     chmod 0660 /dev/ccu
-    chown system camera /dev/ccu
 
     #VOW
     chmod 0640 /dev/vow
@@ -676,7 +615,6 @@ on post-fs-data
     # DFRC
     chmod 0660 /dev/mtk_dfrc
     chown system graphics /dev/mtk_dfrc
-
 
    #change partition permission
 
@@ -730,7 +668,6 @@ on post-fs-data
 
     chmod 0666 /dev/exm0
 
-
 	#Thermal
 	mkdir /data/vendor/.tp/ 0775 system system
     # power manager
@@ -756,12 +693,6 @@ on post-fs-data
 
 on boot
     # Set permissions for CCCI PCM nodes for call audio
-    chown audio audio /dev/ccci_pcm_rx
-    chown audio audio /dev/ccci_pcm_tx
-    chmod 0660 /dev/ccci_pcm_rx
-    chmod 0660 /dev/ccci_pcm_tx
-    restorecon /dev/ccci_pcm_rx
-    restorecon /dev/ccci_pcm_tx
 
     write /proc/sys/vm/dirty_writeback_centisecs 300
     chmod 0660 /sys/power/autosleep
@@ -822,7 +753,6 @@ on boot
     chown radio system /sys/power/tuxonice/do_hibernate
     chmod 0770 /sys/power/tuxonice
     chmod 0220 /sys/power/tuxonice/do_hibernate
-
 
 # Smartbook Handler Framework
     chown system system /sys/power/sb_state
@@ -949,8 +879,6 @@ on boot
     chown root radio /proc/net/netfilter/nfnetlink_queue
 
 # WMT proc
-    chown shell system /proc/driver/wmt_dbg
-    chown shell system /proc/driver/wmt_aee
 
 # define device for EMCSMDLOGGER
     chown system radio /dev/ttyGS3

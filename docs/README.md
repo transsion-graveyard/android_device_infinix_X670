@@ -35,3 +35,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 019 | Runtime ARM32 untuk daemon vendor, Zygote 64-bit | Build terverifikasi | [019-native-multilib.md](019-native-multilib.md) |
 | 020 | Fuel gauge MTK dan kalibrasi NVRAM | Level terverifikasi, kalibrasi tertunda | [020-fuel-gauge.md](020-fuel-gauge.md) |
 | 021 | Validasi fitur X670 terhadap charter LineageOS | Baseline ADB | [021-charter-validation.md](021-charter-validation.md) |
+| 022 | Multi-HAL sensor MT6781 | Enumerasi berhasil; gyro/proximity tertunda | [022-sensors.md](022-sensors.md) |

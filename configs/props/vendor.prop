@@ -2,6 +2,7 @@
 
 # Platform
 ro.soc.manufacturer=Mediatek
+ro.vendor.mtk.sensor.support=yes
 
 # Storage & Crypto
 ro.crypto.volume.filenames_mode=aes-256-cts

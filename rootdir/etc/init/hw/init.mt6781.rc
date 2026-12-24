@@ -47,10 +47,6 @@ on post-fs-data
 
     # TEE / Trustonic
     mkdir /data/vendor/mcRegistry 0775 system system
-    mkdir /data/vendor/thh 0755 system system
-
-    # Audio
-    mkdir /data/vendor/audio 0770 media audio
 
 on boot
     chown system system /sys/power/autosleep

@@ -30,6 +30,8 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    "vendor/lib64/libnvram.so": blob_fixup()
+        .add_needed("libbase_shim.so"),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
 }  # fmt: skip

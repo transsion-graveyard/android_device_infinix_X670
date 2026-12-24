@@ -13,6 +13,11 @@
   `libbh_gm30.so` ada di library gauge, tetapi file tidak ada di dump stock.
   Batasi `/dev/MT_pmic_adc_cali` ke `root:system` mode `0660`.
 
+Build pertama gagal di `check_elf_files` karena `libnvram.so` mengimpor
+`android::base::Trim(const std::string&)`. Tambahkan `libbase_shim.so` lewat
+extract-utils. `hardware/lineage/compat/libbase/strings.cpp` menyediakan
+overload itu dan meneruskan ke `Trim(std::string_view)`. Pertahankan cek ELF.
+
 Setelah build, cek linker dan library ARM32, status daemon, log linker dan AVC.
 Bandingkan `/sys/class/power_supply/battery/capacity` dengan `dumpsys battery`
 saat charger terpasang dan dilepas. Pastikan keduanya berubah konsisten di

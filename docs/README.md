@@ -27,3 +27,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 011 | Pure 64-bit (`arm64-v8a` only) & `ext4` `vendor.img` | Accepted / Verified | [011-pure-64-bit-ext4-vendor.md](011-pure-64-bit-ext4-vendor.md) |
 | 012 | Audit Trim Pass (Sepolicy, `ueventd.rc`, MEOW/EGL & `mcRegistry`) | Accepted / Verified | [012-audit-trim-pass.md](012-audit-trim-pass.md) |
 | 013 | Trim Lanjutan (`init.mt6781.usb.rc`, `init.mt6781.rc`, `device.mk`) | Accepted / Verified | [013-usb-rc-and-device-mk-trim.md](013-usb-rc-and-device-mk-trim.md) |
+| 014 | PoC Source-Built AIDL `IUsb` v3 (`extcon` Backend) | Accepted / Verified (PoC) | [014-aidl-usb-extcon-poc.md](014-aidl-usb-extcon-poc.md) |

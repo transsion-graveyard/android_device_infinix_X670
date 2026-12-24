@@ -15,5 +15,5 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | ID | Judul | Status | Dokumen |
 |---|---|---|---|
 | 001 | Strategi Rewrite Bertahap & Source of Truth | Accepted | [001-rewrite-strategy.md](001-rewrite-strategy.md) |
-| 002 | Migrasi ke Full 64-bit | In Progress / Experiment | [002-full-64-bit.md](002-full-64-bit.md) |
+| 002 | Migrasi ke Full 64-bit | Rejected / Reverted (pakai `core_64_bit_only.mk` + `TARGET_2ND_ARCH := arm`) | [002-full-64-bit.md](002-full-64-bit.md) |
 | 003 | Evaluasi & Pembersihan Overlay | In Progress / Experiment | [003-overlay-cleanup-plan.md](003-overlay-cleanup-plan.md) |

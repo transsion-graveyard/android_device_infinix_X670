@@ -1,6 +1,6 @@
 # 002 — Migrasi ke Full 64-bit
 
-**Status:** In Progress / Experiment
+**Status:** Rejected / Reverted — diganti keputusan hybrid (`core_64_bit_only.mk` untuk system/apps + `TARGET_2ND_ARCH := arm` untuk vendor)
 
 ## What (Apa)
 Mengubah konfigurasi device tree menjadi **full 64-bit** (`arm64-v8a` only):
@@ -40,3 +40,18 @@ Tahap 1 rewrite (2026-12-24), sebelum pembersihan overlay dan refactor lanjutan.
 4. Catatan risiko & fallback:
    - APK 32-bit-only tidak dapat di-install di build full 64-bit.
    - Jika saat build/boot ditemukan blob 32-bit yang ternyata wajib (mis. audio effect `awinic.audio.effect.so`, codec software legacy, `libvolte_*`, atau `libfgauge_gm30.so`), fallback-nya adalah `git revert` commit ini atau beralih ke `core_64_bit.mk` sesuai stock `zygote64_32`.
+
+## Hasil Eksperimen (2026-12-24)
+Build `lunch lineage_X670-bp1a-eng && m installclean && m bacon` **gagal di `ckati`** (`build/make/core/main.mk:1117`) dengan 32 module 32-bit-only yang hilang saat `TARGET_2ND_ARCH := arm` dihapus.
+
+Verifikasi ELF langsung pada firmware dump X670 membuktikan **12 daemon MTK berikut murni `ELF 32-bit ARM` (tanpa versi 64-bit)**:
+- RIL / Modem: `gsm0710muxd`
+- Battery / Fuelgauge: `fuelgauged`
+- Thermal: `thermal_manager`, `thermalloadalgod`
+- Video: `vpud`
+- VoLTE / IMS / Wi-Fi Calling: `volte_imcb`, `volte_imsm_93`, `volte_md_status`, `volte_stack`, `volte_ua`, `bip`, `wfca`
+
+6 library pendukung berikut juga tidak memiliki versi 64-bit di `vendor/lib64/` maupun `vendor/lib64/hw/`:
+- `awinic.audio.effect.so`, `libfgauge_gm30.so`, `libthermalalgo.so`, `libvolte_core_shr.so`, `libvolte_xdmc_shr.so`, `vendor.mediatek.hardware.rcs@2.0.so`
+
+**Keputusan akhir:** Commit `9313867` di-revert (`6fa5bf8`). Tree tetap memakai **`core_64_bit_only.mk`** (system/apps 64-bit-only) + **`TARGET_2ND_ARCH := arm`** (vendor 32+64 untuk daemon MTK legacy).

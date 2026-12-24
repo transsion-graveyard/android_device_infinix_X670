@@ -28,6 +28,7 @@ on late-fs
     mount_all --late
 
 on post-fs
+    chmod 0666 /dev/mali0
     chown system system /mnt/vendor/protect_f
     chmod 0770 /mnt/vendor/protect_f
     chown system system /mnt/vendor/protect_s

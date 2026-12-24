@@ -38,11 +38,20 @@ Dikerjakan dan diverifikasi langsung oleh agen utama atas permintaan pengguna ("
    - Node `/sys/devices/platform/mt_usb/{portmode,usb_role/mt_usb-role-switch/role}` berpemilik `system:system` (`0664`).
    - **0 SELinux denial** dari `mtk_hal_usb`.
 
-## Verifikasi `UsbService` Penuh (`android.hardware.usb.{host,accessory}.xml`)
+## Verifikasi `UsbService` Penuh & End-to-End Mode USB
 Kedua permission XML ditambahkan ke `device.mk` dan diuji offline pada `vendor_aidl_usb_test.img` (96 MB `ext4`). Hasil `dumpsys usb` di perangkat (`Enforcing`, `BOOT_OK=1` pada 140s, **0 crash**):
 - `feature:android.hardware.usb.accessory` & `feature:android.hardware.usb.host` aktif.
 - `device_manager`: `current_functions_applied=true`, `connected=true`, `configured=true`, `sink_power=true`, `kernel_state=CONFIGURED`.
 - `port_manager`: `usb_hal_version=20` (AIDL `IUsb` v3), `id=port0`, `supported_modes=dual`, `connected=true`, `current_mode=ufp`, `power_role=sink`, `data_role=device`, `can_change_mode=true`, `can_change_data_role=true`, `usb_data_status=enabled`.
 
+### Fix Trigger MTP/PTP (`6993bf7`)
+- Saat uji MTP pertama, `sys.usb.config=mtp,adb` namun `idProduct` nyangkut di `0x2005` (`rndis,adb`) dan `f1` tidak di-symlink ke `ffs.mtp`, karena trigger masih menunggu `vendor.usb.ffs.{mtp,ptp}.ready=1` (kosong di Android 15).
+- Setelah syarat tersebut dihapus dari `rootdir/etc/init/hw/init.mt6781.usb.rc`, **4/4 mode USB lulus end-to-end**:
+  - **PTP:** `0e8d:200c`, `ptp,adb`, `f1 → ffs.ptp`, `f2 → ffs.adb`
+  - **RNDIS (Tethering):** `0e8d:2005`, `rndis,adb`, `f1 → rndis.gs4`, `f2 → ffs.adb`
+  - **MTP:** `0e8d:201d`, `mtp,adb`, `f1 → ffs.mtp`, `f2 → ffs.adb`
+  - **Default / ADB:** `0e8d:201c`, `adb`, `f1 → ffs.adb`
+
 ## Follow-up
-- Uji fisik kabel MTP / PTP / USB tethering (RNDIS) dan kabel OTG untuk memastikan apakah `usb_role-switch` saja cukup atau perlu tambahan kontrol VBUS/charger.
+- Uji fisik kabel OTG untuk memvalidasi `switchRole()` (host/DFP) dan apakah VBUS ikut naik tanpa kontrol charger tambahan.
+- `configs/props/system.prop` juga sudah dihapus (`d3a822b`) karena seluruh isinya opsional untuk barebone boot.

@@ -10,11 +10,9 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - **Tujuan branch saat ini:** **Ultra-minimal barebone booting tree** (`sys.boot_completed=1`, SELinux `Enforcing`, 0 crash) — bukan menjaga semua fitur hardware tetap aktif.
   - Ukuran `vendor.img` (`erofs`) berhasil dipangkas dari **551 MB → 61 MB** (~88.5% lebih kecil; flash via `fastbootd` ~2 detik).
   - Detail lengkap hasil uji empiris: `docs/009-minimal-boot-results.md` & `docs/010-barebone-tree.md`.
-- **Arsitektur (saat ini hybrid — `core_64_bit_only.mk` + `TARGET_2ND_ARCH := arm`):**
+- **Arsitektur (100% Pure 64-bit — `arm64-v8a` only):**
   - System / zygote / apps: `core_64_bit_only.mk` (`lineage_X670.mk`).
-  - Vendor: `TARGET_2ND_ARCH := arm` + `TARGET_DYNAMIC_64_32_{MEDIASERVER,DRMSERVER} := true` (`BoardConfig.mk`).
-  - **Alasan awal:** 12 daemon vendor MTK pada dump X670 hanya tersedia dalam `ELF 32-bit ARM` (`gsm0710muxd`, `fuelgauged`, `thermal_manager`, `thermalloadalgod`, `vpud`, `volte_imcb`, `volte_imsm_93`, `volte_md_status`, `volte_stack`, `volte_ua`, `bip`, `wfca`). Detail: `docs/002-full-64-bit.md`.
-  - **Status terkini:** Semua 12 daemon 32-bit tersebut sudah di-drop di pass barebone, tetapi `TARGET_2ND_ARCH := arm` belum diuji ulang untuk dihapus (masih ada beberapa entri `vendor/lib/*.so` di `proprietary-files.txt`).
+  - Vendor: `TARGET_2ND_ARCH := arm` dan `TARGET_DYNAMIC_64_32_*` **sudah dihapus** (`BoardConfig.mk`) karena seluruh 12 daemon MTK 32-bit dan 9 duplikat `vendor/lib/*.so` sudah di-drop. Detail riwayat: `docs/002-full-64-bit.md` & `docs/010-barebone-tree.md`.
 
 ## Source of Truth & Proprietary Blobs
 - **Firmware dump lokal:** `/home/rd/Projects/android/kernel/x670/Infinix-Note-12-X670-13-11`
@@ -45,8 +43,9 @@ Panduan singkat untuk agen AI dan kontributor yang bekerja pada `android_device_
 - **Storage:** `emulated_storage.mk` **WAJIB dipertahankan** (mengatur `projid`, `casefold`, `sdcardfs=0` untuk F2FS `/data/media`).
 - **Hapus service dari VINTF:** Jangan pernah menghapus entri `<hal>` dari `manifest.xml` tanpa menghapus binary + `.rc`-nya dari `vendor.img` — jika masih ada (contoh: `mtk_secure_element_hal_service`), proses akan gagal register 4× sebelum `boot_completed` dan menggagalkan boot.
 - **SELinux contexts:** Setiap kali menghapus file `.te` di `sepolicy/vendor/`, bersihkan juga entri yang menggantung di `sepolicy/vendor/file_contexts` & `hwservice_contexts` (contoh sebelumnya: `trancamserver_exec`).
+- **GPU node `/dev/mali0`:** `ueventd.mt6781.rc` harus memiliki `/dev/mali0 0666 system graphics` (bukan hanya `/dev/mali`), dan `init.mt6781.rc` memiliki `chmod 0666 /dev/mali0` di `on post-fs`. Tanpa ini `surfaceflinger` crash (`uku_open: failed to open device file /dev/mali0`).
 - **Struktur ramping saat ini:**
-  - `lineage_X670.mk` (16 baris), `device.mk` (95 baris), `BoardConfig.mk` (149 baris), `rootdir/etc/init/hw/init.mt6781.rc` (63 baris), `extract-files.py` (5 blob fixup).
+  - `lineage_X670.mk` (16 baris), `device.mk` (94 baris), `BoardConfig.mk` (136 baris), `rootdir/etc/init/hw/init.mt6781.rc` (64 baris), `proprietary-files.txt` (98 baris), `extract-files.py` (2 blob fixup: `usb@1.2` + `hwcomposer.mt6781.so`).
   - `configs/` hanya berisi: `props/system.prop`, `props/vendor.prop`, `vintf/manifest.xml`.
   - Dihapus permanen: `overlay/`, `vndk/`, `patches/`, `vendorsetup.sh`, `vendor_logtag.mk`, `Android.mk`, `upload-release.sh`, `configs/{audio,media,wifi,keylayout,kernel,hals.conf,powerhint.json,thermal_info_config.json,public.libraries.txt,vintf/framework_compatibility_matrix.xml}`, `rootdir/etc/init/hw/init.{connectivity,modem,sensor_1_0,mt6781.power,project}.rc`, dan 22 file `.te`.
 

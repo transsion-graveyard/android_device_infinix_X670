@@ -1,0 +1,19 @@
+# Dokumentasi Rewrite Device Tree Infinix X670
+
+Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tree **Infinix X670 (NOTE 12 / MT6781 / Helio G96)** dari awal dengan format **5W+1H** (What, Why, Who, When, Where, How).
+
+## Konteks Dasar
+- **Device:** Infinix X670 (`MT6781`, eMMC, Virtual A/B, shipping API 31)
+- **Target ROM / Android:** LineageOS 22.2 (Android 15)
+- **Source of Truth (Firmware Dump):** `/home/rd/Projects/android/kernel/x670/Infinix-Note-12-X670-13-11`
+  - System fingerprint: `Infinix/TSSI/FULL-64:13/TP1A.220624.014/240224V142:user/release-keys` (Android 13 / SDK 33)
+  - Vendor fingerprint: `Infinix/X670-GL/Infinix-X670:12/SP1A.210812.016/240224V150:user/release-keys` (Android 12 / SDK 31)
+  - Preloader: `preloader_x670_h814.bin`
+
+## Decision Log
+
+| ID | Judul | Status | Dokumen |
+|---|---|---|---|
+| 001 | Strategi Rewrite Bertahap & Source of Truth | Accepted | [001-rewrite-strategy.md](001-rewrite-strategy.md) |
+| 002 | Migrasi ke Full 64-bit | In Progress / Experiment | [002-full-64-bit.md](002-full-64-bit.md) |
+| 003 | Evaluasi & Pembersihan Overlay | Planned | [003-overlay-cleanup-plan.md](003-overlay-cleanup-plan.md) |

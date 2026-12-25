@@ -78,7 +78,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version("AHardwareBuffer_release")
         .clear_symbol_version("AHardwareBuffer_unlock"),
     "vendor/etc/media_codecs_c2.xml": blob_fixup()
-        .binary_regex_replace(b"\xef\xbb\xbf<?xml", b"<?xml"),
+        .binary_regex_replace(b"\xef\xbb\xbf<\\?xml", b"<?xml"),
     (
         "vendor/lib64/libcodec2_mtk_c2store.so",
         "vendor/lib64/libcodec2_mtk_vdec.so",

@@ -233,8 +233,9 @@ PRODUCT_PACKAGES += \
 # Init scripts
 PRODUCT_PACKAGES += \
     init.mt6781.rc \
+    init.mt6781.connectivity.rc \
+    init.mt6781.power.rc \
     init.mt6781.usb.rc \
-    init.wifi.rc \
     init.recovery.usb.rc \
     fstab.mt6781 \
     fstab.mt6781.ramdisk

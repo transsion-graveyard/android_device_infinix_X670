@@ -1,4 +1,7 @@
-# Minimal Wi-Fi bootstrap for MediaTek MT6781
+# Connectivity bootstrap for MediaTek MT6781 (WMT, Wi-Fi, BT, FM, GPS, RIL)
+
+on post-fs
+    mkdir /dev/radio 0775 radio radio
 
 on post-fs-data
     mkdir /data/vendor/wifi 0770 wifi wifi
@@ -6,10 +9,6 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     mkdir /data/vendor/macwifi 0771 system wifi
     mkdir /data/vendor/nvramwifi 0771 system wifi
-
-on boot
-    insmod /vendor/lib/modules/wmt_drv.ko
-    insmod /vendor/lib/modules/connfem.ko
 
 service wmt_loader /vendor/bin/wmt_loader
     class early_hal
@@ -21,3 +20,10 @@ service wmt_launcher /vendor/bin/wmt_launcher -p /vendor/firmware/ -o 1
     class early_hal
     user system
     group system
+
+service mnld /vendor/bin/mnld
+    class main
+    user gps
+    capabilities WAKE_ALARM
+    group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
+    socket mnld stream 660 gps system

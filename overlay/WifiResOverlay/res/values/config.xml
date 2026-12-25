@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MT6781 gen4m driver advertises SAE support via iw phy0 info -->
+    <bool name="config_wifi_softap_sae_supported">true</bool>
+</resources>

@@ -121,6 +121,7 @@ PRODUCT_PACKAGES += \
 # Wi-Fi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
+    WifiResOverlayX670 \
     hostapd \
     libwifi-hal-wrapper:64 \
     wpa_supplicant

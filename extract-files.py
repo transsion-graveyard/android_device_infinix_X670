@@ -61,6 +61,9 @@ blob_fixups: blob_fixups_user_type = {
         "vendor/lib64/libmtkcam_stdutils.so",
         "vendor/lib64/libmtkcam_device3_utils.so",
         "vendor/lib64/libmtkcam_device3_app.so",
+        "vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service",
+        "vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so",
+        "vendor/lib64/libaalservice.so",
     ): blob_fixup()
         .replace_needed("libutils.so", "libutils-v32.so"),
     (

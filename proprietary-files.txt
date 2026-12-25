@@ -63,6 +63,14 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.15.so
 vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
 vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc
 
+# Bluetooth
+vendor/bin/nvram_daemon
+vendor/etc/init/nvram_daemon.rc
+vendor/etc/permissions/android.hardware.bluetooth.xml
+vendor/etc/permissions/android.hardware.bluetooth_le.xml
+vendor/lib64/libbluetooth_mtk.so
+vendor/lib64/libbt-vendor.so
+
 # Sensors
 vendor/etc/init/hw/init.sensor_1_0.rc
 vendor/etc/sensors/hals.conf

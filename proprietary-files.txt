@@ -12,7 +12,6 @@ vendor/lib64/libnvram_sec.so
 # Fingerprint
 vendor/app/mcRegistry/85fbf4ccc2fd4a32922a4e90c56179de.tabin
 vendor/etc/init/vendor.fpsensor.rc
-vendor/etc/permissions/android.hardware.fingerprint.xml
 vendor/lib64/hw/fpsensor_fingerprint.default.so
 
 # Codec2 (libs/configs for source android.hardware.media.c2-mtk-service)
@@ -301,8 +300,6 @@ vendor/etc/audio_param/preset_voip.bin
 # Bluetooth
 vendor/bin/nvram_daemon
 vendor/etc/init/nvram_daemon.rc
-vendor/etc/permissions/android.hardware.bluetooth.xml
-vendor/etc/permissions/android.hardware.bluetooth_le.xml
 vendor/lib64/libbluetooth_mtk.so
 vendor/lib64/libbt-vendor.so
 
@@ -313,8 +310,6 @@ vendor/bin/hw/mtkfusionrild
 vendor/etc/init/init.cccimdinit.rc
 vendor/etc/init/init.cccirpcd.rc
 vendor/etc/init/mtkrild.rc
-vendor/etc/permissions/android.hardware.telephony.gsm.xml
-vendor/etc/permissions/android.hardware.telephony.ims.xml
 vendor/lib64/libcares_naptr.so
 vendor/lib64/libccci_util.so
 vendor/lib64/libmipc.so
@@ -362,9 +357,6 @@ vendor/etc/init/wlan_assistant.rc
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
-vendor/etc/permissions/android.hardware.wifi.direct.xml
-vendor/etc/permissions/android.hardware.wifi.passpoint.xml
-vendor/etc/permissions/android.hardware.wifi.xml
 vendor/firmware/WIFI_RAM_CODE_soc2_2_2_1.bin
 vendor/firmware/WIFI_RAM_CODE_soc2_2_2a_1.bin
 vendor/firmware/soc2_2_ram_wifi_2_1_hdr.bin
@@ -749,3 +741,14 @@ vendor/lib/libmtkrillog.so
 vendor/bin/hw/vendor.transsion.hardware.trancam.trancamserver@1.0-service
 vendor/etc/init/vendor.transsion.hardware.trancam.trancamserver@1.0-service.rc
 vendor/etc/vintf/manifest/vendor.transsion.hardware.trancam.trancamserver@1.0.xml
+
+# Secure Element
+vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
+vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
+vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
+
+# Tether Offload
+vendor/bin/hw/tetheroffloadservice
+vendor/etc/init/tetheroffloadservice.rc
+vendor/lib64/libforkexecwrap.so
+vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so

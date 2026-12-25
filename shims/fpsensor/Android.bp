@@ -1,0 +1,8 @@
+cc_library_shared {
+    name: "libfp_log_shim",
+    srcs: ["fp_log_shim.c"],
+    shared_libs: [
+        "liblog",
+    ],
+    vendor: true,
+}

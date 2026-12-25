@@ -42,6 +42,8 @@ blob_fixups: blob_fixups_user_type = {
     "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
         .replace_needed("libalsautils.so", "libalsautils-v31.so")
         .add_needed("libtinyalsa_mtk_shim.so"),
+    "vendor/lib64/hw/fpsensor_fingerprint.default.so": blob_fixup()
+        .add_needed("libfp_log_shim.so"),
     (
         "vendor/bin/hw/android.hardware.gnss-service.mediatek",
         "vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so",

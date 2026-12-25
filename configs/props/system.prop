@@ -1,0 +1,4 @@
+# Minimal system properties for Infinix X670 (MT6781)
+
+# Audio
+ro.config.media_vol_steps=15

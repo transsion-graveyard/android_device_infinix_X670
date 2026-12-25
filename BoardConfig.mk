@@ -116,6 +116,7 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.mt6781
 
 # Properties
+TARGET_SYSTEM_PROP += $(CONFIGS_PATH)/props/system.prop
 TARGET_VENDOR_PROP += $(CONFIGS_PATH)/props/vendor.prop
 
 # Verified Boot

@@ -1150,3 +1150,24 @@ vendor/lib64/pbrogc02m1b_mipi_raw_tuning.so
 vendor/lib64/pbrohi1631q_mipi_raw_tuning.so
 vendor/lib64/pbroov02b1b_mipi_raw_tuning.so
 vendor/lib64/pbros5kjn1_mipi_raw_tuning.so
+
+# IMS / VoLTE / VoWiFi
+vendor/bin/epdg_wod
+vendor/bin/volte_clientapi_ua
+vendor/bin/volte_imcb
+vendor/bin/volte_imsm_93
+vendor/bin/volte_md_status
+vendor/bin/volte_stack
+vendor/bin/volte_ua
+vendor/etc/init/init.volte_imcb.rc
+vendor/etc/init/init.volte_imsm_93.rc
+vendor/etc/init/init.volte_md_status.rc
+vendor/etc/init/init.volte_stack.rc
+vendor/etc/init/init.volte_ua.rc
+vendor/etc/init/volte_clientapi_ua.rc
+vendor/lib/libipsec_ims_shr.so
+vendor/lib/libverno.so
+vendor/lib/libvolte_core_shr.so
+vendor/lib/libvolte_xdmc_shr.so
+vendor/lib64/libwo.so
+vendor/lib64/vendor.mediatek.hardware.clientapi@1.0.so

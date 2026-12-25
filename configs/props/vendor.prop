@@ -105,3 +105,11 @@ persist.radio.multisim.config=dsds
 ro.vendor.radio.max.multisim=dsds
 telephony.active_modems.max_count=2
 ro.telephony.iwlan_operation_mode=AP-assisted
+
+# IMS / VoLTE / VoWiFi
+ro.vendor.md_auto_setup_ims=1
+persist.vendor.mims_support=2
+persist.vendor.mtk_dynamic_ims_switch=1
+persist.vendor.mtk_wfc_support=1
+persist.vendor.mtk.volte.enable=1
+persist.vendor.mtk_ct_volte_support=3

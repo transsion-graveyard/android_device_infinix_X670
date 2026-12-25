@@ -48,6 +48,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed("libsensorndkbridge.so", "android.hardware.sensors@1.0-convert-shared.so"),
     "vendor/lib64/libmnl.so": blob_fixup()
         .add_needed("libcutils.so"),
+    "vendor/bin/hw/mtkfusionrild": blob_fixup()
+        .add_needed("libutils-v32.so"),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

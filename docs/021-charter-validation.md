@@ -20,7 +20,7 @@ saja tidak cukup.
 | GNSS/GPS | Service OK (fix luar ruangan belum) | `vendor.gnss-default`, `mnld`, `agpsd` running; `android.hardware.gnss.IGnss/default` `found` + `android.hardware.gnss@2.1::IGnss/default` `DM,FC Y` (`gnss-mtk.xml` + `gnss@2.1-service.xml`, `libDR`, `libmnl`) |
 | Codec2 (video HW) | Service OK (uji decode/encode nyata belum) | Source `android.hardware.media.c2-mtk-service` running (setelah 2 seccomp policy); `android.hardware.media.c2@{1.0,1.1,1.2}::IComponentStore/default` `DM,FC Y` |
 | Vibrator | OK (getar fisik belum dikonfirmasi) | Source AIDL `android.hardware.vibrator-service.mediatek` running; `android.hardware.vibrator.IVibrator/default` `found`; `VibratorManagerService` aktif |
-| RIL/Telephony | Link OK (rc/SIM belum diuji) | `/dev/ccci_*` ada; `mtkfusionrild`, `ccci_mdinit`, `ccci_rpcd` lolos `timeout 1` link check (`libsysenv.so` + `libbase_shim.so`, `radio@1.2..1.6`, `radio.config@1.0..1.3`) |
+| RIL/Telephony | Run OK 3s (SIM/call/data belum diuji) | `/dev/ccci_*` ada; `ccci_mdinit`, `ccci_rpcd`, `mtkfusionrild` berjalan tanpa crash setelah `.add_needed("libutils-v32.so")` (fix `Pointer tag truncated`, pola Fleur/X6812B) + `libsysenv.so`/`libbase_shim.so` + `radio@1.2..1.6` |
 | Camera | Audit selesai | `camerahalserver` + `camera.provider@2.6` + 258 lib stock |
 | SD card & exFAT | Kernel OK | `/dev/block/mmcblk0p1` dan `exfat` ada di `/proc/filesystems`; mount fisik belum diuji |
 | NFC / IR | Tidak ada di SKU | Tidak ditemukan binary/manifest/HAL di dump stock X670 |

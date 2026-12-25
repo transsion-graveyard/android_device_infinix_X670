@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Default for Settings.Global.DEVICE_NAME (used when no custom name is set). -->
     <string name="def_device_name_simple" translatable="false">Infinix NOTE 12</string>
 </resources>

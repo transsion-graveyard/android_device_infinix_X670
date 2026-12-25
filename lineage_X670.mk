@@ -19,6 +19,7 @@ PRODUCT_SYSTEM_NAME := X670
 PRODUCT_GMS_CLIENTID_BASE := android-transsion
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="sys_tssi_64_infinix-user 13 TP1A.220624.014 548390 release-key" \
     BuildFingerprint=Infinix/X670-GL/Infinix-X670:13/TP1A.220624.014/240224V556:user/release-keys \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 

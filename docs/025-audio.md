@@ -32,3 +32,13 @@ audio policy memuat module `bluetooth` dengan route `a2dp output`/`BT A2DP Out`.
 Properti `bluetooth.profile.a2dp.source.enabled=true` (dan AVRCP/HFP/HID/MAP/
 PBAP) mengaktifkan A2DP Source (sebelumnya `A2DP Source State: Disabled`).
 Pairing dan suara A2DP/SCO nyata tetap harus diuji dengan headset nyata.
+
+Catatan crash yang sudah diatasi: tanpa `aurisys_config*.xml` playback crash
+di `new_aurisys_lib_manager`; tanpa `libblisrc32_vendor`/`libmtklimiter_vendor`/
+`libmtkshifter_vendor`/`libmtk_drvb` 64-bit (dan `libtinyalsa.so` 64-bit dari
+system stock), dlopen/playback crash di `aurisys_pool_buf_formatter_init` atau
+gagal memuat HAL. File dikonfigurasi di `proprietary-files.txt`; `init.mt6781.rc`
+membuat `/data/vendor/audiohal/audio_param` untuk `AudioParamParser-vnd`.
+Setelah perbaikan: probe AAudio selesai `frames=96000`, HAL tetap running
+(`init.svc.vendor.audio-hal=running`), audio policy memuat module `bluetooth`
+dan A2DP provider terdaftar.

@@ -9,6 +9,11 @@ vendor/lib64/libcustom_nvram.so
 vendor/lib64/libnvram.so
 vendor/lib64/libnvram_sec.so
 
+# Fingerprint
+vendor/etc/init/vendor.fpsensor.rc
+vendor/etc/permissions/android.hardware.fingerprint.xml
+vendor/lib64/hw/fpsensor_fingerprint.default.so;SYMLINK=vendor/lib64/hw/fingerprint.fpsensor.so
+
 # Gatekeeper
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.trustonic.so
 
@@ -64,6 +69,9 @@ vendor/bin/hw/android.hardware.keymaster@4.1-service.trustonic
 vendor/etc/init/android.hardware.keymaster@4.1-service.trustonic.rc
 
 # Audio
+vendor/etc/aurisys_config.xml
+vendor/etc/aurisys_config_fs.xml
+vendor/etc/aurisys_config_rv.xml
 vendor/etc/default_volume_tables.xml
 vendor/lib64/hw/audio.primary.mt6781.so
 vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v31.so;FIX_SONAME

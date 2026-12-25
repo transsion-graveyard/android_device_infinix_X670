@@ -40,3 +40,6 @@ ro.surface_flinger.protected_contents=true
 
 # TEE / Gatekeeper
 ro.hardware.gatekeeper=trustonic
+
+# Fingerprint
+ro.hardware.fingerprint=fpsensor

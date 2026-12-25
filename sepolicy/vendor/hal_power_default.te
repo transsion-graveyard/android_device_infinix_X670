@@ -1,0 +1,2 @@
+allow hal_power_default sysfs_ged:dir search;
+allow hal_power_default sysfs_ged:file rw_file_perms;

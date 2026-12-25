@@ -71,6 +71,9 @@ ro.hardware.fingerprint=fpsensor
 # Camera
 camera.disable_zsl_mode=1
 ro.vendor.mtk_cam_security_support=0
+
+# Codec2 (use AIDL HAL path for android.hardware.media.c2-mtk-service)
+media.c2.hal.selection=aidl
 ro.vendor.camera3.zsl.default=270
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=7
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6

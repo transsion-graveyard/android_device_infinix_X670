@@ -1,0 +1,51 @@
+diff --git a/core/jni/android_util_Process.cpp b/core/jni/android_util_Process.cpp
+index bdcf5ce4d..a1ab93afe 100644
+--- a/core/jni/android_util_Process.cpp
++++ b/core/jni/android_util_Process.cpp
+@@ -238,8 +238,44 @@ void android_os_Process_setThreadAffinity(JNIEnv* env, jobject clazz, int tid, j
+     cpu_set_t target_cpu_set;
+     CPU_ZERO(&target_cpu_set);
+ 
+-    std::vector<int32_t> small_cores = {0, 1, 2, 3};
+-    std::vector<int32_t> big_cores = {4, 5, 6, 7};
++    static const auto core_groups = []() -> std::pair<std::vector<int32_t>, std::vector<int32_t>> {
++        std::vector<int32_t> small;
++        std::vector<int32_t> big;
++        int ncpus = sysconf(_SC_NPROCESSORS_CONF);
++        std::vector<std::pair<int32_t, long long>> freqs;
++        long long min_freq = -1;
++        long long max_freq = -1;
++        for (int i = 0; i < ncpus; i++) {
++            char path[96];
++            snprintf(path, sizeof(path),
++                     "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", i);
++            FILE* fp = fopen(path, "r");
++            if (!fp) continue;
++            long long f = 0;
++            if (fscanf(fp, "%lld", &f) == 1 && f > 0) {
++                freqs.emplace_back(i, f);
++                if (min_freq < 0 || f < min_freq) min_freq = f;
++                if (f > max_freq) max_freq = f;
++            }
++            fclose(fp);
++        }
++        if (min_freq > 0 && max_freq > min_freq) {
++            for (const auto& entry : freqs) {
++                if (entry.second > min_freq) {
++                    big.push_back(entry.first);
++                } else {
++                    small.push_back(entry.first);
++                }
++            }
++        }
++        if (small.empty() || big.empty()) {
++            small = {0, 1, 2, 3};
++            big = {4, 5, 6, 7};
++        }
++        return {std::move(small), std::move(big)};
++    }();
++    const auto& small_cores = core_groups.first;
++    const auto& big_cores = core_groups.second;
+ 
+     if (grp == 1) {
+         for (int core : small_cores) {

@@ -50,4 +50,8 @@ commit `90a6692` → `fc2df3b` → `b5e9ca8` → `1ef8033` → `dcf0a5e` → `14
 
 ## Tindak Lanjut Persistensi
 - `init.mt6781.rc` dan `configs/powerhint.json` sudah di-commit di device tree (masuk otomatis pada rebuild `vendor.img` berikutnya).
-- Patch minimal `frameworks/base/core/jni/android_util_Process.cpp` saat ini di-bind-mount sementara di `/system/lib64/libandroid_runtime.so` (masuk permanen saat rebuild `system.img`).
+- Patch minimal `frameworks/base/core/jni/android_util_Process.cpp` disimpan di [patches/frameworks_base/0001-Process-detect-big-little-clusters-dynamically.patch](../patches/frameworks_base/0001-Process-detect-big-little-clusters-dynamically.patch) dan saat ini di-bind-mount sementara di `/system/lib64/libandroid_runtime.so` (masuk permanen saat rebuild `system.img`).
+- Uji A/B ulang **unpatched (`4-7`) + DT tuning** vs **patched (`6-7`) + DT tuning**:
+  - Cold `Launcher3`: `1.71%` (`p99=73 ms`, `Slow issue=3`) → **`0.00%` (`p99=15 ms`, `Slow issue=0`)**.
+  - Cold `SystemUI`: `4.19%` (`p95=21 / p99=34 ms`) → **`0.89%` (`p95=11 / p99=16 ms`)**.
+  - 5× Shade `SystemUI`: `2.05%` (`p90=16 / p95=19 / p99=22 ms`) → **`1.37%` (`p90=14 / p95=17 / p99=21 ms`)**.

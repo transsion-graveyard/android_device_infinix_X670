@@ -122,6 +122,8 @@ on property:sys.boot_completed=1
     setprop vendor.powerhal.init 1
 
     # Scheduler, per-policy schedutil, and GPU DVFS tuning
+    write /proc/sys/kernel/sched_latency_ns 4000000
+    write /proc/sys/kernel/sched_min_granularity_ns 500000
     write /proc/sys/kernel/sched_migration_cost_ns 200000
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
@@ -131,6 +133,20 @@ on property:sys.boot_completed=1
     write /sys/kernel/ged/hal/timer_base_dvfs_margin 50
     # Min GPU OPP on X670 kernel is 56 (300 MHz); total_gpu_freq_level_count=57
     write /sys/kernel/ged/hal/custom_boost_gpu_freq 56
+
+    # CPU shares (prioritize top-app/foreground/camera over dex2oat)
+    write /dev/cpuctl/top-app/cpu.shares 20480
+    write /dev/cpuctl/foreground/cpu.shares 20480
+    write /dev/cpuctl/camera-daemon/cpu.shares 20480
+    write /dev/cpuctl/dex2oat/cpu.shares 512
+
+    # UFS I/O tuning (A/B verified: read_ahead_kb=256, iostats=0)
+    write /sys/block/sda/queue/read_ahead_kb 256
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sdb/queue/read_ahead_kb 256
+    write /sys/block/sdb/queue/iostats 0
+    write /sys/block/sdc/queue/read_ahead_kb 256
+    write /sys/block/sdc/queue/iostats 0
 
     # Touch boost
     write /proc/perfmgr/tchbst/user/usrtch "enable 1"

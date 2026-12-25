@@ -38,8 +38,6 @@ blob_fixups: blob_fixups_user_type = {
     "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
         .replace_needed("libalsautils.so", "libalsautils-v31.so")
         .replace_needed("libtinyalsa.so", "libtinyalsa-mtk.so"),
-    "vendor/lib64/hw/fpsensor_fingerprint.default.so": blob_fixup()
-        .binary_regex_replace(b"fpsensor_fingerprint\x00", b"fingerprint\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"),
     (
         "vendor/bin/hw/android.hardware.gnss-service.mediatek",
         "vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so",
@@ -77,8 +75,6 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version("AHardwareBuffer_lockPlanes")
         .clear_symbol_version("AHardwareBuffer_release")
         .clear_symbol_version("AHardwareBuffer_unlock"),
-    "vendor/etc/media_codecs_c2.xml": blob_fixup()
-        .binary_regex_replace(b"\xef\xbb\xbf<\\?xml", b"<?xml"),
     (
         "vendor/lib64/libcodec2_mtk_c2store.so",
         "vendor/lib64/libcodec2_mtk_vdec.so",

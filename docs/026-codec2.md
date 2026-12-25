@@ -18,7 +18,7 @@ dan `akifakif32/android_device_infinix_X6833B`.
 1. **Konfigurasi XML Codec2 tidak dimuat:**
    - `/vendor/etc/mtk_platform_codecs_config.xml` dan `/vendor/etc/media_profiles_V1_0.xml` belum ada.
    - `/vendor/etc/media_codecs.xml` stock hanya menyertakan XML audio; `media_codecs_c2.xml` hanya dimuat jika `ro.media.xml_variant.codecs=_c2` diset di `configs/props/system.prop`.
-   - File stock `vendor/etc/media_codecs_c2.xml` diawali UTF-8 BOM (`\xef\xbb\xbf<?xml`); BOM dihapus via `extract-files.py` (`binary_regex_replace`).
+   - File stock `vendor/etc/media_codecs_c2.xml` diawali UTF-8 BOM (`\xef\xbb\xbf<?xml`); salinan tanpa BOM diletakkan di `configs/media_codecs_c2.xml` dan di-copy via `device.mk` (tidak lagi memakai `binary_regex_replace` di `extract-files.py`).
 2. **Daemon firmware VCU (`vpud`) hilang:**
    - Kernel menolak `/dev/video0` dengan `fops_vcodec_open:103: Invalid vcu firmware, should be 0.2.14!` (`EPERM`).
    - Ditambahkan `vendor/bin/vpud`, `vendor/etc/init/vpud.rc`, 12 blob 32-bit `vendor/lib/*.so` (ditambah `libion.vendor:32` dan `libmtkperf_client_vendor:32` dari source di `device.mk`; `libaedv.so` dan `libmtk_drvb.so` sudah ada di `proprietary-files.txt`), serta izin `/dev/vcu` (`0660 media:system`) di `rootdir/etc/init/hw/init.mt6781.rc`.

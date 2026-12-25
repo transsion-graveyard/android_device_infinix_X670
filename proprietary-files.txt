@@ -10,6 +10,7 @@ vendor/lib64/libnvram.so
 vendor/lib64/libnvram_sec.so
 
 # Fingerprint
+vendor/app/mcRegistry/85fbf4ccc2fd4a32922a4e90c56179de.tabin
 vendor/etc/init/vendor.fpsensor.rc
 vendor/etc/permissions/android.hardware.fingerprint.xml
 vendor/lib64/hw/fpsensor_fingerprint.default.so;SYMLINK=vendor/lib64/hw/fingerprint.fpsensor.so

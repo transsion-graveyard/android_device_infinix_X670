@@ -12,7 +12,7 @@ saja tidak cukup.
 | Boot, Display, Lights | OK | `boot_completed=1`, Mali-G57 MC2, `android.hardware.light-service.lineage`, MDP overlay permissions |
 | USB | OK | Source AIDL `IUsb` v3 (`android.hardware.usb-service.mediatek-legacy`), 4/4 mode (PTP/RNDIS/MTP/ADB) |
 | Baterai | OK (discharge belum diuji) | Multilib + `fuelgauged`, kernel/HAL/framework/UI = `100`, `vendor.service.nvram_init=Ready` |
-| Sensor | Parsial | 13 sensor terdaftar; accel 703 valid, mag 175 valid, light 1 valid. Gyro `ts=0` (`scp_sensorHub_req_send fail!`), proximity perlu stimulus fisik |
+| Sensor | Parsial | 13 sensor terdaftar; `ACCELEROMETER` (`mxc4005xc`) valid live (`0.34, 1.11, 9.77`), `MAGNETOMETER` (`mmc5603_x670`) valid, `LIGHT` (`stk33562_l`) valid. `GYROSCOPE` (`MTK`) `ts=0` (kernel hanya mengaktifkan `CONFIG_MTK_GYROHUB=y`, tanpa driver chip gyro fisik; `mxc4005xc` adalah 3-axis accel). Proximity (`stk33562_p`) perlu stimulus fisik |
 | Wi-Fi | Parsial (scan OK) | Source `android.hardware.wifi-service`/`wpa_supplicant`/`hostapd` + `libwifi-hal-mtk.so`; scan menemukan jaringan. WPA/hotspot belum diuji |
 | Bluetooth | OK (toggle OK) | Source AIDL `android.hardware.bluetooth-service.mediatek` + upstream `011c4155` (`LinkToDeath`); `ON -> OFF -> ON` tanpa crash. Scan/pairing/audio BT nyata belum diuji |
 | Audio | OK (64-bit, speaker nyata belum) | `run_64bit=true`, `audio.primary.mt6781.so` + `libalsautils-v31.so;FIX_SONAME` (tanpa patch source), `IBluetoothAudioProviderFactory/default` `found`, volume `[0..25]` (7/25), `audio.bluetooth.default`/`audio.r_submix.default` termuat |

@@ -57,6 +57,8 @@ on post-fs
     chown system camera /dev/camera-rsc
     chmod 0660 /dev/flashlight
     chown system camera /dev/flashlight
+    chmod 0660 /dev/MAINAF
+    chown system camera /dev/MAINAF
     mkdir /dev/radio 0775 radio radio
 
 on post-fs-data

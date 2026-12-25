@@ -38,6 +38,8 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 > **ATURAN KERAS — VERIFIKASI ERROR/WARNING DI SOURCE AOSP/KERNEL.** Sebelum menyimpulkan arti kode error atau warning (mis. `-38`, `-EPIPE`, `Broken pipe`), selalu grep dan baca definisi/callsite aslinya di source AOSP (`~/crdroid`) atau kernel sebelum membuat asumsi atau mengubah file. Contoh nyata: `-38` = `INVALID_OPERATION` = `-ENOSYS` di `system/core/libutils/include/utils/Errors.h:48`, bukan sembarang kode MTK.
 >
 > **ATURAN KERAS — PERUBAHAN HANYA DI DEVICE TREE.** Jangan memodifikasi source AOSP/eksternal di luar `android_device_infinix_X670` (seperti `external/tinyalsa`, `system/`, `frameworks/`). Jika butuh perubahan, **fork** atau buat **wrapper/shim** di dalam device tree ini (mis. `tinyalsa/`, `shims/`, atau `aidl/`), lalu wire via `device.mk` / `extract-files.py`.
+>
+> **ATURAN KERAS — SELALU PERBARUI `docs/` DAN `AGENTS.md`.** Setiap kali fitur selesai, bug ditemukan/diperbaiki, atau hasil uji baru terverifikasi, **wajib langsung perbarui** dokumen terkait di `docs/` (minimal `docs/021-charter-validation.md` dan dokumen subsistemnya seperti `docs/023-wifi.md`, `docs/025-audio.md`) serta ringkasan status di `AGENTS.md` — jangan menunggu pengguna mengingatkan.
 
 ## Pelajaran & Kesalahan yang Jangan Diulang
 

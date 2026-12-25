@@ -1,5 +1,9 @@
 # Minimal system properties for Infinix X670 (MT6781)
 
+# ADPF
+debug.sf.enable_adpf_cpu_hint=true
+debug.hwui.use_hint_manager=true
+
 # Audio
 ro.audio.silent=0
 ro.audio.usb.period_us=16000

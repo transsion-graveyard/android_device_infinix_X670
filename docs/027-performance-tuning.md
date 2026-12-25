@@ -55,3 +55,25 @@ commit `90a6692` → `fc2df3b` → `b5e9ca8` → `1ef8033` → `dcf0a5e` → `14
   - Cold `Launcher3`: `1.71%` (`p99=73 ms`, `Slow issue=3`) → **`0.00%` (`p99=15 ms`, `Slow issue=0`)**.
   - Cold `SystemUI`: `4.19%` (`p95=21 / p99=34 ms`) → **`0.89%` (`p95=11 / p99=16 ms`)**.
   - 5× Shade `SystemUI`: `2.05%` (`p90=16 / p95=19 / p99=22 ms`) → **`1.37%` (`p90=14 / p95=17 / p99=21 ms`)**.
+
+## Update 2026-12-25 — Fix Osilasi CPU/DRAM saat Beban Berat (`DISPLAY_UPDATE_IMMINENT`)
+Saat pengujian `skynet.cputhrottlingtest` (`774% CPU`, `NI=-10`, `mtktscpu = 74.5–75.9°C`),
+`dumpsys android.hardware.power.IPower/default` membuktikan setiap redraw frame grafik
+memicu `DISPLAY_UPDATE_IMMINENT` (`120 ms`) yang menulis `PerfservCpuFreq=1800000 -1 1923000 -1`,
+`DRAMBoost=0`, dan `CPULittle/BigClusterMinFreq` secara terus-menerus sehingga berbenturan
+dengan `PPM_POLICY_THERMAL`.
+
+Empat node berat tersebut dihapus dari `DISPLAY_UPDATE_IMMINENT` di `configs/power/powerhint.json`
+(`c75a7e3`, menyisakan `TABoostPerf=50` dan `PreferIdle=1 1`). Hasil uji A/B live 30 detik
+(15 sampel × 2 detik):
+
+| Parameter | Sebelum | Sesudah (`c75a7e3`) |
+|---|---|---|
+| `policy0 min` | Osilasi `500000` ↔ `1800000` | Stabil **`500000`** (15/15) |
+| `policy6 min` | Osilasi `774000` ↔ `1923000` | Stabil **`774000`** (15/15) |
+| `DRAMBoost ddr` | Bolak-balik `-1` ↔ `0` | Stabil **`-1`** (15/15) |
+| `policy6 max` | Lompat `1923000` ↔ `1986000` ↔ `2050000` | Stabil **`1923000–1986000`** (~`74.8°C`) |
+| `mtktsAP` | `40.0°C` → `40.7°C` | Stabil **`41.8–41.9°C`** |
+
+*(Kernel `PPM_POLICY_THERMAL` sudah menangani capping ~`75°C`; daemon thermal stock
+belum diperlukan untuk mengatasi osilasi ini.)*

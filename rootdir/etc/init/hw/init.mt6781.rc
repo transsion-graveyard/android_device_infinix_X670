@@ -6,11 +6,11 @@ on init
     # Support legacy paths
     symlink /sdcard /mnt/sdcard
 
-    # Update cpus for cpuset cgroup (keep BIG cores 6-7 reserved for top-app)
-    write /dev/cpuset/foreground/cpus 0-5
+    # Update cpus for cpuset cgroup (A/B tested: 0-7/0-5 beat 0-5/0-3 on both SystemUI and Launcher3)
+    write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground/boost/cpus 0-7
-    write /dev/cpuset/background/cpus 0-3
-    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/background/cpus 0-5
+    write /dev/cpuset/system-background/cpus 0-5
     write /dev/cpuset/top-app/cpus 0-7
 
 on late-init
@@ -127,7 +127,8 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 20000
     write /sys/kernel/ged/hal/dvfs_margin_value 130
     write /sys/kernel/ged/hal/timer_base_dvfs_margin 50
-    write /sys/kernel/ged/hal/custom_boost_gpu_freq 48
+    # Min GPU OPP on X670 kernel is 56 (300 MHz); total_gpu_freq_level_count=57
+    write /sys/kernel/ged/hal/custom_boost_gpu_freq 56
 
     # Touch boost
     write /proc/perfmgr/tchbst/user/usrtch "enable 1"

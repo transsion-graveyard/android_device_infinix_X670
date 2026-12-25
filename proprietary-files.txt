@@ -811,9 +811,13 @@ vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.1.so
 # Picture Quality
 vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
+vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
 vendor/lib64/libaal_cust.so
 vendor/lib64/libaal_key.so
 vendor/lib64/libaal_mtk.so
+vendor/lib64/libaalservice.so
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.0.so
+vendor/lib64/vendor.mediatek.hardware.mmagent@1.1.so
 vendor/lib64/libpqframework.so
 vendor/lib64/librgbwlightsensor.so
 

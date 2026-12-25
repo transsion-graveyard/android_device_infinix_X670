@@ -63,6 +63,8 @@ on post-fs
     chown media media /dev/MTK_SMI
     chmod 0660 /dev/usip
     chown media media /dev/usip
+    chmod 0660 /dev/vcu
+    chown media system /dev/vcu
     mkdir /dev/radio 0775 radio radio
 
 on post-fs-data

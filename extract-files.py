@@ -77,6 +77,16 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version("AHardwareBuffer_lockPlanes")
         .clear_symbol_version("AHardwareBuffer_release")
         .clear_symbol_version("AHardwareBuffer_unlock"),
+    "vendor/etc/media_codecs_c2.xml": blob_fixup()
+        .binary_regex_replace(b"\xef\xbb\xbf<?xml", b"<?xml"),
+    (
+        "vendor/lib64/libcodec2_mtk_c2store.so",
+        "vendor/lib64/libcodec2_mtk_vdec.so",
+        "vendor/lib64/libcodec2_mtk_venc.so",
+        "vendor/lib64/libcodec2_vpp_qt_plugin.so",
+        "vendor/lib64/libcodec2_vpp_rs_plugin.so",
+    ): blob_fixup()
+        .replace_needed("libstagefright_foundation.so", "libstagefright_foundation-v33.so"),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

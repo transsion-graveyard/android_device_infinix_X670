@@ -39,3 +39,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 023 | Wi-Fi MT6631 / MT6781 | STA + Hotspot WPA2/WPA3 (`ap0`) terverifikasi | [023-wifi.md](023-wifi.md) |
 | 024 | Bluetooth MT6631 / MT6781 | Source service + adapter ON | [024-bluetooth.md](024-bluetooth.md) |
 | 025 | Audio MTK dan Bluetooth Audio | Musik + loudspeaker call OK; earpiece & BT vol 1/15 pending | [025-audio.md](025-audio.md) |
+| 026 | Hardware Media Codec2 (`c2.mtk.*` + `vpud`) | 13/13 HW codec + HW `h264` encode verified | [026-codec2.md](026-codec2.md) |

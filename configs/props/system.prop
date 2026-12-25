@@ -3,8 +3,10 @@
 # Audio
 ro.config.media_vol_steps=15
 
-# Codec2 (required for GraphicBufferSource input surface without OMX service)
+# Codec2 (required for GraphicBufferSource input surface without OMX service,
+# and to load media_codecs_c2.xml instead of audio-only media_codecs.xml)
 debug.stagefright.c2inputsurface=-1
+ro.media.xml_variant.codecs=_c2
 
 # SurfaceFlinger (verified in VsyncConfiguration.cpp & SurfaceFlinger.cpp, matching stock X670)
 debug.sf.use_phase_offsets_as_durations=1

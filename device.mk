@@ -83,8 +83,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/SpeechVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/SpeechVol_AudioParam.xml
 
 # Codec2 (AIDL source service)
+$(call soong_config_set_bool,android_hardware_mediatek_codec2,link_v33_libstagefright_foundation,true)
+
 PRODUCT_PACKAGES += \
-    android.hardware.media.c2-mtk-service
+    android.hardware.media.c2-mtk-service \
+    libion.vendor:32 \
+    libmtkperf_client_vendor:32
 
 # Display
 PRODUCT_PACKAGES += \

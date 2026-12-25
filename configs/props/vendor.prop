@@ -19,6 +19,11 @@ bluetooth.profile.hid.device.enabled=true
 bluetooth.profile.map.server.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.opp.enabled=true
+bluetooth.profile.pan.nap.enabled=true
+bluetooth.profile.pan.panu.enabled=true
+bluetooth.profile.bas.client.enabled=true
+bluetooth.profile.asha.central.enabled=true
+bluetooth.profile.sap.server.enabled=true
 
 # Wi-Fi
 ro.vendor.wlan.gen=gen4m
@@ -41,6 +46,21 @@ ro.hardware.vulkan=mali
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.protected_contents=true
+ro.surface_flinger.supports_background_blur=0
+
+# PowerHAL (InteractionHandler.cpp:46-51)
+vendor.powerhal.interaction.offset=0
+vendor.powerhal.interaction.min=100
+vendor.powerhal.interaction.max=1000
+
+# LMK (system/memory/lmkd/lmkd.cpp)
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_complete_stall_ms=150
+ro.lmk.swap_free_low_percentage=20
+ro.lmk.swap_util_max=90
+ro.lmk.thrashing_limit=25
+ro.lmk.thrashing_limit_decay=50
 
 # TEE / Gatekeeper
 ro.hardware.gatekeeper=trustonic

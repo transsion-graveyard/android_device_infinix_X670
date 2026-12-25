@@ -76,6 +76,26 @@
       "ResetOnInit": true
     },
     {
+      "Name": "TABoostPerf",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_boost",
+      "Values": [
+        "50",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "PreferIdle",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_prefer_idle",
+      "Values": [
+        "1 1",
+        "0 0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
       "Name": "PowerHALMainState",
       "Path": "vendor.powerhal.state",
       "Values": [
@@ -154,6 +174,18 @@
       "Value": "1"
     },
     {
+      "PowerHint": "LAUNCH",
+      "Node": "TABoostPerf",
+      "Duration": 3000,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "PreferIdle",
+      "Duration": 3000,
+      "Value": "1 1"
+    },
+    {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1000,
@@ -170,6 +202,18 @@
       "Node": "GPUBoostEnable",
       "Duration": 1000,
       "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "TABoostPerf",
+      "Duration": 1000,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "PreferIdle",
+      "Duration": 1000,
+      "Value": "1 1"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -212,6 +256,18 @@
       "Node": "CPUBigClusterMinFreq",
       "Duration": 120,
       "Value": "1530000"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "TABoostPerf",
+      "Duration": 120,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "PreferIdle",
+      "Duration": 120,
+      "Value": "1 1"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",

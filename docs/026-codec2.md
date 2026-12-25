@@ -41,3 +41,13 @@ dan `akifakif32/android_device_infinix_X6833B`.
   - `/data/local/tmp/hw_rec.mp4`: `490307` bytes (`479K`), `MOOV atom written`, `stop()` & `release()` bersih
   - `ffprobe`: `codec_name=h264`, `width=1080`, `height=2400`, `duration=0.740189`
   - Buffer crash kosong.
+
+## Pembaruan 25 Desember 2026 (`30eb0ce` / `d5b5321`)
+
+- **`media.c2.hal.selection=aidl`** ditambahkan ke `configs/props/vendor.prop`:
+  - `android.hardware.media.c2.IComponentStore/default` (AIDL) terdaftar di `service list`.
+  - `CCodec` membuat `aidl based PersistentSurface` saat `debug.stagefright.c2inputsurface=-1` (`configs/props/system.prop`).
+- **Verifikasi build `system.img`, `vendor.img`, `system_ext.img` (`d5b5321`):**
+  - `readelf -d out/target/product/X670/vendor/bin/hw/android.hardware.media.c2-mtk-service` mengonfirmasi `DT_NEEDED: libstagefright_foundation-v33.so` (menghilangkan deadlock `C2MtkComponent::start()` yang muncul di binary lama).
+  - `vendor/build.prop`: `media.c2.hal.selection=aidl`.
+  - `system/build.prop`: `debug.stagefright.c2inputsurface=-1`, `ro.media.xml_variant.codecs=_c2`.

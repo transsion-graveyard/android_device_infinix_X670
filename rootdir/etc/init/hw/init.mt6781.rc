@@ -6,11 +6,11 @@ on init
     # Support legacy paths
     symlink /sdcard /mnt/sdcard
 
-    # Update cpus for cpuset cgroup (A/B tested: 0-7/0-5 beat 0-5/0-3 on both SystemUI and Launcher3)
+    # Update cpus for cpuset cgroup (surfaceflinger runs in /system-background, keep 0-7 so SF can use BIG cores 6-7)
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground/boost/cpus 0-7
     write /dev/cpuset/background/cpus 0-5
-    write /dev/cpuset/system-background/cpus 0-5
+    write /dev/cpuset/system-background/cpus 0-7
     write /dev/cpuset/top-app/cpus 0-7
 
 on late-init

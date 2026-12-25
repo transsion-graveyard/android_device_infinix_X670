@@ -23,6 +23,11 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Infinix/X670-GL/Infinix-X670:13/TP1A.220624.014/240224V556:user/release-keys \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
+# AxionOS
+AXION_CAMERA_REAR_INFO := 50,2
+AXION_CAMERA_FRONT_INFO := 16
+AXION_PROCESSOR := MediaTek_Helio_G96
+
 # crDroid / Lineage exclusions
 TARGET_EXCLUDES_AUDIOFX := true
 TARGET_DISABLE_MATLOG := true

@@ -54,6 +54,7 @@
     <integer name="config_screenBrightnessDoze">5</integer>
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
     <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+    <bool name="config_supportDoubleTapWake">true</bool>
 
     <!-- Side-mounted power-button fingerprint sensor -->
     <string-array name="config_biometric_sensors" translatable="false">

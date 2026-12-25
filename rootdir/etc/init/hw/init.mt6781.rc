@@ -89,6 +89,8 @@ on post-fs-data
     chmod 0660 /sys/kernel/ged/hal/timer_base_dvfs_margin
     chown system system /sys/kernel/ged/hal/custom_boost_gpu_freq
     chmod 0660 /sys/kernel/ged/hal/custom_boost_gpu_freq
+    chown system system /proc/gesture_function
+    chmod 0660 /proc/gesture_function
     mkdir /data/vendor/audio 0770 audio audio
     mkdir /data/vendor/audio/dts 0771 media audio
     mkdir /data/vendor/audiohal 0771 system audio

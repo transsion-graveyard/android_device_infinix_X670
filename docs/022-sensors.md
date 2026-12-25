@@ -32,12 +32,31 @@ pada overlay milik root. Setelah reboot, `sensors.mt6781.so` termuat dan
 
 Probe `adb_sensor_events` (3,5 detik): tipe 1 menghasilkan 703 event valid,
 tipe 2 menghasilkan 175 event valid. Gyro tipe 4 menghasilkan 702 event
-`timestamp=0 data=0,0,0 rate=5000` — semuanya ditolak, **belum berfungsi**.
-Light tipe 5 menghasilkan 1 event valid. Proximity tipe 8 belum mengirim event;
-sensor on-change membutuhkan stimulus fisik. Kernel mencatat `[GYRO] Cannot find
-gyro device!` dan beberapa `scp_sensorHub_req_send fail!`; itu hipotesis berikutnya,
-bukan alasan untuk menghapus sensor gyro. Jangan menganggap 13 sensor terdaftar
-sebagai bukti semuanya berfungsi.
+`timestamp=0 data=0,0,0 rate=5000` — semuanya ditolak.
+
+**Update 2026-12-25 (`libmmc5603_x670.so`):**
+Saat diperiksa live, `MAGNETOMETER` dan `ORIENTATION` sempat kembali mengeluarkan
+`0.00, 0.00, 0.00` dan `GYROSCOPE` mengeluarkan `ts=0, 0.00`. Penyebabnya:
+`sensors.mt6781.so` membaca `/sys/class/sensor/m_mag_misc/maglibinfo`
+(`mmc5603_x670`) lalu me-`dlopen()` **`libmmc5603_x670.so`**, tetapi library itu
+hilang dari `proprietary-files.txt` dan `/vendor/lib64/` (ada di stock dump,
+`DT_SONAME` asli `libmmc5603.so`).
+
+Setelah `vendor/lib64/libmmc5603_x670.so;FIX_SONAME` ditambahkan ke
+`proprietary-files.txt` (`# Sensors`), di-push live, dan
+`vendor.sensors-hal-2-0-multihal` di-restart:
+- `VendorInterface: get lib_interface success.` (`MEMSIC_CALI_20211207`, memakai
+  SI Matrix default karena `/vendor/etc/magpara` tidak ada di stock dump).
+- `MAGNETOMETER`: valid (`27.77, 20.16, 22.95` → `34.12, 13.09, 18.51`).
+- `ORIENTATION`: valid (`275.23, -12.18, 77.79` → `281.00, -28.23, 61.75`).
+- `GYROSCOPE` (`VGyroscope` virtual MEMSIC): valid (`0.01, 0.15, 0.61` →
+  `0.09, -0.14, -0.59`).
+- Sensor fusion virtual AOSP (`Game Rotation Vector`, `Rotation Vector`,
+  `Linear Acceleration`, `Gravity`), `PROXIMITY` (`0.00` ↔ `10.00`), `LIGHT`
+  (`0.00` → `2721.00` → `0.00`), `ACCELEROMETER`, dan `WAKE_GESTURE` (`1.00`)
+  semua terverifikasi live di `dumpsys sensorservice`.
+- `STEP_COUNTER` / `STEP_DETECTOR`: belum ada event (`step_cactive=0`; butuh
+  izin `ACTIVITY_RECOGNITION` dan gerakan jalan fisik).
 
 Uji daftar, sampel dan timestamp tiap sensor. Pastikan boot dan indikator
 baterai tetap berfungsi. Backup vendor sebelum perubahan memiliki prefix

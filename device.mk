@@ -126,9 +126,13 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
     android.hardware.health-service.mediatek-recovery
 
-# Power (MTK stub for camera PipelineModelSessionBasic)
+# Power (AIDL libperfmgr + MTK stub for camera PipelineModelSessionBasic)
 PRODUCT_PACKAGES += \
+    android.hardware.power-service.lineage-libperfmgr \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Binder
 PRODUCT_PACKAGES += \

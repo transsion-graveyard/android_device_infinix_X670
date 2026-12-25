@@ -78,6 +78,10 @@
     <integer name="config_num_physical_slots">2</integer>
     <integer name="config_shortPressOnPowerBehavior">1</integer>
 
+    <!-- Display cutout (X670 waterdrop notch, infinity-17) -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M -24,0 L -24,36 L 24,36 L 24,0 Z @dp</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+
     <!-- Status bar height & rounded corners (X670 infinity-17) -->
     <dimen name="status_bar_height_default">99.0px</dimen>
     <dimen name="status_bar_height_portrait">99.0px</dimen>

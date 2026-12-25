@@ -9,6 +9,9 @@ ro.audio.silent=0
 ro.audio.usb.period_us=16000
 ro.config.media_vol_steps=15
 
+# BPF
+ro.bpf.kver_override=5.10.239
+
 # Codec2
 debug.stagefright.c2inputsurface=-1
 ro.media.xml_variant.codecs=_c2

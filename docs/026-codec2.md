@@ -51,3 +51,7 @@ dan `akifakif32/android_device_infinix_X6833B`.
   - `readelf -d out/target/product/X670/vendor/bin/hw/android.hardware.media.c2-mtk-service` mengonfirmasi `DT_NEEDED: libstagefright_foundation-v33.so` (menghilangkan deadlock `C2MtkComponent::start()` yang muncul di binary lama).
   - `vendor/build.prop`: `media.c2.hal.selection=aidl`.
   - `system/build.prop`: `debug.stagefright.c2inputsurface=-1`, `ro.media.xml_variant.codecs=_c2`.
+- **Verifikasi live pasca-flash `d5b5321` (slot A):**
+  - `android.hardware.media.c2.IComponentStore/default` (AIDL) terdaftar (`PID 833`), `vpud` auto-start (`PID 1022`), `readelf -d` di perangkat mengonfirmasi `libstagefright_foundation-v33.so`.
+  - `screenrecord --time-limit 2`: `REC_EXIT=0` (`3.2M` `test_d5b.mp4`).
+  - Stock `TranssionCamera` mode `VIDEO` (4 detik): `VID_20261225_174247.mp4` (`1.08 MB`), semua PID stabil, crash=0.

@@ -156,7 +156,6 @@ vendor/etc/dts/off_speaker48
 vendor/etc/r_submix_audio_policy_configuration.xml
 vendor/etc/usb_audio_accessory_only_policy_configuration.xml
 vendor/etc/usb_audio_policy_configuration.xml
-vendor/firmware/fs1599.fsm
 vendor/lib64/hw/audio.primary.mt6781.so
 vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/lib_iir.so
@@ -706,13 +705,6 @@ vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so
 
 # DRM (Widevine)
-vendor/app/mcRegistry/08030000000000000000000000000000.tabin
-vendor/app/mcRegistry/08040000000000000000000000003419.tabin
-vendor/app/mcRegistry/08110000000000000000000000000000.tabin
-vendor/app/mcRegistry/abcd270ea5c44c58bcd3384a2fa2539e.tabin
-vendor/app/mcRegistry/ce4550edbcb1662566b006ebcb303050.tabin
-vendor/app/mcRegistry/df1edda8627911e980ae507b9d9a7e7d.tabin
-vendor/app/mcRegistry/e97c270ea5c44c58bcd3384a2fa2539e.tabin
 vendor/bin/hw/android.hardware.drm@1.4-service.widevine
 vendor/etc/init/android.hardware.drm@1.4-service.widevine.rc
 vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.4-service.widevine.xml
@@ -724,12 +716,15 @@ vendor/lib64/libwvhidl.so
 vendor/lib64/mediadrm/libwvdrmengine.so
 
 # Fingerprint
-vendor/app/mcRegistry/85fbf4ccc2fd4a32922a4e90c56179de.tabin
 vendor/etc/init/vendor.fpsensor.rc
 vendor/lib64/hw/fpsensor_fingerprint.default.so
 
 # Firmware
+vendor/firmware/BT_FW.cfg
 vendor/firmware/Conf_MultipleTest.ini
+vendor/firmware/WIFI_RAM_CODE_soc2_2_2_1.bin
+vendor/firmware/WIFI_RAM_CODE_soc2_2_2a_1.bin
+vendor/firmware/WMT_SOC.cfg
 vendor/firmware/aw8622x_haptic.bin
 vendor/firmware/aw8622x_osc_rtp_12K_10s.bin
 vendor/firmware/aw8622x_rtp.bin
@@ -740,6 +735,8 @@ vendor/firmware/aw8624_rtp_lighthouse.bin
 vendor/firmware/aw8624_rtp_silk.bin
 vendor/firmware/aw87xxx_acf.bin
 vendor/firmware/awinic_params.bin
+vendor/firmware/fm_cust.cfg
+vendor/firmware/fs1599.fsm
 vendor/firmware/gt9896s_cfg_6781v01_1080x2280.bin
 vendor/firmware/gt9896s_cfg_6781v01_1080x2300.bin
 vendor/firmware/gt9896s_cfg_6789v01.bin
@@ -775,6 +772,16 @@ vendor/firmware/gt9896s_firmware_6893v05.bin
 vendor/firmware/gt9896s_firmware_6895v01.bin
 vendor/firmware/gt9896s_firmware_6983v01.bin
 vendor/firmware/lib3a.ccu
+vendor/firmware/mt6631_fm_v1_coeff.bin
+vendor/firmware/mt6631_fm_v1_patch.bin
+vendor/firmware/remoteproc_scp
+vendor/firmware/soc2_2_ram_bt_2_1_hdr.bin
+vendor/firmware/soc2_2_ram_bt_2a_1_hdr.bin
+vendor/firmware/soc2_2_ram_mcu_2_1_hdr.bin
+vendor/firmware/soc2_2_ram_mcu_2a_1_hdr.bin
+vendor/firmware/soc2_2_ram_wifi_2_1_hdr.bin
+vendor/firmware/soc2_2_ram_wifi_2a_1_hdr.bin
+vendor/firmware/wifi.cfg
 
 # Fuel gauge
 vendor/bin/fuelgauged
@@ -999,12 +1006,20 @@ vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin
 vendor/app/mcRegistry/07061000000000000000000000000000.tlbin
 vendor/app/mcRegistry/07170000000000000000000000000000.drbin
 vendor/app/mcRegistry/07170000000000000000000000000000.tlbin
+vendor/app/mcRegistry/08030000000000000000000000000000.tabin
+vendor/app/mcRegistry/08040000000000000000000000003419.tabin
 vendor/app/mcRegistry/08050000000000000000000000003419.drbin
 vendor/app/mcRegistry/08050000000000000000000000003419.tlbin
+vendor/app/mcRegistry/08110000000000000000000000000000.tabin
 vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin
 vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.tlbin
 vendor/app/mcRegistry/5020170115e016302017012521300000.drbin
 vendor/app/mcRegistry/5020170115e016302017012521300000.tlbin
+vendor/app/mcRegistry/85fbf4ccc2fd4a32922a4e90c56179de.tabin
+vendor/app/mcRegistry/abcd270ea5c44c58bcd3384a2fa2539e.tabin
+vendor/app/mcRegistry/ce4550edbcb1662566b006ebcb303050.tabin
+vendor/app/mcRegistry/df1edda8627911e980ae507b9d9a7e7d.tabin
+vendor/app/mcRegistry/e97c270ea5c44c58bcd3384a2fa2539e.tabin
 vendor/bin/mcDriverDaemon
 vendor/etc/init/tee.rc
 vendor/etc/init/trustonic.rc
@@ -1150,20 +1165,5 @@ vendor/etc/init/wlan_assistant.rc
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
-vendor/firmware/BT_FW.cfg
-vendor/firmware/WIFI_RAM_CODE_soc2_2_2_1.bin
-vendor/firmware/WIFI_RAM_CODE_soc2_2_2a_1.bin
-vendor/firmware/WMT_SOC.cfg
-vendor/firmware/fm_cust.cfg
-vendor/firmware/mt6631_fm_v1_coeff.bin
-vendor/firmware/mt6631_fm_v1_patch.bin
-vendor/firmware/remoteproc_scp
-vendor/firmware/soc2_2_ram_bt_2_1_hdr.bin
-vendor/firmware/soc2_2_ram_bt_2a_1_hdr.bin
-vendor/firmware/soc2_2_ram_mcu_2_1_hdr.bin
-vendor/firmware/soc2_2_ram_mcu_2a_1_hdr.bin
-vendor/firmware/soc2_2_ram_wifi_2_1_hdr.bin
-vendor/firmware/soc2_2_ram_wifi_2a_1_hdr.bin
-vendor/firmware/wifi.cfg
 vendor/lib64/libconnfem.so
 vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME

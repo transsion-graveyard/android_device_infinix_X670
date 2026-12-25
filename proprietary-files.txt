@@ -860,3 +860,14 @@ vendor/data/camera/model/scene.tflite
 vendor/data/camera/model/segment.tflite
 vendor/data/camera/model/segmentPre.tflite
 vendor/data/camera/model/sr_params.xml
+vendor/etc/anc_siq/cache_hi1631q_17201701_front_g9xb
+vendor/etc/anc_siq/cache_s5kjn1_17201711_back_g9xb
+vendor/etc/anc_siq/dgain_mask_hi1631q_17201701_front_g9xb.bin
+vendor/etc/anc_siq/dgain_mask_s5kjn1_17201711_back_g9xb.bin
+vendor/etc/anc_siq/siq_ocl_cache_hi1631q_17201701_front_g9xb
+vendor/etc/anc_siq/siq_ocl_cache_s5kjn1_17201711_back_g9xb
+vendor/etc/anc_siq/superiq_model_hi1631q_17201701_front_g9xb
+vendor/etc/anc_siq/superiq_model_s5kjn1_17201711_back_g9xb
+vendor/lib64/libanc_hdr.so
+vendor/lib64/libanc_hdr_adapter_hi1631q_17201701_front_g9xb.so
+vendor/lib64/libanc_hdr_adapter_s5kjn1_17201711_back_g9xb.so

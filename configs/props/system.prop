@@ -2,3 +2,6 @@
 
 # Audio
 ro.config.media_vol_steps=15
+
+# Codec2 (required for GraphicBufferSource input surface without OMX service)
+debug.stagefright.c2inputsurface=-1

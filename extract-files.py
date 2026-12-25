@@ -36,7 +36,8 @@ blob_fixups: blob_fixups_user_type = {
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
     "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
-        .replace_needed("libalsautils.so", "libalsautils-v31.so"),
+        .replace_needed("libalsautils.so", "libalsautils-v31.so")
+        .replace_needed("libtinyalsa.so", "libtinyalsa-mtk.so"),
     "vendor/lib64/hw/fpsensor_fingerprint.default.so": blob_fixup()
         .binary_regex_replace(b"fpsensor_fingerprint\x00", b"fingerprint\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"),
     (

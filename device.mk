@@ -70,7 +70,8 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl:64 \
     audio.bluetooth.default:64 \
     audio.r_submix.default:64 \
-    libsqlite.vendor:64
+    libsqlite.vendor:64 \
+    libtinyalsa-mtk
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/enginedefault/config/example/phone/audio_policy_engine_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_engine_configuration.xml \

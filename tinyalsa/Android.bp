@@ -1,0 +1,25 @@
+//
+// Fork of external/tinyalsa for Infinix X670 (MT6781) 64-bit audio HAL.
+// Fixes Hostless_Speech (pcm22p) pcm_start() -EPIPE when audio.primary.mt6781.so
+// passes stop_threshold = ~0U (UINT_MAX) against a 64-bit kernel runtime->boundary.
+//
+
+cc_library_shared {
+    name: "libtinyalsa-mtk",
+    vendor: true,
+    srcs: [
+        "mixer.c",
+        "mixer_hw.c",
+        "mixer_plugin.c",
+        "pcm.c",
+        "pcm_hw.c",
+        "pcm_plugin.c",
+        "snd_utils.c",
+    ],
+    cflags: [
+        "-Werror",
+        "-Wno-macro-redefined",
+    ],
+    export_include_dirs: ["include"],
+    local_include_dirs: ["include"],
+}

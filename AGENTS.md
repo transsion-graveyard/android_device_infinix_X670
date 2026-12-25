@@ -23,7 +23,8 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 - **Sensor (docs/022):** baseline `devInitCheck=-19`, 8 node `m_*misc` ada `0600 root:root`, probe event `active=False`. Multi-HAL source + sub-HAL stock wajib mengekspor namespace `libaedv` di `PRODUCT_SOONG_NAMESPACES`, bukan hanya extract-utils. Properti `ro.vendor.mtk.sensor.support=yes` diperlukan sub-HAL; sudah ditambahkan ke `vendor.prop`. Runtime terverifikasi lewat overlay lalu reboot: 13 sensor terdaftar, `sensors.mt6781.so` termuat. Probe NDK: accel 703 valid, magnetometer 175 valid, light 1 valid. Gyro `MTK` memberi 702 event `ts=0 data=0` (invalid); kernel `[GYRO] Cannot find gyro device!`, `scp_sensorHub_req_send fail!` menjadi hipotesis. Proximity perlu stimulus fisik. Bila daftar ada tapi event kosong, cek `accactive`, `accbatch`, `accflush`, izin node, log SCP dan HAL. Gunakan `adb_sensor_events` dengan `ROM_MCP_NDK=/home/rd/Android/Sdk/ndk/28.2.13676358`. Sensor on-change memerlukan stimulus untuk membuktikan respons.
 - **Soong `undefined module`:** ambil baris `depends on undefined module` dan `can be found in these namespaces` dari log, gunakan `patch_resolve_namespace`. Contoh `libaedv`: `hardware/mediatek/libaedv/Android.bp` mendefinisikan namespace sendiri. Impor eksplisit di `extract-files.py`, regen, periksa `vendor/infinix/X670/Android.bp`. Jangan menggandakan modul stock atau melewati cek ELF. Untuk `Unresolved symbol` periksa simbol termangle, ABI dan ekspor provider (`readelf -Ws`) sebelum `add_needed`.
 - **Wi-Fi (docs/023):** prefer source-built `android.hardware.wifi-service`, `wpa_supplicant`, `hostapd`, `libwifi-hal-wrapper:64` (pola Fleur). Stock `libwifi-hal.so` di-rename menjadi `libwifi-hal-mtk.so` (`FIX_SONAME`) agar wrapper memuatnya. `libnl.so` dan `libssl.so` perlu di `/vendor/lib64`; source service juga membutuhkan NDK `android.system.keystore2-V1-ndk`, `android.hardware.security.keymint-V1-ndk` dan `secureclock-V1-ndk`. Stock `fm_cust.cfg`, `mt6631_fm_v1_{coeff,patch}.bin`, firmware BT dan `remoteproc_scp` wajib ada agar WMT launcher/kalibrasi berhasil (tanpa ini WMT power-on gagal -36 dan `/dev/wmtWifi` I/O error). Setelah deploy overlay + reboot: `wlan0`, service `wifi`, `vendor.wifi_hal_legacy`, `wlan_assistant`, `wpa_supplicant` running; scan terbukti menemukan jaringan (`cmd wifi start-scan` / `list-scan-results`). Koneksi WPA, AP, BT/GPS/FM dan modul stock mismatch tetap terpisah; jangan `insmod` modul 4.19.191 di kernel 4.19.325 (WLAN/WMT built-in).
-- **Bluetooth (docs/024):** source `android.hardware.bluetooth-service.mediatek` + stock `libbt-vendor.so`/`libbluetooth_mtk.so`; kernel BT/WMT built-in (jangan insmod modul 4.19.191). Dua patch source `hardware/mediatek` wajib (tersimpan di `patches/0001-bluetooth-fix-mediatek-aidl-hci.patch`): queue HCI packet sebelum `h4_` siap, dan `LinkToDeath` agar client mati menutup HAL. `vendor/bin/nvram_daemon` + rc stock wajib dijalankan lebih awal; ia mengeset `vendor.service.nvram_init=Ready` dan mencegah `bt_read_nvram` retry 5 detik > timeout framework 3 detik. Bukti setelah reboot: Bluetooth ON (`enabled: true`, `state: ON`, name Infinix X670), disable/enable ulang ON tanpa crash. Scan, pairing, audio BT dan BT offline charging belum diuji.
+- **Bluetooth (docs/024):** source `android.hardware.bluetooth-service.mediatek` + stock `libbt-vendor.so`/`libbluetooth_mtk.so`; kernel BT/WMT built-in (jangan insmod modul 4.19.191). Tidak lagi memakai patch lokal `patches/`; `LinkToDeath` diambil langsung dari commit upstream `LineageOS/android_hardware_mediatek` (`011c4155`, cherry-pick di server `hardware/mediatek`). Terverifikasi setelah reboot tanpa `pending_hci_packets`: `state: ON`, `disable` → `state: OFF`, `enable` → `state: ON`, crash buffer kosong. `vendor/bin/nvram_daemon` + rc stock wajib dijalankan lebih awal; ia mengeset `vendor.service.nvram_init=Ready` dan mencegah `bt_read_nvram` retry 5 detik > timeout framework 3 detik.
+- **Audio (docs/025):** `audio.primary.mt6781.so` + config stock + `audio_policy_engine_*.xml` AOSP + source `android.hardware.bluetooth.audio-impl:64` / `audio.bluetooth.default:64` / `audio.r_submix.default:64` + `run_64bit=true` (service audio 32-bit crash di HAL MTK `AudioSpeechEnhanceInfo::IsAPDMNRTuningEnable` saat probe input). **Jangan** patch `system/media` (`libalsautils`) atau `frameworks/av` (`libaudioclient_aidl_conversion`); pakai pola Fleur: `vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v31.so;FIX_SONAME` di `proprietary-files.txt` dan `.replace_needed("libalsautils.so", "libalsautils-v31.so")` di `extract-files.py`. `audio.primary.mt6781.so` tidak membutuhkan `libaudioclient_aidl_conversion.so` maupun `libaudiofoundation.so`. Properti `bluetooth.profile.a2dp.source.enabled=true` (plus AVRCP/HFP/HID/MAP/PBAP/OPP/GATT) wajib ada di `vendor.prop`; tanpa itu AdapterServiceConfig mematikan semua profil selain GATT/HEARING_AID dan `A2DP Source State: Disabled`. Volume media `[0..25]`, diset 7/25 (28%, jangan full volume; banyak orang di rumah) — bukti: AudioFlinger 48 kHz PCM32, AAudio 96000 frame, BT audio provider found, module bluetooth policy loaded. Pairing + suara A2DP/SCO headset nyata belum diuji.
 - **Overlay persistensi:** `adb_vendor_push` mode `replace` menimpa file vendor lama secara persisten setelah remount overlay; `overlay` untuk file baru. Hapus file uji sendiri. Source-built WiFi rc otomatis terpasang; rootdir `init.wifi.rc` diimpor lewat `init.mt6781.rc`. Jangan menambah VINTF fragment manual yang bentrok dengan source (hostapd/supplicant source menyediakan manifest sendiri).
 
 > **ATURAN KERAS — JANGAN PERNAH RECALL DARI MEMORI.** Selalu verifikasi flag, property (`ro.debuggable`, `ro.adb.secure`, dll.), perilaku build variant (`eng`/`userdebug`/`user`), dan konfigurasi langsung dari source crDroid 15 / output `out/target/product/X670/` (mis. `system/build.prop`) sebelum menjawab atau mengubah file. Contoh nyata: crDroid 15 `userdebug` meng-set `ro.debuggable=0` & `ro.adb.secure=1` (berbeda dari asumsi AOSP standar).
@@ -106,6 +107,134 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 - `TARGET_KERNEL_SOURCE := device/common/kernel-headers` (di-clone di server dari `ardiandideyashidiq/android_device_common_kernel-headers`).
 - Modul runtime Android (`16 *.ko` + `modules.load`) dipasang via `BOARD_VENDOR_KERNEL_MODULES` dari `device/infinix/X670-kernel/modules/` (hanya masuk ke `vendor/lib/modules/`, bukan `boot.img`/recovery).
 - `BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES` sudah dihapus — jangan ditambahkan kembali.
+
+## Verifikasi Tanpa Build Soong (Checklist G1–G5, diadaptasi dari X6812B)
+
+Sebelum meminta/menjalankan build setelah mengubah `proprietary-files.txt`, `extract-files.py`, `device.mk`, `configs/vintf/*`, atau `vendor/infinix/X670/Android.bp`, jalankan semua gate G1–G5 — bukan hanya gate yang terakhir gagal. Error Soong muncul berurutan (duplicate install → name collision → ELF → VINTF).
+
+| # | Gate | Error yang ditangkap | Pesan build |
+|:--|:--|:--|:--|
+| G1 | Extract sudah jalan & idempoten | Manifest basi / tidak sinkron | `<lib>.so does not exist` |
+| G2 | Kepemilikan artefak tunggal | Dua modul menulis ke path yang sama | `overriding commands for target` |
+| G3 | Tidak ada tabrakan nama modul | Blob memakai nama modul AOSP/compat | `already defined by ...` |
+| G4 | Dependensi ELF & SONAME | Simbol hilang / `DT_NEEDED` tidak dideklarasikan | `Unresolved symbol` / `not specified in shared_libs` |
+| G5 | Paritas VINTF manifest & matrix | HAL hilang dari matrix atau ganda | `INCOMPATIBLE` / duplicate `FqInstance` |
+
+Catatan alat host di `$ANDROID_ROOT` (`/home/ikanbandengultra/crdroid`):
+- Tersedia di `out/host/linux-x86/bin/`: `checkpolicy`, `check_elf_file`, `checkfc`, `host_init_verifier`, `checkvintf`, `assemble_vintf`, `check_prop_prefix`, `xmllint`, `aapt2`.
+- Tersedia di `prebuilts/build-tools/linux-x86/bin/`: `bpfmt`, `soong_zip`.
+- Untuk membaca kegagalan terakhir dari `out/error.log` (selalu bandingkan mtime dulu), ekstrak baris `Command:` dengan Python:
+  ```bash
+  python3 - <<'PY'
+  import re
+  log = open('out/error.log').read()
+  m = re.search(r'^Command: /bin/bash -c "(.*)"\s*$', log, re.M)
+  print(' '.join(m.group(1).split()) if m else 'no bash-wrapped Command: line')
+  PY
+  ```
+- Bedakan tahap gagal Soong:
+  - `analyzing Android.bp files and generating ninja` → error Blueprint/modul/AIDL.
+  - `writing legacy Make module rules` / `overriding commands for target` → dua modul menginstal ke path tujuan yang sama (cek `out/soong/installs-lineage_X670.mk`).
+- **Trik `proprietary-files.txt`:**
+  - Awalan `-` **bukan** exclude — `extract_utils` menganggapnya `is_package = True` (menambah ke `PRODUCT_PACKAGES`). Hapus baris untuk membuang blob.
+  - `;MODULE=<nama>-mediatek` mengganti nama modul sambil mempertahankan `stem:` (path instalasi tetap).
+  - `;FIX_SONAME` mengubah `DT_SONAME` agar cocok dengan nama file hasil rename (contoh: `vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v31.so;FIX_SONAME`).
+  - `;DISABLE_CHECKELF` hanya per-blob untuk mismatch `DT_SONAME` yang tidak bisa diubah dari DT (jangan pernah mengembalikan `BUILD_BROKEN_PREBUILT_ELF_FILES`).
+  - `;MAKE_COPY_RULE_ONLY` menyalin file tanpa membuat modul Soong.
+
+### G1. Extract benar-benar jalan dan idempoten
+```bash
+cd /home/ikanbandengultra/crdroid
+ls -la --time-style=+%T vendor/infinix/X670/Android.bp device/infinix/X670/proprietary-files.txt
+md5sum vendor/infinix/X670/Android.bp vendor/infinix/X670/X670-vendor.mk > /tmp/x670_h
+(cd device/infinix/X670 && ./extract-files.py ~/Infinix-X670 >/dev/null 2>&1)
+md5sum -c /tmp/x670_h && rm -f /tmp/x670_h
+```
+
+### G2. Kepemilikan artefak tunggal (satu sumber per tujuan)
+Cek `PRODUCT_COPY_FILES` di `X670-vendor.mk`/`device.mk`/`lineage_X670.mk`, plus `prebuilt_etc_xml`, `install_symlink`, `cc_prebuilt_binary` di `vendor/infinix/X670/Android.bp`. Harus **0 konflik**:
+```bash
+python3 - <<'PY'
+import re, os
+DEV='device/infinix/X670'; VND='vendor/infinix/X670'
+t={}
+def add(d,s): t.setdefault(d,[]).append(s)
+for mk in [f'{VND}/X670-vendor.mk', f'{DEV}/device.mk', f'{DEV}/lineage_X670.mk']:
+    if not os.path.exists(mk): continue
+    txt=open(mk,errors='replace').read().replace('\\\n',' ')
+    for src,dst in re.findall(r'([^\s:]+):\$\(TARGET_COPY_OUT_VENDOR\)(/[^\s]+)', txt):
+        add('vendor'+dst, f'COPY:{os.path.basename(src)}')
+bp=open(f'{VND}/Android.bp',errors='replace').read()
+for kind,pat in [('prebuilt_etc_xml',r'prebuilt_etc_xml \{(.*?)\n\}'),
+                 ('install_symlink',r'install_symlink \{(.*?)\n\}'),
+                 ('cc_prebuilt_binary',r'cc_prebuilt_binary \{(.*?)\n\}')]:
+    for m in re.finditer(pat, bp, re.S):
+        b=m.group(1); nm=re.search(r'name:\s*"([^"]+)"',b); nm=nm.group(1) if nm else '?'
+        if kind=='prebuilt_etc_xml':
+            sub=re.search(r'sub_dir:\s*"([^"]+)"',b); fn=re.search(r'src:\s*"([^"]+)"',b)
+            if sub and fn: add('vendor/'+sub.group(1)+'/'+os.path.basename(fn.group(1)), f'ETC_XML:{nm}')
+        elif kind=='install_symlink':
+            loc=re.search(r'installed_location:\s*"([^"]+)"',b)
+            if loc: add('vendor/'+loc.group(1).lstrip('/'), f'SYMLINK:{nm}')
+        else:
+            st=re.search(r'stem:\s*"([^"]+)"',b)
+            if st: add('vendor/bin/hw/'+st.group(1), f'PREBUILT:{nm}')
+bad=[(d,s) for d,s in t.items() if len(s)>1]
+print(f'conflicts: {len(bad)}')
+for d,s in bad:
+    print(' ',d); [print('    <-',x) for x in s]
+PY
+```
+
+### G3. Tidak ada tabrakan nama modul dengan AOSP/compat
+Cek nama modul `vendor/infinix/X670/Android.bp` dan `Android.bp` lokal terhadap `hardware/lineage/compat/Android.bp` serta definisi `name: "<mod>"` di `system/`, `frameworks/`, `hardware/`. Jika bentrok, rename dengan `;FIX_SONAME` (jika DT_SONAME perlu ikut berubah + `.replace_needed`) atau `;MODULE=<nama>-mediatek` (jika path file tetap).
+
+### G4. Dependensi ELF & audit SONAME
+- Bandingkan `DT_NEEDED` di `vendor/infinix/X670/proprietary/vendor/lib64/*.so` terhadap `shared_libs` di `vendor/infinix/X670/Android.bp` dan `out/soong/installs-lineage_X670.mk`.
+- Audit `DT_SONAME != filename`:
+  ```bash
+  python3 - <<'PY'
+  import os, glob, subprocess
+  for f in glob.glob('vendor/infinix/X670/proprietary/vendor/**/*.so', recursive=True):
+      out = subprocess.run(['readelf', '-d', f], capture_output=True, text=True).stdout
+      for line in out.splitlines():
+          if 'SONAME' in line:
+              soname = line.split('[')[1].split(']')[0]
+              if soname != os.path.basename(f):
+                  print(f'SONAME mismatch: {os.path.basename(f)} (SONAME: {soname}) in {f}')
+  PY
+  ```
+- Untuk `Unresolved symbol:`, bandingkan `llvm-nm -D --defined-only` vs `--undefined-only`.
+
+### G5. Validasi VINTF, init `.rc`, dan XML
+```bash
+# Init scripts (skip ueventd*.rc)
+PASSWD="system/core/libcutils/include/private/android_filesystem_config.h"
+for rc in device/infinix/X670/rootdir/etc/init/hw/*.rc; do
+  [ -f "$rc" ] && out/host/linux-x86/bin/host_init_verifier -p "$PASSWD" "$rc"
+done
+
+# XML well-formed
+out/host/linux-x86/bin/xmllint --noout \
+  device/infinix/X670/configs/vintf/manifest.xml \
+  device/infinix/X670/configs/vintf/framework_compatibility_matrix.xml
+
+# VINTF duplicate + compatibility check
+out/host/linux-x86/bin/checkvintf --check-one \
+  --dirmap /vendor:out/target/product/X670/vendor \
+  --dirmap /apex:out/target/product/X670/obj/PACKAGING/check_vintf_all_intermediates/apex \
+  --property ro.boot.product.vendor.sku=
+out/host/linux-x86/bin/checkvintf --check-compat \
+  --dirmap /system:out/target/product/X670/system \
+  --dirmap /vendor:out/target/product/X670/vendor \
+  --dirmap /odm:out/target/product/X670/vendor/odm \
+  --dirmap /product:out/target/product/X670/product \
+  --dirmap /system_ext:out/target/product/X670/system_ext \
+  --dirmap /apex:out/target/product/X670/obj/PACKAGING/check_vintf_all_intermediates/apex \
+  --property ro.product.first_api_level=31 \
+  --property ro.boot.product.hardware.sku= --property ro.boot.product.vendor.sku=
+```
+*(Bila matriks diubah, re-stage `compatibility_matrix.device.xml` dengan `assemble_vintf` terlebih dahulu sebelum mempercayai hasil `checkvintf`.)*
 
 ## Remote Build Server Workflow
 - **MCP lokal:** `/home/rd/Projects/ai/aosp/android-rom-mcp/.venv/bin/android-rom-mcp`. Jika sesi lama belum menampilkan tool baru, sambungkan ulang atau gunakan klien stdio pada entry point itu. `ROM_MCP_RELOAD=1` memuat perubahan implementasi sinkron tertentu; perubahan skema perlu reconnect. Jalankan sebagai `rd`, `ROM_MCP_ADB=1` memakai key pengguna. Jangan cetak key atau serial.

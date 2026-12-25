@@ -16,18 +16,14 @@
   Kernel BT/WMT sudah built-in pada kernel custom; jangan `insmod` modul stock
   4.19.191. `nvram_daemon` stock wajib berjalan lebih awal agar `bt_read_nvram`
   tidak menunggu 5 detik dan memicu timeout inisialisasi AIDL framework.
-  Dua perbaikan source `hardware/mediatek` disimpan di
-  `patches/0001-bluetooth-fix-mediatek-aidl-hci.patch`: antrean perintah HCI
-  yang dikirim vendor library sebelum `h4_` siap, dan `LinkToDeath` agar HAL
-  ditutup saat proses Bluetooth mati sehingga enable berikutnya bersih.
+  `hardware/mediatek` di server di-cherry-pick dari commit upstream
+  `LineageOS/android_hardware_mediatek` `011c4155` (`aidl: bluetooth: Link to
+  death of the HCI callback`) tanpa patch file lokal di `patches/`.
+  *(Crash `H4Protocol::Send` dari `transmit_cb` saat `libbt-vendor.so` mengirim
+  paket sebelum `hci_ = h4_hci;` perlu diverifikasi ulang tanpa patch lokal.)*
 
-Uji yang dibuktikan (setelah reboot): `vendor.service.nvram_init=Ready`,
-`vendor.bluetooth-default.mediatek` running, `cmd bluetooth_manager enable`
-memberi `enabled: true`, `state: ON`, `name: Infinix X670`; disable lalu enable
-kembali juga ON tanpa crash. Scan/pairing/audio profil diuji terpisah.
-
-Patch `hardware/mediatek` disimpan untuk reproduksi:
-`git -C hardware/mediatek apply patches/0001-bluetooth-fix-mediatek-aidl-hci.patch`
-dari root device tree. Tanpa patch: `transmit_cb` crash null `hci_` saat
-vendor library mengirim perintah sebelum `H4Protocol` siap; tanpa `nvram_daemon`,
-HAL init melewati timeout 3 detik framework karena `bt_read_nvram` retry 5 detik.
+Uji yang dibuktikan sebelumnya (dengan patch lama, setelah reboot):
+`vendor.service.nvram_init=Ready`, `vendor.bluetooth-default.mediatek` running,
+`cmd bluetooth_manager enable` memberi `enabled: true`, `state: ON`,
+`name: Infinix X670`; disable lalu enable kembali juga ON tanpa crash.
+Scan/pairing/audio profil diuji terpisah.

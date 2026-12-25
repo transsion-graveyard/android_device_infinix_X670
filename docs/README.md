@@ -38,3 +38,4 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 022 | Multi-HAL sensor MT6781 | Enumerasi berhasil; gyro/proximity tertunda | [022-sensors.md](022-sensors.md) |
 | 023 | Wi-Fi MT6631 / MT6781 | Source service + scan terverifikasi | [023-wifi.md](023-wifi.md) |
 | 024 | Bluetooth MT6631 / MT6781 | Source service + adapter ON | [024-bluetooth.md](024-bluetooth.md) |
+| 025 | Audio MTK dan Bluetooth Audio | Speaker terverifikasi; BT audio diuji lanjut | [025-audio.md](025-audio.md) |

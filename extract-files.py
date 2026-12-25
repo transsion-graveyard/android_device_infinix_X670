@@ -35,6 +35,8 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed("libbase_shim.so"),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
+    "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
+        .replace_needed("libalsautils.so", "libalsautils-v31.so"),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

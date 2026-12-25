@@ -31,6 +31,19 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 >
 > **ATURAN KERAS — JANGAN PERNAH RECALL DARI MEMORI.** Selalu verifikasi flag, property (`ro.debuggable`, `ro.adb.secure`, dll.), perilaku build variant (`eng`/`userdebug`/`user`), dan konfigurasi langsung dari source crDroid 15 / output `out/target/product/X670/` (mis. `system/build.prop`) sebelum menjawab atau mengubah file. Contoh nyata: crDroid 15 `userdebug` meng-set `ro.debuggable=0` & `ro.adb.secure=1` (berbeda dari asumsi AOSP standar).
 
+## Pelajaran & Kesalahan yang Jangan Diulang
+
+1. **Jangan jalankan `m vendorimage` / `soong_ui` / `ckati` berulang-ulang.** Saat `out/combined-lineage_X670.ninja` sudah ada dan `.bp`/`.mk` tidak berubah, jalankan `prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-lineage_X670.ninja <target>` langsung (**31 detik** vs 6 menit). Selalu cek apakah ada proses `soong_ui`/`soong_build`/`ckati` lain sebelum mulai — jangan bunuh build lain dan jangan mengulang `m` setelah pengguna meminta berhenti.
+2. **Jangan push `.rc` atau VINTF XML ke overlay `/vendor` sebelum binary & seluruh `DT_NEEDED`-nya terbukti link bersih.** Uji dulu dengan `timeout 1 <binary>` di HP (tanpa reboot). Mem-push `android.hardware.gnss-service.mediatek.rc`, `mtk_agpsd_p.rc`, dan `gnss-default.xml` saat `android.hardware.gnss@2.1.so`, `libcurl.so`, dan `libexpat.so` belum ada menyebabkan crash-loop dan `system_server` hang di `bootanim`.
+3. **Cek nama modul & ABI sebelum build/push:**
+   - `gnss-default.xml` bentrok dengan `hardware/interfaces/gnss/aidl/default` → rename ke `vendor/etc/vintf/manifest/gnss-mtk.xml` (pola Fleur).
+   - `fingerprint.default.so` bentrok dengan stub `hardware/libhardware/modules/fingerprint` → pakai `SYMLINK=vendor/lib64/hw/fingerprint.fpsensor.so` + `ro.hardware.fingerprint=fpsensor` + `binary_regex_replace` `fpsensor_fingerprint` → `fingerprint` (pola X6812B).
+   - Pastikan ABI binary & library cocok (`android.hardware.audio.service` dengan `run_64bit,true` adalah `ELF64` → seluruh blob audio & `bluetooth.audio` harus `:64` / `vendor/lib64/`).
+4. **Jangan patch source AOSP/MTK jika ada solusi standar:**
+   - Bluetooth `LinkToDeath`: cherry-pick upstream `LineageOS/android_hardware_mediatek` `011c4155` (tidak perlu patch lokal `pending_hci_packets`).
+   - `libalsautils.so`: pakai `vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v31.so;FIX_SONAME` + `.replace_needed(...)` (jangan patch `system/media` atau `frameworks/av`).
+   - `libsysenv.so` & `libnvram.so`: sama-sama butuh `libbase_shim.so` untuk `_ZN7android4base4Trim...`.
+
 ## Device & Target Baseline
 - **Device:** Infinix X670 (Infinix NOTE 12), SoC **MT6781** (Helio G96), **UFS**, Virtual A/B, shipping API level **31**.
 - **Target ROM / Android:** crDroid 15 / LineageOS 22.2 (**Android 15**, `TARGET_RELEASE=bp1a`).
@@ -247,6 +260,7 @@ out/host/linux-x86/bin/checkvintf --check-compat \
 - **Aturan build:**
   - Server dapat memiliki perubahan lokal. Bandingkan checksum input lokal/server, simpan backup di luar ROM root dan sinkronkan hanya file yang diperlukan. Perubahan ABI memerlukan `m installclean` lalu `m bacon`. Periksa log pertama yang gagal, waktu pembuatan zip dan isi `out/target/product/X670/` sebelum menyatakan build berhasil.
   - Lunch combo yang valid di tree ini: `source build/envsetup.sh && lunch lineage_X670-bp1a-userdebug` (format 3 bagian `<product>-<release>-<variant>`; `lineage_X670-userdebug` ditolak). Jangan pipe `lunch` agar `TARGET_RELEASE=bp1a` tidak hilang.
+  - **Iterasi kilat (12× lebih cepat dari `m`):** saat `out/combined-lineage_X670.ninja` sudah ada dan tidak ada perubahan `.bp`/`.mk`, build target individual langsung dengan `prebuilts/build-tools/linux-x86/bin/ninja -f out/combined-lineage_X670.ninja <path>` (contoh: 689 target GNSS + AIDL Codec2 + AIDL Vibrator + `radio@1.2.so` selesai dalam **31 detik** tanpa `soong_ui`/`ckati`).
   - Gunakan **`m installclean`** (JANGAN full clean build kecuali diminta eksplisit).
   - Selalu gunakan **`set -eo pipefail`** agar kegagalan `ninja` tidak tertutup oleh `tee`.
   - Jika build sebelumnya terputus/cancel dan muncul timeout `out/.lock`, cek proses `soong_ui`/`ninja` milik `ikanbandengultra` yang masih nyangkut sebelum rebuild.

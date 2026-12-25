@@ -3,25 +3,25 @@
 **Apa dan mengapa:** ukur pemulihan fungsi X670 terhadap
 [LineageOS Device Support Requirements](https://github.com/LineageOS/charter/blob/main/device-support-requirements.md).
 **Siapa dan di mana:** pengelola X670, perangkat fisik crDroid 15 slot A.
-**Kapan:** baseline 25 Desember 2026 sebelum flash multilib; ulangi sesudah
-setiap perubahan. **Bagaimana:** simpan bukti per lapisan, uji fungsi dan
-regresi, lalu perbarui status. Deklarasi `pm list features` saja tidak cukup.
+**Kapan:** diperbarui 25 Desember 2026. **Bagaimana:** simpan bukti per lapisan,
+uji fungsi dan regresi, satu commit per subsistem. Deklarasi `pm list features`
+saja tidak cukup.
 
-| Area | Bukti awal | Uji berikutnya |
+| Area | Status saat ini | Bukti & tindak lanjut |
 |---|---|---|
-| Baterai | `adb_rom_probe`: kernel, HAL, framework, UI = -1 | Bandingkan level dan perubahan arus, lalu ukur drain idle |
-| Sensor | `dumpsys sensorservice`: `No Sensors on the device`, `devInitCheck : -19`; `m_acc_misc`, `m_gyro_misc`, `m_als_misc`, `m_ps_misc` ada dengan mode `0600 root:root` | Verifikasi daftar dan sampel aktual akselerometer, gyro, proximity, cahaya, kompas serta sensor stock lain |
-| Kamera/video | `dumpsys media.camera`: 0 kamera, meski PM mendeklarasikan kamera | Buka tiap kamera, foto dan rekam beserta audio |
-| Wi-Fi, telepon, sidik jari | `service check`: `wifi`, `phone`, `fingerprint` tidak ditemukan | Cek HAL, sambungan dan operasi fisik masing-masing |
-| Bluetooth, GNSS | Bluetooth OFF; service `location` ada | Pairing, audio, transfer, fix GNSS luar ruangan |
-| Layar, USB | GLES Mali-G57 MC2; ADB dan transfer dua arah berhasil | Ulangi uji panel, komposisi, kecerahan, MTP, host dan aksesori |
-| Audio, codec | Konfigurasi audio default untuk boot | Playback, rekam, rute, panggilan, codec perangkat keras |
-| Enkripsi dan keamanan | `ro.crypto.state=encrypted`, `ro.crypto.type=file`, `getenforce=Permissive` | Cek hardware-backed keys, unlock dan reboot, selesaikan AVC sebelum Enforcing |
-| NFC, IR, SD, aksesori | `nfc` dan `consumer_ir` tidak ditemukan | Tentukan keberadaan dari SKU dan stock, lalu uji fitur yang berlaku termasuk exFAT |
-| Software dan rilis | `ro.build.type=user` pada build investigasi; masih ada KernelSU | Audit persyaratan kernel, build type, root, Binder, verity, FRP, integritas, CVE, firmware, vendor, recovery, OTA, lisensi, dokumentasi dan stabilitas secara terpisah |
-
-Untuk sensor, audit awal `elf_dependency_tree` menemukan `sensors.mt6781.so`
-beserta `libhwm`, `libfile_op`, `libksensor`, `libaedv`, interface NVRAM
-dan kandidat dinamis `libsensor_custom.so` yang memang ada di dump. Cek
-`vendor/etc/init/hw/init.sensor_1_0.rc` stock sebelum memberi izin. Hindari
-mengaktifkan seluruh layanan vendor sekaligus.
+| Boot, Display, Lights | OK | `boot_completed=1`, Mali-G57 MC2, `android.hardware.light-service.lineage`, MDP overlay permissions |
+| USB | OK | Source AIDL `IUsb` v3 (`android.hardware.usb-service.mediatek-legacy`), 4/4 mode (PTP/RNDIS/MTP/ADB) |
+| Baterai | OK (discharge belum diuji) | Multilib + `fuelgauged`, kernel/HAL/framework/UI = `100`, `vendor.service.nvram_init=Ready` |
+| Sensor | Parsial | 13 sensor terdaftar; accel 703 valid, mag 175 valid, light 1 valid. Gyro `ts=0` (`scp_sensorHub_req_send fail!`), proximity perlu stimulus fisik |
+| Wi-Fi | Parsial (scan OK) | Source `android.hardware.wifi-service`/`wpa_supplicant`/`hostapd` + `libwifi-hal-mtk.so`; scan menemukan jaringan. WPA/hotspot belum diuji |
+| Bluetooth | OK (toggle OK) | Source AIDL `android.hardware.bluetooth-service.mediatek` + upstream `011c4155` (`LinkToDeath`); `ON -> OFF -> ON` tanpa crash. Scan/pairing/audio BT nyata belum diuji |
+| Audio | OK (64-bit, speaker nyata belum) | `run_64bit=true`, `audio.primary.mt6781.so` + `libalsautils-v31.so;FIX_SONAME` (tanpa patch source), `IBluetoothAudioProviderFactory/default` `found`, volume `[0..25]` (7/25), `audio.bluetooth.default`/`audio.r_submix.default` termuat |
+| Fingerprint | Parsial (commit `1dd7eae`) | Source `android.hardware.biometrics.fingerprint@2.1-service` + `fpsensor_fingerprint.default.so` (`binary_regex_replace` `fpsensor_fingerprint`→`fingerprint`) + TA `85fbf4cc`; `/dev/fpsensor` open/init/IRQ OK, `TEEC_OpenSession` OK, tapi `TCI_FP_CMD_INIT` returns `-510` (`0xfffffe02`) |
+| GNSS/GPS | Service OK (fix luar ruangan belum) | `vendor.gnss-default`, `mnld`, `agpsd` running; `android.hardware.gnss.IGnss/default` `found` + `android.hardware.gnss@2.1::IGnss/default` `DM,FC Y` (`gnss-mtk.xml` + `gnss@2.1-service.xml`, `libDR`, `libmnl`) |
+| Codec2 (video HW) | Service OK (uji decode/encode nyata belum) | Source `android.hardware.media.c2-mtk-service` running (setelah 2 seccomp policy); `android.hardware.media.c2@{1.0,1.1,1.2}::IComponentStore/default` `DM,FC Y` |
+| Vibrator | OK (getar fisik belum dikonfirmasi) | Source AIDL `android.hardware.vibrator-service.mediatek` running; `android.hardware.vibrator.IVibrator/default` `found`; `VibratorManagerService` aktif |
+| RIL/Telephony | Link OK (rc/SIM belum diuji) | `/dev/ccci_*` ada; `mtkfusionrild`, `ccci_mdinit`, `ccci_rpcd` lolos `timeout 1` link check (`libsysenv.so` + `libbase_shim.so`, `radio@1.2..1.6`, `radio.config@1.0..1.3`) |
+| Camera | Audit selesai | `camerahalserver` + `camera.provider@2.6` + 258 lib stock |
+| SD card & exFAT | Kernel OK | `/dev/block/mmcblk0p1` dan `exfat` ada di `/proc/filesystems`; mount fisik belum diuji |
+| NFC / IR | Tidak ada di SKU | Tidak ditemukan binary/manifest/HAL di dump stock X670 |
+| SELinux & rilis | Belum | `getenforce=Permissive` (AVC saat ini: 59 file, 6 dir, 5 blk_file, 3 chr_file). KernelSU/prebuilt kernel/Verity/OTA/dokumentasi masih harus diaudit sebelum rilis |

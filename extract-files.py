@@ -31,7 +31,7 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    "vendor/lib64/libnvram.so": blob_fixup()
+    ("vendor/lib64/libnvram.so", "vendor/lib64/libsysenv.so"): blob_fixup()
         .add_needed("libbase_shim.so"),
     "vendor/lib64/hw/hwcomposer.mt6781.so": blob_fixup()
         .add_needed("libprocessgroup_shim.so"),
@@ -39,6 +39,15 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed("libalsautils.so", "libalsautils-v31.so"),
     "vendor/lib64/hw/fpsensor_fingerprint.default.so": blob_fixup()
         .binary_regex_replace(b"fpsensor_fingerprint\x00", b"fingerprint\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"),
+    (
+        "vendor/bin/hw/android.hardware.gnss-service.mediatek",
+        "vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so",
+    ): blob_fixup()
+        .replace_needed("android.hardware.gnss-V1-ndk_platform.so", "android.hardware.gnss-V1-ndk.so"),
+    "vendor/bin/mnld": blob_fixup()
+        .replace_needed("libsensorndkbridge.so", "android.hardware.sensors@1.0-convert-shared.so"),
+    "vendor/lib64/libmnl.so": blob_fixup()
+        .add_needed("libcutils.so"),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

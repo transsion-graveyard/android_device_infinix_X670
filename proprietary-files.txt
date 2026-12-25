@@ -15,6 +15,37 @@ vendor/etc/init/vendor.fpsensor.rc
 vendor/etc/permissions/android.hardware.fingerprint.xml
 vendor/lib64/hw/fpsensor_fingerprint.default.so;SYMLINK=vendor/lib64/hw/fingerprint.fpsensor.so
 
+# Codec2 (libs/configs for source android.hardware.media.c2-mtk-service)
+vendor/etc/media_codecs.xml
+vendor/etc/media_codecs_c2.xml
+vendor/etc/media_codecs_google_audio.xml
+vendor/etc/media_codecs_google_video_le.xml
+vendor/etc/media_codecs_mediatek_audio.xml
+vendor/etc/media_codecs_mediatek_video.xml
+vendor/etc/media_codecs_performance.xml
+vendor/lib64/libcodec2_mtk_c2store.so
+vendor/lib64/libcodec2_mtk_vdec.so
+vendor/lib64/libcodec2_mtk_venc.so
+vendor/lib64/libcodec2_vpp_qt_plugin.so
+vendor/lib64/libcodec2_vpp_rs_plugin.so
+vendor/lib64/libformatter.so
+
+# GNSS
+vendor/bin/hw/android.hardware.gnss-service.mediatek
+vendor/bin/mnld
+vendor/bin/mtk_agpsd
+vendor/etc/MNL_Config.xml
+vendor/etc/gnss/agps_profiles_conf2.xml
+vendor/etc/init/android.hardware.gnss-service.mediatek.rc
+vendor/etc/init/mtk_agpsd_p.rc
+vendor/etc/vintf/manifest/gnss-default.xml:vendor/etc/vintf/manifest/gnss-mtk.xml
+vendor/etc/vintf/manifest/gnss@2.1-service.xml
+vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so
+vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so
+vendor/lib64/hw/gps.default.so
+vendor/lib64/libDR.so
+vendor/lib64/libmnl.so
+
 # Gatekeeper
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=vendor/lib64/hw/gatekeeper.trustonic.so
 
@@ -236,6 +267,40 @@ vendor/etc/permissions/android.hardware.bluetooth.xml
 vendor/etc/permissions/android.hardware.bluetooth_le.xml
 vendor/lib64/libbluetooth_mtk.so
 vendor/lib64/libbt-vendor.so
+
+# RIL
+vendor/bin/ccci_mdinit
+vendor/bin/ccci_rpcd
+vendor/bin/hw/mtkfusionrild
+vendor/etc/init/init.cccimdinit.rc
+vendor/etc/init/init.cccirpcd.rc
+vendor/etc/init/mtkrild.rc
+vendor/etc/permissions/android.hardware.telephony.gsm.xml
+vendor/etc/permissions/android.hardware.telephony.ims.xml
+vendor/lib64/libcares_naptr.so
+vendor/lib64/libccci_util.so
+vendor/lib64/libmipc.so
+vendor/lib64/libmtk-ril.so
+vendor/lib64/libmtkares.so
+vendor/lib64/libmtkconfig.so
+vendor/lib64/libmtkconfigutils.so
+vendor/lib64/libmtkcutils.so
+vendor/lib64/libmtkhardware_legacy.so
+vendor/lib64/libmtknetcap.so
+vendor/lib64/libmtknetutils.so
+vendor/lib64/libmtkproperty.so
+vendor/lib64/libmtkrillog.so
+vendor/lib64/libmtkrilutils.so
+vendor/lib64/libmtksysutils.so
+vendor/lib64/libmtktinyxml.so
+vendor/lib64/libmtkutils.so
+vendor/lib64/libratconfig.so
+vendor/lib64/librilfusion.so
+vendor/lib64/libstorage_otp.so
+vendor/lib64/libsysenv.so
+vendor/lib64/libtrm.so
+vendor/lib64/libwpfa.so
+vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
 
 # Sensors
 vendor/etc/init/hw/init.sensor_1_0.rc

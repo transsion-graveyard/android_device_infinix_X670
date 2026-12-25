@@ -52,6 +52,8 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 PRODUCT_PACKAGES += \
     com.android.hardware.boot \
     android.hardware.boot-service.default_recovery \
+    create_pl_dev \
+    create_pl_dev.recovery \
     fastbootd
 
 # Permissions (core hardware)

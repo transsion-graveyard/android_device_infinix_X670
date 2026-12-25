@@ -141,7 +141,7 @@ PRODUCT_PACKAGES += \
     audio.r_submix.default:64 \
     audio.usb.default:64 \
     libsqlite.vendor:64 \
-    libtinyalsa-mtk
+    libtinyalsa_mtk_shim
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/enginedefault/config/example/phone/audio_policy_engine_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_engine_configuration.xml \

@@ -41,7 +41,7 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed("libprocessgroup_shim.so"),
     "vendor/lib64/hw/audio.primary.mt6781.so": blob_fixup()
         .replace_needed("libalsautils.so", "libalsautils-v31.so")
-        .replace_needed("libtinyalsa.so", "libtinyalsa-mtk.so"),
+        .add_needed("libtinyalsa_mtk_shim.so"),
     (
         "vendor/bin/hw/android.hardware.gnss-service.mediatek",
         "vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so",

@@ -606,11 +606,11 @@ vendor/lib64/libmtkcam_featurepolicy.so
 vendor/lib64/libmtkcam_featureutils.so
 vendor/lib64/libmtkcam_grallocutils.so
 vendor/lib64/libmtkcam_hwnode.so
-vendor/lib64/libmtkcam_hwutils.so
+vendor/lib64/libmtkcam_hwutils.so|2d037800af0903fd167cb26f21fd6aecf86fd678
 vendor/lib64/libmtkcam_imgbuf.so
 vendor/lib64/libmtkcam_mapping_mgr.so
 vendor/lib64/libmtkcam_metadata.so
-vendor/lib64/libmtkcam_metastore.so
+vendor/lib64/libmtkcam_metastore.so|24a7abae12fcf648691b4e118b5f7dab9eda780f
 vendor/lib64/libmtkcam_mfb.so
 vendor/lib64/libmtkcam_modulefactory_aaa.so
 vendor/lib64/libmtkcam_modulefactory_custom.so

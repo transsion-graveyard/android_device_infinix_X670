@@ -90,7 +90,7 @@ android_device_infinix_X670/
 - **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`.
 - **GPU:** `ro.hardware.egl=mali`, `chmod 0666 /dev/mali0` di `on post-fs`.
 - **Power/Thermal:** source AIDL `android.hardware.power-service.lineage-libperfmgr` + `android.hardware.thermal-service.mediatek` (wajib namespace `hardware/google/interfaces` dan `hardware/google/pixel`).
-- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
+- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
 - **RRO Overlays:** `FrameworkResOverlay`, `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (seluruh 3 RRO utama terverifikasi aktif `[x]`).
 
 ### Wi-Fi & Bluetooth

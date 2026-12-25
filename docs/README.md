@@ -25,7 +25,7 @@ Source: [GSMArena](https://www.gsmarena.com/infinix_note_12_g96-11526.php)
 
 ## Device Picture
 
-![Infinix NOTE 12 G96](https://fdn2.gsmarena.com/vv/bigpic/infinix-note-12-g96.jpg)
+![Infinix NOTE 12 G96](https://fdn2.gsmarena.com/vv/bigpic/infinix-note12-g96.jpg)
 
 ## Credits
 

@@ -5,3 +5,16 @@ ro.config.media_vol_steps=15
 
 # Codec2 (required for GraphicBufferSource input surface without OMX service)
 debug.stagefright.c2inputsurface=-1
+
+# SurfaceFlinger (verified in VsyncConfiguration.cpp & SurfaceFlinger.cpp, matching stock X670)
+debug.sf.use_phase_offsets_as_durations=1
+debug.sf.late.sf.duration=27600000
+debug.sf.late.app.duration=20000000
+debug.sf.early.sf.duration=27600000
+debug.sf.early.app.duration=20000000
+debug.sf.earlyGl.sf.duration=27600000
+debug.sf.earlyGl.app.duration=20000000
+debug.sf.hwc.min.duration=23000000
+debug.sf.disable_backpressure=1
+debug.sf.latch_unsignaled=1
+debug.sf.predict_hwc_composition_strategy=0

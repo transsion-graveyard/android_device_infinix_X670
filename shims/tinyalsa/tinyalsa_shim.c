@@ -30,7 +30,6 @@ static void fix_stop_threshold_64(struct pcm *pcm, unsigned int flags,
     }
 
     struct pcm_config resolved = *config;
-    (void)pcm_get_config(pcm, &resolved);
 
     struct snd_pcm_sw_params sparams;
     memset(&sparams, 0, sizeof(sparams));

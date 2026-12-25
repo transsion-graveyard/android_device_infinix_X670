@@ -113,6 +113,10 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
     android.hardware.health-service.mediatek-recovery
 
+# Power (MTK stub for camera PipelineModelSessionBasic)
+PRODUCT_PACKAGES += \
+    vendor.mediatek.hardware.mtkpower@1.2-service.stub
+
 # Binder
 PRODUCT_PACKAGES += \
     vndservicemanager

@@ -36,6 +36,8 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 > **ATURAN KERAS — JANGAN PERNAH RECALL DARI MEMORI.** Selalu verifikasi flag, property (`ro.debuggable`, `ro.adb.secure`, dll.), perilaku build variant (`eng`/`userdebug`/`user`), dan konfigurasi langsung dari source crDroid 15 / output `out/target/product/X670/` (mis. `system/build.prop`) sebelum menjawab atau mengubah file. Contoh nyata: crDroid 15 `userdebug` meng-set `ro.debuggable=0` & `ro.adb.secure=1` (berbeda dari asumsi AOSP standar).
 >
 > **ATURAN KERAS — VERIFIKASI ERROR/WARNING DI SOURCE AOSP/KERNEL.** Sebelum menyimpulkan arti kode error atau warning (mis. `-38`, `-EPIPE`, `Broken pipe`), selalu grep dan baca definisi/callsite aslinya di source AOSP (`~/crdroid`) atau kernel sebelum membuat asumsi atau mengubah file. Contoh nyata: `-38` = `INVALID_OPERATION` = `-ENOSYS` di `system/core/libutils/include/utils/Errors.h:48`, bukan sembarang kode MTK.
+>
+> **ATURAN KERAS — PERUBAHAN HANYA DI DEVICE TREE.** Jangan memodifikasi source AOSP/eksternal di luar `android_device_infinix_X670` (seperti `external/tinyalsa`, `system/`, `frameworks/`). Jika butuh perubahan, **fork** atau buat **wrapper/shim** di dalam device tree ini (mis. `tinyalsa/`, `shims/`, atau `aidl/`), lalu wire via `device.mk` / `extract-files.py`.
 
 ## Pelajaran & Kesalahan yang Jangan Diulang
 

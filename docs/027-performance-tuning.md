@@ -1,0 +1,53 @@
+# 027 — Performance Tuning (SurfaceFlinger, PowerHAL, Kernel, Affinity 6+2)
+
+**Apa dan mengapa:** Menurunkan jank dan stutter animasi UI (swipe notification
+shade `SystemUI` serta cold launch + close 5 app setelah clear recents) pada
+**Infinix X670 (MT6781 / Helio G96, 6+2 core)** di crDroid 15 / Android 15
+berdasarkan **pengukuran A/B terkontrol** dan verifikasi consumer source.
+
+**Siapa dan di mana:** `android_device_infinix_X670`, perangkat fisik slot A,
+commit `90a6692` → `fc2df3b` → `b5e9ca8` → `1ef8033` → `dcf0a5e` → `140cb6f`.
+
+**Kapan:** 25 Desember 2026.
+
+## Temuan Utama dari Consumer Source & Kernel
+
+1. **SurfaceFlinger (`frameworks/native/services/surfaceflinger/Scheduler/VsyncConfiguration.cpp:240-270`):**
+   - Saat `debug.sf.use_phase_offsets_as_durations=1`, `validateSysprops()` memanggil `LOG_ALWAYS_FATAL_IF` jika *ada satu pun* properti `*_phase_offset_ns` yang diset.
+   - Uji A/B 5 app: konfigurasi durasi stock X670 jauh lebih mulus dibanding `fleur` (`phase_offsets`): `SystemUI` **`3.54%` vs `14.11%`** (`p99: 28 vs 200 ms`), `Launcher3` **`1.34%` vs `28.57%`**.
+2. **`custom_boost_gpu_freq` di `init.mt6781.rc`:**
+   - Pada kernel X670, `total_gpu_freq_level_count=57` (`0..56`, min OPP **`56` = `300 MHz`**).
+   - Nilai `48` (dari referensi `infinity-17`) menahan GPU di **`430 MHz`** saat idle. Diubah ke **`56`** → GPU langsung turun ke **`300 MHz`** saat idle.
+3. **`cpuset` `system-background` menjebak `surfaceflinger`:**
+   - `surfaceflinger` berjalan di `/dev/cpuset/system-background`. Saat `system-background/cpus=0-5` (atau `0-3`), `surfaceflinger` tidak bisa memakai BIG core `6-7`. Diubah ke **`0-7`** (`dcf0a5e`).
+   - Uji A/B cpuset menunjukkan `foreground=0-7`, `background=0-5` mengalahkan pembatasan `0-5`/`0-3` (`Launcher3` jank `1.13% → 0.40%`, `SystemUI` `p95: 25 → 20 ms`).
+4. **Hardcode `4+4` di crDroid 15 `AxionAOSP` `BoostFrameworkService`:**
+   - `frameworks/base/core/jni/android_util_Process.cpp:237-263` meng-hardcode `small_cores={0,1,2,3}` dan `big_cores={4,5,6,7}`.
+   - Di MT6781 (6+2: `cpu0..5 = 2000000`, `cpu6..7 = 2050000`), `SystemUIBoostFramework` mengunci `ndroid.systemui` ke `4-7` (di mana `cpu4`/`cpu5` masih LITTLE Cortex-A55).
+   - `atrace` `40 MB` membuktikan **100% frame > `16.6 ms`** di `SystemUI` jatuh ke LITTLE core `cpu0`/`cpu1` (`22.86`, `19.66`, `17.45 ms`), sedangkan frame terlama di BIG core `cpu6` hanya **`15.08 ms`**.
+   - Patch minimal di `android_util_Process.cpp` (sedang di-bind-mount sementara ke `/system/lib64/libandroid_runtime.so`) mendeteksi cluster secara dinamis sekali per proses dari `cpuinfo_max_freq` (`small={0..5}`, `big={6,7}`).
+5. **Bottleneck bandwidth memori & latency ramp CPU:**
+   - `DVFSRC` X670: OPP0 = **`4266 MHz`**, OPP12 = `819 MHz` (5.2× lebih lambat).
+   - Menambahkan **`DRAMBoost`** (`/proc/perfmgr/boost_ctrl/dram_ctrl/ddr=0`, idle `-1`) langsung memangkas jank `SystemUI` shade **`4.81% → 2.03%`** dan legacy jank **`9.97% → 3.39%`**.
+   - Menambahkan **`PerfservCpuFreq`** (`/proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq`) menghindari lag rate-limit `schedutil` saat `LAUNCH`/`INTERACTION`/`DISPLAY_UPDATE_IMMINENT`.
+6. **Eksperimen yang ditolak (lebih lambat / no-op):**
+   - `debug.hwui.renderer=skiavk` (Skia Vulkan di Mali-G57): `p50=17 ms`, `p90=32 ms`, `gpu p50=7 ms`, `jank=2.85%` → dikembalikan ke `skiagl`.
+   - `cmd package compile -m speed -f com.android.systemui`: no-op (`SystemUI` & `Launcher3` sudah `[status=speed] [reason=prebuilt]`).
+   - `sched_migration_cost_ns=1500000`, `dvfs_margin_value=10`, `schedutil up=1000`, `usrtch=0`: semua lebih buruk pada uji A/B terkontrol.
+
+## Hasil Akhir (`140cb6f`, dengan `AdpfConfig` + `DRAMBoost` + `PerfservCpuFreq` + `sysbg=0-7` + patch `6-7`)
+
+| Benchmark | Sebelum optimasi | **Sesudah (`140cb6f`)** |
+|---|---:|---:|
+| **Cold Launch+Close `Launcher3`** (5 app force-stop) | `1.43%` (`3/210`, `p99=20 ms`) | **`0.00%` (`0/192`), legacy `0.00%`, `p50=9 / p90=12 / p95=13 / p99=15 ms`** |
+| **Cold Launch+Close `SystemUI`** (5 app force-stop) | `6.19%` (`7/113`, `p95=20 / p99=29 ms`) | **`0.89%` (`1/112`), legacy `0.89%`, `p50=5 / p90=7 / p95=11 / p99=16 ms`** |
+| **5× Shade Swipe `SystemUI`** | `4.81%` (`14/291`, legacy `9.97%`, `p95=28 / p99=32 ms`) | **`1.37%` (`4/291`), legacy `1.72%`, `p50=9 / p90=14 / p95=17 / p99=21 ms`, `GPU p50=3 ms`** |
+| **`Slow issue draw commands`** | `4–7` | **`0` di semua 3 benchmark** |
+| **`Slow bitmap uploads`** | `0–1` | **`0` di semua 3 benchmark** |
+| **Idle (`1.5s` pasca beban)** | `gpu=48 430000` | **`ddr=-1`, `gpu=56 300000`** |
+
+*(Sisa `4/291` frame di 5× shade swipe berasal dari `in = HandleInputStart - IntendedVsync` `5.4–12.3 ms` pada event `input swipe` asinkron.)*
+
+## Tindak Lanjut Persistensi
+- `init.mt6781.rc` dan `configs/powerhint.json` sudah di-commit di device tree (masuk otomatis pada rebuild `vendor.img` berikutnya).
+- Patch minimal `frameworks/base/core/jni/android_util_Process.cpp` saat ini di-bind-mount sementara di `/system/lib64/libandroid_runtime.so` (masuk permanen saat rebuild `system.img`).

@@ -258,5 +258,8 @@ PRODUCT_PACKAGES += \
     fstab.mt6781 \
     fstab.mt6781.ramdisk
 
+# Vendor log tag verbosity
+$(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
+
 # Proprietary vendor
 $(call inherit-product, vendor/infinix/X670/X670-vendor.mk)

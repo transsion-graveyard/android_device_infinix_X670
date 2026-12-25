@@ -21,7 +21,7 @@ saja tidak cukup.
 | Codec2 (video HW) | Service OK (uji decode/encode nyata belum) | Source `android.hardware.media.c2-mtk-service` running (setelah 2 seccomp policy); `android.hardware.media.c2@{1.0,1.1,1.2}::IComponentStore/default` `DM,FC Y` |
 | Vibrator | OK (getar fisik belum dikonfirmasi) | Source AIDL `android.hardware.vibrator-service.mediatek` running; `android.hardware.vibrator.IVibrator/default` `found`; `VibratorManagerService` aktif |
 | RIL/Telephony | Run OK 3s (SIM/call/data belum diuji) | `/dev/ccci_*` ada; `ccci_mdinit`, `ccci_rpcd`, `mtkfusionrild` berjalan tanpa crash setelah `.add_needed("libutils-v32.so")` (fix `Pointer tag truncated`, pola Fleur/X6812B) + `libsysenv.so`/`libbase_shim.so` + `radio@1.2..1.6` |
-| Camera | Audit selesai | `camerahalserver` + `camera.provider@2.6` + 258 lib stock |
+| Camera | OK (2 kamera terdeteksi, foto/video nyata belum) | `camerahalserver` running, `camera.provider@2.6::ICameraProvider/internal/0` `DM,FC Y`, `dumpsys media.camera`: **`Number of camera devices: 2`** (Back 90°, Front 270°), 0 Megvii/SenseTime blobs, `libcam.utils.sensorprovider.so` → `sensors@1.0-convert-shared.so`, izin `/dev/{seninf,kd_camera_hw,camera-*,flashlight}` `0660 system:camera` |
 | SD card & exFAT | Kernel OK | `/dev/block/mmcblk0p1` dan `exfat` ada di `/proc/filesystems`; mount fisik belum diuji |
 | NFC / IR | Tidak ada di SKU | Tidak ditemukan binary/manifest/HAL di dump stock X670 |
 | SELinux & rilis | Belum | `getenforce=Permissive` (AVC saat ini: 59 file, 6 dir, 5 blk_file, 3 chr_file). KernelSU/prebuilt kernel/Verity/OTA/dokumentasi masih harus diaudit sebelum rilis |

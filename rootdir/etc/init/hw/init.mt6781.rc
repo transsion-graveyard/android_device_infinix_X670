@@ -41,6 +41,22 @@ on post-fs
     chmod 0770 /mnt/vendor/protect_f
     chown system system /mnt/vendor/protect_s
     chmod 0770 /mnt/vendor/protect_s
+    chmod 0660 /dev/seninf
+    chown system camera /dev/seninf
+    chmod 0660 /dev/kd_camera_hw
+    chown system camera /dev/kd_camera_hw
+    chmod 0660 /dev/camera-isp
+    chown system camera /dev/camera-isp
+    chmod 0660 /dev/camera-dip
+    chown system camera /dev/camera-dip
+    chmod 0660 /dev/camera-fdvt
+    chown system camera /dev/camera-fdvt
+    chmod 0660 /dev/camera-mfb
+    chown system camera /dev/camera-mfb
+    chmod 0660 /dev/camera-rsc
+    chown system camera /dev/camera-rsc
+    chmod 0660 /dev/flashlight
+    chown system camera /dev/flashlight
 
 on post-fs-data
     mkdir /data/vendor/audiohal 0771 system audio

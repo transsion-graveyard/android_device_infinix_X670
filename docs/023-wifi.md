@@ -37,6 +37,10 @@ sehingga jangan mengandalkan `insmod` stock. Library NDK (`keystore2`, `keymint`
 `secureclock`) dan OpenSSL vendor ditambahkan otomatis oleh Soong sebagai
 dependensi source service; verifikasi ada di image setelah clean build.
 
-Uji yang dibuktikan: service `wifi`, modul dan interface wlan0, `cmd wifi
-status`, scan dan hasil scan. Pemicu koneksi nyata, keamanan WPA, dan soft AP
-diuji terpisah. Jangan menurunkan verifikasi menjadi keberadaan binary saja.
+Uji yang dibuktikan: service `wifi`, modul dan interface `wlan0`, `cmd wifi status`, scan dan hasil scan, koneksi STA (`STB`, `192.168.0.104`).
+
+## Hotspot SoftAP & WPA2/WPA3 (`aba0c50`, `624c1e7`, `01bbae5`, `529c2f8`)
+- Tanpa `ro.vendor.wifi.sap.interface=ap0` dan `ro.vendor.wifi.sap.concurrent.iface=ap1` (dibaca `hardware/interfaces/wifi/aidl/default/wifi_chip.cpp:109`), `android.hardware.wifi-service` memilih `wlan1` dan `hostapd` gagal `nl80211: Could not configure driver mode`.
+- Driver MT6781 mendukung SAE (`iw phy0 info`: `Device supports SAE with AUTHENTICATE command`), tetapi default `ServiceWifiResources` menyetel `config_wifi_softap_sae_supported=false` sehingga `wpa3_transition` ditolak `ApConfigUtil: Error, SAE requires HAL support`.
+- Fix: tambahkan kedua properti di `configs/props/vendor.prop` dan RRO statis `overlay/WifiResOverlay/` (lengkap sesuai stock `WifiResOverlay.apk`: 5 GHz, SAE H2E, ACS, 802.11ac, SAE, MAC randomization, channel list 2.4/5 GHz).
+- Bukti live pasca-reboot: `SupportedFeatures=111`, `wpa2` dan `wpa3_transition` keduanya `SoftApState{mState=13, mFailureReason=0, mIface='ap0'}` (`SAP is enabled successfully`), stop bersih. Koneksi client ke hotspot belum diuji fisik.

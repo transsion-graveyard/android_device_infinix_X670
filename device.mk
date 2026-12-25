@@ -118,10 +118,15 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
 
+# Overlays (RRO)
+PRODUCT_PACKAGES += \
+    FrameworkResOverlay \
+    SystemUIResOverlay \
+    WifiResOverlay
+
 # Wi-Fi
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
-    WifiResOverlay \
     hostapd \
     libwifi-hal-wrapper:64 \
     wpa_supplicant

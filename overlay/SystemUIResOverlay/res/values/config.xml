@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AMOLED Doze -->
+    <bool name="doze_display_state_supported">true</bool>
+
+    <!-- Status bar padding (stock X670 SystemUIResOverlay.apk) -->
+    <dimen name="status_bar_padding_start">4dp</dimen>
+    <dimen name="status_bar_padding_end">4dp</dimen>
+</resources>

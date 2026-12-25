@@ -2,6 +2,7 @@
 
 # Platform
 ro.soc.manufacturer=Mediatek
+ro.vendor.mediatek.platform=MT6781
 ro.vendor.mtk.sensor.support=yes
 
 # Bluetooth
@@ -45,6 +46,9 @@ ro.hardware.gatekeeper=trustonic
 ro.hardware.fingerprint=fpsensor
 
 # Camera
+camera.disable_zsl_mode=1
+ro.vendor.mtk_cam_security_support=0
+ro.vendor.camera3.zsl.default=270
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=7
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6
 persist.vendor.camera3.pipeline.bufnum.base.imgo=4

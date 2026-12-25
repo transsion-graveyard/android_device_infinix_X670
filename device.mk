@@ -23,7 +23,8 @@ AB_OTA_PARTITIONS := \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/mediatek \
-    hardware/mediatek/libaedv
+    hardware/mediatek/libaedv \
+    hardware/mediatek/libmtkperf_client
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
@@ -129,6 +130,7 @@ PRODUCT_PACKAGES += \
 # Power (AIDL libperfmgr + MTK stub for camera PipelineModelSessionBasic)
 PRODUCT_PACKAGES += \
     android.hardware.power-service.lineage-libperfmgr \
+    libmtkperf_client_vendor \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub
 
 PRODUCT_COPY_FILES += \

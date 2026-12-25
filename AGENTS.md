@@ -34,6 +34,8 @@ Catat detail panjang di `docs/` dan perbarui indeks; jangan menyalin log penuh.
 > **ATURAN KERAS — PREFER AIDL/SOURCE.** Jika ada alternatif AIDL atau modul source di tree crDroid (`hardware/mediatek/aidl/`, `hardware/interfaces/*/aidl/`), **utamakan itu** dibanding binary/HAL proprietary stock — selalu cek source dulu sebelum menambahkan blob ke `proprietary-files.txt`. Terkonfirmasi tersedia di `hardware/mediatek/aidl/`: `bluetooth`, `codec2` (`android.hardware.media.c2-mtk-service`, mendefinisikan `libcodec2_mtk_{c2store,vdec,venc}`), `gadget`, `health`, `memtrack`, `thermal` (`android.hardware.thermal-service.mediatek`), `usb`, `vibrator` (`android.hardware.vibrator-service.mediatek`).
 >
 > **ATURAN KERAS — JANGAN PERNAH RECALL DARI MEMORI.** Selalu verifikasi flag, property (`ro.debuggable`, `ro.adb.secure`, dll.), perilaku build variant (`eng`/`userdebug`/`user`), dan konfigurasi langsung dari source crDroid 15 / output `out/target/product/X670/` (mis. `system/build.prop`) sebelum menjawab atau mengubah file. Contoh nyata: crDroid 15 `userdebug` meng-set `ro.debuggable=0` & `ro.adb.secure=1` (berbeda dari asumsi AOSP standar).
+>
+> **ATURAN KERAS — VERIFIKASI ERROR/WARNING DI SOURCE AOSP/KERNEL.** Sebelum menyimpulkan arti kode error atau warning (mis. `-38`, `-EPIPE`, `Broken pipe`), selalu grep dan baca definisi/callsite aslinya di source AOSP (`~/crdroid`) atau kernel sebelum membuat asumsi atau mengubah file. Contoh nyata: `-38` = `INVALID_OPERATION` = `-ENOSYS` di `system/core/libutils/include/utils/Errors.h:48`, bukan sembarang kode MTK.
 
 ## Pelajaran & Kesalahan yang Jangan Diulang
 

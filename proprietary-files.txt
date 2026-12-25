@@ -839,7 +839,9 @@ system_ext/lib64/libeffect.so;DISABLE_CHECKELF
 system_ext/lib64/libiconv.so
 system_ext/lib64/libjni_cvface_api.so
 system_ext/lib64/libjniarcsoft_frc.so
+system_ext/lib64/libjnipanorama.so
 system_ext/lib64/libjnistblur_preview_api.so
+system_ext/lib64/libpanorama.so
 system_ext/lib64/libstblur_preview_api.so
 system_ext/lib64/libzbar.so
 vendor/data/camera/model/M_Segment_DoubleLoss_V1.model

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Auto-brightness & light sensor (stock X670 FrameworkResOverlay.apk) -->
-
     <!-- Flag indicating whether we should enable the automatic brightness. -->
     <bool name="config_automatic_brightness_available">true</bool>
 
@@ -69,8 +67,6 @@
          proximity sensor. -->
     <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
 
-    <!-- AMOLED & Doze -->
-
     <!-- Control whether the always on display mode is available. -->
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
 
@@ -91,8 +87,6 @@
     <!-- Whether device supports double tap to wake. -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
-    <!-- Side-mounted power-button fingerprint sensor -->
-
     <!-- List of biometric sensors on the device, in decreasing strength. Consumed by AuthService. -->
     <string-array name="config_biometric_sensors" translatable="false">
         <item>0:2:15</item>
@@ -111,8 +105,6 @@
         <item>1056</item> <!-- sensorLocationY -->
         <item>210</item>  <!-- sensorRadius -->
     </array>
-
-    <!-- Hardware features (stock X670) -->
 
     <!-- Whether a software navigation bar should be shown. -->
     <bool name="config_showNavigationBar">true</bool>
@@ -138,8 +130,6 @@
     <!-- Control the behavior when the user short presses the power button (1 = Go to sleep). -->
     <integer name="config_shortPressOnPowerBehavior">1</integer>
 
-    <!-- Telephony / IMS (VoLTE / VT / VoWiFi / hot-swap) -->
-
     <!-- Flag specifying whether VoLTE is available on device. -->
     <bool name="config_device_volte_available">true</bool>
 
@@ -158,15 +148,12 @@
     <!-- Is the device capable of hot swapping an UICC Card. -->
     <bool name="config_hotswapCapable">true</bool>
 
-    <!-- Display cutout (X670 waterdrop notch, infinity-17) -->
-
     <!-- SVG path describing the main built-in display cutout. -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M -24,0 L -24,36 L 24,36 L 24,0 Z @dp</string>
 
     <!-- Whether the display cutout region of the main built-in display should be forced to black. -->
     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
 
-    <!-- Status bar height & rounded corners (X670 infinity-17) -->
     <dimen name="status_bar_height_default">99.0px</dimen>
     <dimen name="status_bar_height_portrait">99.0px</dimen>
     <dimen name="status_bar_height_landscape">99.0px</dimen>

@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Stock X670 WifiResOverlay.apk capabilities -->
-
     <!-- Note: legacy key from stock WifiResOverlay.apk (not defined in LineageOS Wifi config.xml). -->
     <bool name="config_wifi5ghzSupport">true</bool>
 

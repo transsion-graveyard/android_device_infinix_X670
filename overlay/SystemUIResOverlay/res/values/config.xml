@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- AMOLED Doze -->
-
     <!-- Doze: does this device support STATE_DOZE? -->
     <bool name="doze_display_state_supported">true</bool>
-
-    <!-- Status bar padding (stock X670 SystemUIResOverlay.apk + infinity-17) -->
 
     <!-- The padding on the start of the statusbar. -->
     <dimen name="status_bar_padding_start">4dp</dimen>
@@ -24,8 +20,6 @@
 
     <!-- Margin on the left side of the carrier text on Keyguard. -->
     <dimen name="keyguard_carrier_text_margin">30dp</dimen>
-
-    <!-- Side-mounted power-button fingerprint sensor indicator (X670 infinity-17) -->
 
     <!-- Location on the screen of the center of the physical power button. -->
     <dimen name="physical_power_button_center_screen_location_y">1100px</dimen>

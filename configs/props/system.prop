@@ -1,6 +1,8 @@
 # Minimal system properties for Infinix X670 (MT6781)
 
 # Audio
+ro.audio.silent=0
+ro.audio.usb.period_us=16000
 ro.config.media_vol_steps=15
 
 # Codec2 (required for GraphicBufferSource input surface without OMX service,

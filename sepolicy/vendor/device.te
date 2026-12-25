@@ -3,3 +3,6 @@ type tkv_block_device, dev_type;
 
 # Tranfs
 type tranfs_block_device, dev_type;
+
+# Fingerprint (fpsensor)
+type fpsensor_device, dev_type;

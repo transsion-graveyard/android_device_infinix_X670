@@ -1,0 +1,8 @@
+allow mtk_hal_camera sysfs_sensor:dir search;
+allow mtk_hal_camera sysfs_sensor:file r_file_perms;
+
+allow mtk_hal_camera vendor_data_file:dir { add_name write };
+allow mtk_hal_camera vendor_data_file:file create_file_perms;
+
+get_prop(mtk_hal_camera, graphics_config_writable_prop)
+allow mtk_hal_camera hal_configstore_ISurfaceFlingerConfigs:hwservice_manager find;

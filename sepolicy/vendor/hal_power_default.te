@@ -1,2 +1,9 @@
 allow hal_power_default sysfs_ged:dir search;
 allow hal_power_default sysfs_ged:file rw_file_perms;
+
+# DT2W node
+allow hal_power_default proc_dt2w:file rw_file_perms;
+
+# ADPF / uclamp hints
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default platform_app:process setsched;

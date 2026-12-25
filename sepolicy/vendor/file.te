@@ -1,1 +1,2 @@
 type vendor_sysfs_mali, fs_type, sysfs_type;
+type proc_dt2w, fs_type, proc_type;

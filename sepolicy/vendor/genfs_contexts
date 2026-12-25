@@ -35,3 +35,6 @@ genfscon sysfs /devices/platform/11007000.i2c0/i2c-0/0-0038/wakeup              
 # Memory
 genfscon proc /sys/vm/lowmem_reserve_ratio                                                         u:object_r:proc_watermark_boost_factor:s0
 genfscon proc /sys/vm/min_free_kbytes                                                              u:object_r:proc_watermark_boost_factor:s0
+
+# DT2W (touchscreen gesture node)
+genfscon proc /gesture_function                                                                    u:object_r:proc_dt2w:s0

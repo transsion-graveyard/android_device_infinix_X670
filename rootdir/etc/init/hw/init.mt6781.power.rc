@@ -83,13 +83,13 @@ on property:sys.boot_completed=1
     write /sys/block/sdc/queue/read_ahead_kb 256
     write /sys/block/sdc/queue/iostats 0
 
-    # Touch boost
+    # Touch boost (A/B verified: 100ms + deboost_when_render=1 beat 500ms on p99 & legacy jank)
     write /proc/perfmgr/tchbst/user/usrtch "enable 1"
-    write /proc/perfmgr/tchbst/user/usrtch "eas_boost 100"
+    write /proc/perfmgr/tchbst/user/usrtch "eas_boost 50"
     write /proc/perfmgr/tchbst/user/usrtch "touch_opp 0"
     write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 0 0"
     write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 1 0"
-    write /proc/perfmgr/tchbst/user/usrtch "duration 500000000"
-    write /proc/perfmgr/tchbst/user/usrtch "active_time 500000"
-    write /proc/perfmgr/tchbst/user/usrtch "time_to_last_touch 600000"
-    write /proc/perfmgr/tchbst/user/usrtch "deboost_when_render 0"
+    write /proc/perfmgr/tchbst/user/usrtch "duration 100000000"
+    write /proc/perfmgr/tchbst/user/usrtch "active_time 100000"
+    write /proc/perfmgr/tchbst/user/usrtch "time_to_last_touch 5000"
+    write /proc/perfmgr/tchbst/user/usrtch "deboost_when_render 1"

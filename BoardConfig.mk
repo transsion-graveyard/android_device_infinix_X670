@@ -56,10 +56,7 @@ BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 # Kernel
-# Kill lineage kernel build task while preserving kernel
 TARGET_NO_KERNEL_OVERRIDE := true
-
-# Workaround to make lineage's soong generator work
 TARGET_KERNEL_SOURCE := device/common/kernel-headers
 
 LOCAL_KERNEL := $(KERNEL_PATH)/Image.gz
@@ -135,7 +132,7 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 
-# Vendor security patch level (required by Trustonic Keymaster 4.1)
+# Security Patch
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 

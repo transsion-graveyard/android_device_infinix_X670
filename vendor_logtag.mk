@@ -2,15 +2,6 @@
 # SPDX-FileCopyrightText: 2025 The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# Vendor log tag verbosity (consumed by system/logging/liblog/properties.cpp).
-# Built from >=4/5 consensus across:
-#   - transsion-graveyard/android_device_infinix_X670 (infinity-17)
-#   - crdroidandroid/android_hardware_mediatek
-#   - xiaomi-mediatek-devs/android_device_xiaomi_mt6895-common
-#   - begonia-dev/android_device_redmi_begonia
-#   - xiaomi-mt6893-dev/android_device_xiaomi_chopin
-# plus non-fatal noisy tags observed live on X670.
-#
 
 ifeq (eng,$(TARGET_BUILD_VARIANT))
 VENDOR_LOG_LEVEL := I

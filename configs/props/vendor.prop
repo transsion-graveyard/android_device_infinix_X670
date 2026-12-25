@@ -3,7 +3,6 @@
 # Platform
 ro.soc.manufacturer=Mediatek
 ro.vendor.mediatek.platform=MT6781
-# Marketing name (used by USB/MTP gadget string without changing ro.product.model)
 ro.product.marketname=Infinix NOTE 12
 
 # Bluetooth
@@ -45,7 +44,7 @@ persist.vendor.camera3.pipeline.bufnum.base.rsso=5
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
 
-# Codec2 (use AIDL HAL path for android.hardware.media.c2-mtk-service)
+# Codec2
 media.c2.hal.selection=aidl
 
 # Display / Graphics
@@ -68,7 +67,7 @@ persist.vendor.mtk_wfc_support=1
 persist.vendor.mtk.volte.enable=1
 persist.vendor.mtk_ct_volte_support=3
 
-# LMK (system/memory/lmkd/lmkd.cpp)
+# LMK
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
 ro.lmk.psi_complete_stall_ms=150
@@ -77,7 +76,7 @@ ro.lmk.swap_util_max=90
 ro.lmk.thrashing_limit=25
 ro.lmk.thrashing_limit_decay=50
 
-# PowerHAL (InteractionHandler.cpp:46-51)
+# PowerHAL
 vendor.powerhal.interaction.offset=0
 vendor.powerhal.interaction.min=100
 vendor.powerhal.interaction.max=1000

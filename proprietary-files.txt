@@ -693,3 +693,6 @@ vendor/lib/libaedv.so
 vendor/lib/libmtkcutils.so
 vendor/lib/libmtkproperty.so
 vendor/lib/libmtkrillog.so
+vendor/bin/hw/vendor.transsion.hardware.trancam.trancamserver@1.0-service
+vendor/etc/init/vendor.transsion.hardware.trancam.trancamserver@1.0-service.rc
+vendor/etc/vintf/manifest/vendor.transsion.hardware.trancam.trancamserver@1.0.xml

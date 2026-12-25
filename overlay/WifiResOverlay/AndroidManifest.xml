@@ -6,4 +6,5 @@
         android:targetName="WifiCustomization"
         android:isStatic="true"
         android:priority="1" />
+    <application android:hasCode="false" />
 </manifest>

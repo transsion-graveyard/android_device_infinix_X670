@@ -129,7 +129,9 @@ PRODUCT_PACKAGES += \
 # Overlays (RRO)
 PRODUCT_PACKAGES += \
     FrameworkResOverlay \
+    SettingsProviderResOverlay \
     SystemUIResOverlay \
+    TetheringResOverlay \
     WifiResOverlay
 
 # Wi-Fi

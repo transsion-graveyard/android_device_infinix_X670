@@ -1,21 +1,45 @@
-# Dokumentasi Rewrite Device Tree Infinix X670
+# Android Device Tree for the Infinix NOTE 12 G96 (X670)
 
-Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tree **Infinix X670 (NOTE 12 / MT6781 / Helio G96)** dari awal dengan format **5W+1H** (What, Why, Who, When, Where, How).
+## Device Specifications
 
-## Konteks Dasar
-- **Device:** Infinix X670 (`MT6781`, UFS, Virtual A/B, shipping API 31)
-- **Target ROM / Android:** LineageOS 22.2 (Android 15)
-- **Source of Truth (Firmware Dump):** `/home/rd/Projects/android/kernel/x670/Infinix-Note-12-X670-13-11`
-  - System fingerprint: `Infinix/TSSI/FULL-64:13/TP1A.220624.014/240224V142:user/release-keys` (Android 13 / SDK 33)
-  - Vendor fingerprint: `Infinix/X670-GL/Infinix-X670:12/SP1A.210812.016/240224V150:user/release-keys` (Android 12 / SDK 31)
-  - Preloader: `preloader_x670_h814.bin`
+| Feature                  | Specification                                           |
+|:-------------------------|:--------------------------------------------------------|
+| **Chipset**              | MediaTek MT6781 Helio G96 (12nm)                        |
+| **CPU**                  | Octa-core (2x2.05 GHz Cortex-A76 & 6x2.0 GHz Cortex-A55)|
+| **GPU**                  | Mali-G57 MC2                                            |
+| **Memory**               | 8GB RAM                                                 |
+| **Storage**              | 128GB/256GB UFS (dedicated microSDXC slot)              |
+| **Display**              | 6.7" AMOLED, 1080x2400 pixels, 20:9 (~393 ppi)          |
+| **Camera (Rear)**        | 50MP f/1.6 (wide, PDAF) + 2MP f/2.4 (depth) + QVGA, 1440p@30fps |
+| **Camera (Front)**       | 16MP, 1080p@30fps                                       |
+| **Battery**              | 5000 mAh Li-Po with 33W Fast Charging (USB Type-C 2.0, OTG) |
+| **Android Version**      | Android 12, XOS 10.6 (shipping API 31)                  |
+| **Connectivity**         | GSM / HSPA / LTE, Dual SIM, Wi-Fi 802.11 a/b/g/n/ac, Bluetooth, GPS |
+| **Audio**                | Dual stereo speakers, 3.5mm jack                        |
+| **Sensors**              | Fingerprint (side-mounted), accelerometer, proximity, compass |
+| **Colors**               | Volcanic Grey, Tuscany Blue, Alpine White               |
+| **Models**               | X670                                                    |
+| **Architecture**         | ARM64 (64-bit apps, native ARM32 runtime for vendor daemons) |
+
+Source: [GSMArena](https://www.gsmarena.com/infinix_note_12_g96-11526.php)
+
+## Device Picture
+
+![Infinix NOTE 12 G96](https://fdn2.gsmarena.com/vv/bigpic/infinix-note-12-g96.jpg)
+
+## Credits
+
+- [LineageOS](https://github.com/LineageOS)
+- [crDroid Android](https://github.com/crdroidandroid)
+- [transsion-graveyard](https://github.com/transsion-graveyard)
+- [mt6781-devs](https://github.com/mt6781-devs)
 
 ## Decision Log
 
 | ID | Judul | Status | Dokumen |
 |---|---|---|---|
 | 001 | Strategi Rewrite Bertahap & Source of Truth | Accepted | [001-rewrite-strategy.md](001-rewrite-strategy.md) |
-| 002 | Migrasi ke Full 64-bit | Superseded by `011` (awalnya rejected karena 12 daemon MTK 32-bit; kini tercapai di barebone) | [002-full-64-bit.md](002-full-64-bit.md) |
+| 002 | Migrasi ke Full 64-bit | Superseded by `011` | [002-full-64-bit.md](002-full-64-bit.md) |
 | 003 | Evaluasi & Pembersihan Overlay | Accepted / Removed | [003-overlay-cleanup-plan.md](003-overlay-cleanup-plan.md) |
 | 004 | Trim Down Device Tree (`P661N/minimal` ref) | Accepted | [004-trim-down.md](004-trim-down.md) |
 | 005 | Migrasi Modul Kernel ke `BOARD_VENDOR_KERNEL_MODULES` | Accepted / Verified | [005-vendor-kernel-modules.md](005-vendor-kernel-modules.md) |
@@ -34,10 +58,17 @@ Dokumentasi ini mencatat setiap keputusan teknis dalam proses rewrite device tre
 | 018 | Lineage Lights HAL (`android.hardware.light-service.lineage`) | Accepted / Build Verified | [018-lineage-light.md](018-lineage-light.md) |
 | 019 | Runtime ARM32 untuk daemon vendor, Zygote 64-bit | Build terverifikasi | [019-native-multilib.md](019-native-multilib.md) |
 | 020 | Fuel gauge MTK dan kalibrasi NVRAM | Level terverifikasi, kalibrasi tertunda | [020-fuel-gauge.md](020-fuel-gauge.md) |
-| 021 | Validasi fitur X670 terhadap charter LineageOS | Diperbarui (RRO/SF/Codec2/SoftAP/Call) | [021-charter-validation.md](021-charter-validation.md) |
+| 021 | Validasi fitur X670 terhadap charter LineageOS | Diperbarui (RRO/SF/Codec2/SoftAP/Call/IMS/PQ) | [021-charter-validation.md](021-charter-validation.md) |
 | 022 | Multi-HAL sensor MT6781 | Enumerasi berhasil; gyro/proximity tertunda | [022-sensors.md](022-sensors.md) |
 | 023 | Wi-Fi MT6631 / MT6781 | STA + Hotspot WPA2/WPA3 (`ap0`) terverifikasi | [023-wifi.md](023-wifi.md) |
 | 024 | Bluetooth MT6631 / MT6781 | Source service + adapter ON | [024-bluetooth.md](024-bluetooth.md) |
 | 025 | Audio MTK dan Bluetooth Audio | Musik + loudspeaker call OK; earpiece & BT vol 1/15 pending | [025-audio.md](025-audio.md) |
 | 026 | Hardware Media Codec2 (`c2.mtk.*` + `vpud`) | 13/13 HW codec + HW `h264` encode verified | [026-codec2.md](026-codec2.md) |
 | 027 | Performance Tuning (SF, PowerHAL, Kernel, Affinity 6+2) | Cold L3 `0.00%` / Cold SysUI `0.89%` / Shade `1.37%` | [027-performance-tuning.md](027-performance-tuning.md) |
+
+## Copyright
+
+```
+Copyright (C) 2025 The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+```

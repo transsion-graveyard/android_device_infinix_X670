@@ -64,8 +64,12 @@ on post-fs
     mkdir /dev/radio 0775 radio radio
 
 on post-fs-data
+    mkdir /data/vendor/audio 0770 audio audio
+    mkdir /data/vendor/audio/dts 0771 media audio
     mkdir /data/vendor/audiohal 0771 system audio
     mkdir /data/vendor/audiohal/audio_param 0771 system audio
+    setprop ro.vendor.dts.licensepath "/vendor/etc/dts/"
+    setprop ro.vendor.dts.cfgpath "/vendor/etc/dts/"
     chown system system /mnt/vendor/nvcfg
     chmod 0771 /mnt/vendor/nvcfg
     restorecon_recursive /mnt/vendor/nvcfg

@@ -3,7 +3,8 @@
 # Platform
 ro.soc.manufacturer=Mediatek
 ro.vendor.mediatek.platform=MT6781
-ro.vendor.mtk.sensor.support=yes
+# Marketing name (used by USB/MTP gadget string without changing ro.product.model)
+ro.product.marketname=Infinix NOTE 12
 
 # Bluetooth
 ro.vendor.mtk.bt_sap_enable=true
@@ -25,58 +26,9 @@ bluetooth.profile.bas.client.enabled=true
 bluetooth.profile.asha.central.enabled=true
 bluetooth.profile.sap.server.enabled=true
 
-# Wi-Fi
-ro.vendor.wlan.gen=gen4m
-ro.vendor.wlan.chrdev=wmt_chrdev_wifi
-ro.vendor.wifi.sap.interface=ap0
-ro.vendor.wifi.sap.concurrent.iface=ap1
-vendor.connsys.driver.ready=no
-persist.vendor.connsys.chipid=-1
-persist.vendor.connsys.patch.version=-1
-ro.vendor.connsys.dedicated.log.port=bt,wifi,gps,mcu
-
-# Storage & Crypto
-ro.crypto.volume.filenames_mode=aes-256-cts
-ro.frp.pst=/dev/block/by-name/frp
-
-# Display / Graphics
-ro.hardware.egl=mali
-ro.hardware.hwcomposer=mtk_common
-ro.hardware.vulkan=mali
-ro.surface_flinger.max_frame_buffer_acquired_buffers=3
-ro.surface_flinger.primary_display_orientation=ORIENTATION_0
-ro.surface_flinger.protected_contents=true
-ro.surface_flinger.supports_background_blur=0
-
-# PowerHAL (InteractionHandler.cpp:46-51)
-vendor.powerhal.interaction.offset=0
-vendor.powerhal.interaction.min=100
-vendor.powerhal.interaction.max=1000
-
-# LMK (system/memory/lmkd/lmkd.cpp)
-ro.lmk.kill_heaviest_task=true
-ro.lmk.kill_timeout_ms=100
-ro.lmk.psi_complete_stall_ms=150
-ro.lmk.swap_free_low_percentage=20
-ro.lmk.swap_util_max=90
-ro.lmk.thrashing_limit=25
-ro.lmk.thrashing_limit_decay=50
-
-# TEE / Gatekeeper
-ro.hardware.gatekeeper=trustonic
-
-# Fingerprint
-ro.hardware.fingerprint=fpsensor
-
 # Camera
 camera.disable_zsl_mode=1
 ro.vendor.mtk_cam_security_support=0
-
-# Codec2 (use AIDL HAL path for android.hardware.media.c2-mtk-service)
-media.c2.hal.selection=aidl
-
-# Marketing name (used by USB/MTP gadget string without changing ro.product.model)
-ro.product.marketname=Infinix NOTE 12
 ro.vendor.camera3.zsl.default=270
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.imgo=7
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6
@@ -93,6 +45,43 @@ persist.vendor.camera3.pipeline.bufnum.base.rsso=5
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
 
+# Codec2 (use AIDL HAL path for android.hardware.media.c2-mtk-service)
+media.c2.hal.selection=aidl
+
+# Display / Graphics
+ro.hardware.egl=mali
+ro.hardware.hwcomposer=mtk_common
+ro.hardware.vulkan=mali
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+ro.surface_flinger.primary_display_orientation=ORIENTATION_0
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.supports_background_blur=0
+
+# Fingerprint
+ro.hardware.fingerprint=fpsensor
+
+# IMS / VoLTE / VoWiFi
+ro.vendor.md_auto_setup_ims=1
+persist.vendor.mims_support=2
+persist.vendor.mtk_dynamic_ims_switch=1
+persist.vendor.mtk_wfc_support=1
+persist.vendor.mtk.volte.enable=1
+persist.vendor.mtk_ct_volte_support=3
+
+# LMK (system/memory/lmkd/lmkd.cpp)
+ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_complete_stall_ms=150
+ro.lmk.swap_free_low_percentage=20
+ro.lmk.swap_util_max=90
+ro.lmk.thrashing_limit=25
+ro.lmk.thrashing_limit_decay=50
+
+# PowerHAL (InteractionHandler.cpp:46-51)
+vendor.powerhal.interaction.offset=0
+vendor.powerhal.interaction.min=100
+vendor.powerhal.interaction.max=1000
+
 # Radio / RIL
 ro.vendor.mtk_single_bin_modem_support=1
 ro.vendor.num_md_protocol=3
@@ -106,10 +95,22 @@ ro.vendor.radio.max.multisim=dsds
 telephony.active_modems.max_count=2
 ro.telephony.iwlan_operation_mode=AP-assisted
 
-# IMS / VoLTE / VoWiFi
-ro.vendor.md_auto_setup_ims=1
-persist.vendor.mims_support=2
-persist.vendor.mtk_dynamic_ims_switch=1
-persist.vendor.mtk_wfc_support=1
-persist.vendor.mtk.volte.enable=1
-persist.vendor.mtk_ct_volte_support=3
+# Sensors
+ro.vendor.mtk.sensor.support=yes
+
+# Storage & Crypto
+ro.crypto.volume.filenames_mode=aes-256-cts
+ro.frp.pst=/dev/block/by-name/frp
+
+# TEE / Gatekeeper
+ro.hardware.gatekeeper=trustonic
+
+# Wi-Fi
+ro.vendor.wlan.gen=gen4m
+ro.vendor.wlan.chrdev=wmt_chrdev_wifi
+ro.vendor.wifi.sap.interface=ap0
+ro.vendor.wifi.sap.concurrent.iface=ap1
+vendor.connsys.driver.ready=no
+persist.vendor.connsys.chipid=-1
+persist.vendor.connsys.patch.version=-1
+ro.vendor.connsys.dedicated.log.port=bt,wifi,gps,mcu

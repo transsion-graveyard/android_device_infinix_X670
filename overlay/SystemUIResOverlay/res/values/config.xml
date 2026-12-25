@@ -3,7 +3,16 @@
     <!-- AMOLED Doze -->
     <bool name="doze_display_state_supported">true</bool>
 
-    <!-- Status bar padding (stock X670 SystemUIResOverlay.apk) -->
+    <!-- Status bar padding (stock X670 SystemUIResOverlay.apk + infinity-17) -->
     <dimen name="status_bar_padding_start">4dp</dimen>
     <dimen name="status_bar_padding_end">4dp</dimen>
+    <dimen name="status_bar_padding_top">10.0px</dimen>
+    <dimen name="status_bar_clock_starting_padding">6.0px</dimen>
+    <dimen name="rounded_corner_content_padding">47.0px</dimen>
+    <dimen name="keyguard_carrier_text_margin">30dp</dimen>
+
+    <!-- Side-mounted power-button fingerprint sensor indicator (X670 infinity-17) -->
+    <dimen name="physical_power_button_center_screen_location_y">1100px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_x">1080px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_y">1156px</dimen>
 </resources>

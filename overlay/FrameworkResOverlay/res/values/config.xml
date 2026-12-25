@@ -60,6 +60,15 @@
         <item>0:2:15</item>
     </string-array>
     <bool name="config_is_powerbutton_fps">true</bool>
+    <array name="config_sfps_sensor_props" translatable="false">
+        <item>@array/config_sfps_sensor_props_0</item>
+    </array>
+    <array name="config_sfps_sensor_props_0" translatable="false">
+        <item>local:0</item> <!-- displayId -->
+        <item>1080</item> <!-- sensorLocationX -->
+        <item>1056</item> <!-- sensorLocationY -->
+        <item>210</item>  <!-- sensorRadius -->
+    </array>
 
     <!-- Hardware features (stock X670) -->
     <bool name="config_showNavigationBar">true</bool>
@@ -68,4 +77,11 @@
     <bool name="config_supportsMicToggle">true</bool>
     <integer name="config_num_physical_slots">2</integer>
     <integer name="config_shortPressOnPowerBehavior">1</integer>
+
+    <!-- Status bar height & rounded corners (X670 infinity-17) -->
+    <dimen name="status_bar_height_default">99.0px</dimen>
+    <dimen name="status_bar_height_portrait">99.0px</dimen>
+    <dimen name="status_bar_height_landscape">99.0px</dimen>
+    <dimen name="rounded_corner_radius_bottom">102.0px</dimen>
+    <dimen name="rounded_corner_radius_top">102.0px</dimen>
 </resources>

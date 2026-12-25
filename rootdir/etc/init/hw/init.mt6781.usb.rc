@@ -1,4 +1,4 @@
-# Minimal USB gadget config for Infinix X670 (MT6781)
+# USB gadget config for Infinix X670 (MT6781)
 
 on early-init
     write /sys/module/musb_hdrc/parameters/kernel_init_done 1
@@ -41,7 +41,7 @@ on boot
     chmod a+x /config/usb_gadget/g1/strings/0x409
     chmod 0666 /config/usb_gadget/g1/strings/0x409/product
 
-    # USB OTG storage hot-plug detection (stock X670)
+    # USB OTG hot-plug detection
     write /sys/module/block/parameters/events_dfl_poll_msecs 1000
 
 on property:sys.usb.config=none && property:sys.usb.configfs=1

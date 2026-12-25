@@ -1,5 +1,5 @@
 on init
-    # Update cpus for cpuset cgroup (surfaceflinger runs in /system-background, keep 0-7 so SF can use BIG cores 6-7)
+    # Update cpusets
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground/boost/cpus 0-7
     write /dev/cpuset/background/cpus 0-5
@@ -10,7 +10,7 @@ on late-init
     write /sys/kernel/rcu_expedited 1
 
 on charger
-    # Configure default brightness and switch to drm backlight trigger.
+    # Backlight and charger metadata
     write /sys/class/leds/lcd-backlight/brightness 1000
     write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
     mkdir /metadata/mtk_charger 0770 system system
@@ -39,7 +39,7 @@ on fs
     swapon_all /vendor/etc/fstab.mt6781
 
 on post-fs-data
-    # PowerHAL boost node permissions (verified present on X670 kernel)
+    # PowerHAL boost node permissions
     chown system system /proc/perfmgr/tchbst/user/usrtch
     chmod 0664 /proc/perfmgr/tchbst/user/usrtch
     chown system system /proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq
@@ -77,7 +77,7 @@ on boot
 on property:sys.boot_completed=1
     setprop vendor.powerhal.init 1
 
-    # Scheduler, per-policy schedutil, and GPU DVFS tuning
+    # Scheduler and GPU DVFS
     write /proc/sys/kernel/sched_latency_ns 4000000
     write /proc/sys/kernel/sched_min_granularity_ns 500000
     write /proc/sys/kernel/sched_migration_cost_ns 200000
@@ -87,16 +87,16 @@ on property:sys.boot_completed=1
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 20000
     write /sys/kernel/ged/hal/dvfs_margin_value 130
     write /sys/kernel/ged/hal/timer_base_dvfs_margin 50
-    # Min GPU OPP on X670 kernel is 56 (300 MHz); total_gpu_freq_level_count=57
+    # Min GPU OPP 56 (300 MHz)
     write /sys/kernel/ged/hal/custom_boost_gpu_freq 56
 
-    # CPU shares (prioritize top-app/foreground/camera over dex2oat)
+    # CPU shares
     write /dev/cpuctl/top-app/cpu.shares 20480
     write /dev/cpuctl/foreground/cpu.shares 20480
     write /dev/cpuctl/camera-daemon/cpu.shares 20480
     write /dev/cpuctl/dex2oat/cpu.shares 512
 
-    # UFS I/O tuning (A/B verified: read_ahead_kb=256, iostats=0)
+    # UFS I/O tuning
     write /sys/block/sda/queue/read_ahead_kb 256
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sdb/queue/read_ahead_kb 256
@@ -104,7 +104,7 @@ on property:sys.boot_completed=1
     write /sys/block/sdc/queue/read_ahead_kb 256
     write /sys/block/sdc/queue/iostats 0
 
-    # Touch boost (A/B verified: 100ms + deboost_when_render=1 beat 500ms on p99 & legacy jank)
+    # Touch boost
     write /proc/perfmgr/tchbst/user/usrtch "enable 1"
     write /proc/perfmgr/tchbst/user/usrtch "eas_boost 50"
     write /proc/perfmgr/tchbst/user/usrtch "touch_opp 0"

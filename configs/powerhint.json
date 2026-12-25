@@ -96,6 +96,27 @@
       "ResetOnInit": true
     },
     {
+      "Name": "DRAMBoost",
+      "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
+      "Values": [
+        "0",
+        "-1"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "PerfservCpuFreq",
+      "Path": "/proc/perfmgr/boost_ctrl/cpu_ctrl/perfserv_freq",
+      "Values": [
+        "2000000 -1 2050000 -1",
+        "1800000 -1 1923000 -1",
+        "-1 -1 -1 -1"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
       "Name": "PowerHALMainState",
       "Path": "vendor.powerhal.state",
       "Values": [
@@ -186,6 +207,18 @@
       "Value": "1 1"
     },
     {
+      "PowerHint": "LAUNCH",
+      "Node": "DRAMBoost",
+      "Duration": 3000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "PerfservCpuFreq",
+      "Duration": 3000,
+      "Value": "2000000 -1 2050000 -1"
+    },
+    {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 1000,
@@ -214,6 +247,18 @@
       "Node": "PreferIdle",
       "Duration": 1000,
       "Value": "1 1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "DRAMBoost",
+      "Duration": 1000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "PerfservCpuFreq",
+      "Duration": 1000,
+      "Value": "1800000 -1 1923000 -1"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -268,6 +313,18 @@
       "Node": "PreferIdle",
       "Duration": 120,
       "Value": "1 1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "DRAMBoost",
+      "Duration": 120,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "PerfservCpuFreq",
+      "Duration": 120,
+      "Value": "1800000 -1 1923000 -1"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",

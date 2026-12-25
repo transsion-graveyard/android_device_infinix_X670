@@ -69,6 +69,14 @@ blob_fixups: blob_fixups_user_type = {
         "vendor/lib64/libaaa_ltm.so",
     ): blob_fixup()
         .add_needed("liblog.so"),
+    "vendor/lib64/libsegmention.so": blob_fixup()
+        .add_needed("libtflite_native_gainference.so"),
+    "vendor/lib64/libtranssion_bodybeauty.so": blob_fixup()
+        .clear_symbol_version("AHardwareBuffer_allocate")
+        .clear_symbol_version("AHardwareBuffer_describe")
+        .clear_symbol_version("AHardwareBuffer_lockPlanes")
+        .clear_symbol_version("AHardwareBuffer_release")
+        .clear_symbol_version("AHardwareBuffer_unlock"),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

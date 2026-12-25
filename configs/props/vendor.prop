@@ -25,7 +25,6 @@ ro.vendor.wlan.gen=gen4m
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi
 ro.vendor.wifi.sap.interface=ap0
 ro.vendor.wifi.sap.concurrent.iface=ap1
-ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 vendor.connsys.driver.ready=no
 persist.vendor.connsys.chipid=-1
 persist.vendor.connsys.patch.version=-1
@@ -39,6 +38,7 @@ ro.frp.pst=/dev/block/by-name/frp
 ro.hardware.egl=mali
 ro.hardware.hwcomposer=mtk_common
 ro.hardware.vulkan=mali
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.protected_contents=true
 

@@ -1,3 +1,6 @@
 on init
     setprop sys.usb.configfs 1
 
+on boot
+    write /sys/module/block/parameters/events_dfl_poll_msecs 1000
+

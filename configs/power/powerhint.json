@@ -302,18 +302,6 @@
     },
     {
       "PowerHint": "DISPLAY_UPDATE_IMMINENT",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 120,
-      "Value": "1500000"
-    },
-    {
-      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 120,
-      "Value": "1530000"
-    },
-    {
-      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
       "Node": "TABoostPerf",
       "Duration": 120,
       "Value": "50"
@@ -323,18 +311,6 @@
       "Node": "PreferIdle",
       "Duration": 120,
       "Value": "1 1"
-    },
-    {
-      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
-      "Node": "DRAMBoost",
-      "Duration": 120,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
-      "Node": "PerfservCpuFreq",
-      "Duration": 120,
-      "Value": "1800000 -1 1923000 -1"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",

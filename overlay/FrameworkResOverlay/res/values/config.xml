@@ -76,8 +76,18 @@
     <bool name="config_enableWifiDisplay">true</bool>
     <bool name="config_supportsCamToggle">false</bool>
     <bool name="config_supportsMicToggle">true</bool>
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+    <bool name="config_pinnerHomeApp">true</bool>
     <integer name="config_num_physical_slots">2</integer>
     <integer name="config_shortPressOnPowerBehavior">1</integer>
+
+    <!-- Telephony / IMS (VoLTE / VT / VoWiFi / hot-swap) -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_carrier_volte_available">true</bool>
+    <bool name="config_carrier_wfc_ims_available">true</bool>
+    <bool name="config_hotswapCapable">true</bool>
 
     <!-- Display cutout (X670 waterdrop notch, infinity-17) -->
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M -24,0 L -24,36 L 24,36 L 24,0 Z @dp</string>

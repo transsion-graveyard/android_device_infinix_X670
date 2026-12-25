@@ -59,3 +59,16 @@ persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=6
 persist.vendor.camera3.pipeline.bufnum.base.rsso=5
 persist.vendor.camera3.pipeline.bufnum.min.high_ram.fdyuv=5
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.fdyuv=5
+
+# Radio / RIL
+ro.vendor.mtk_single_bin_modem_support=1
+ro.vendor.num_md_protocol=3
+ro.vendor.mtk_protocol1_rat_config=Lf/Lt/W/G
+ro.vendor.mtk_ril_mode=c6m_1rild
+ro.vendor.mtk_modem_monitor_support=1
+ro.vendor.mtk_rild_read_imsi=1
+ro.telephony.default_network=9,9,9,9
+persist.radio.multisim.config=dsds
+ro.vendor.radio.max.multisim=dsds
+telephony.active_modems.max_count=2
+ro.telephony.iwlan_operation_mode=AP-assisted

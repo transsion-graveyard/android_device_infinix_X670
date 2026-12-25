@@ -685,3 +685,11 @@ vendor/lib64/libCamera_s5kjn1mipiraw_Video_Zoom2.so
 vendor/lib64/libaaa_ltm.so
 vendor/lib64/libaaa_ltmx.so
 vendor/lib64/s5kjn1_mipi_raw_tuning.so
+vendor/bin/gsm0710muxd
+vendor/bin/muxreport
+vendor/etc/init/gsm0710muxd.rc
+vendor/etc/init/muxreport.rc
+vendor/lib/libaedv.so
+vendor/lib/libmtkcutils.so
+vendor/lib/libmtkproperty.so
+vendor/lib/libmtkrillog.so

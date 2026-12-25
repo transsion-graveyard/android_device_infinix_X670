@@ -13,7 +13,14 @@ PRODUCT_NAME := lineage_X670
 PRODUCT_DEVICE := X670
 PRODUCT_MANUFACTURER := Infinix
 PRODUCT_BRAND := Infinix
-PRODUCT_MODEL := Infinix X670
+PRODUCT_MODEL := Infinix NOTE 12
+PRODUCT_SYSTEM_NAME := X670
+
+PRODUCT_GMS_CLIENTID_BASE := android-transsion
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=Infinix/X670-GL/Infinix-X670:13/TP1A.220624.014/240224V556:user/release-keys \
+    DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
 # crDroid / Lineage exclusions
 TARGET_EXCLUDES_AUDIOFX := true

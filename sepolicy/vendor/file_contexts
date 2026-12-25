@@ -11,6 +11,3 @@
 
 # Fingerprint (fpsensor)
 /dev/fpsensor                                                                                    u:object_r:fpsensor_device:s0
-
-# VPU daemon (ensure domain transition out of init)
-/vendor/bin/vpud                                                                                 u:object_r:vpud_native_exec:s0

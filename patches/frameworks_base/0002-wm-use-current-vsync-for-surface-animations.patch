@@ -1,0 +1,99 @@
+--- a/services/core/java/com/android/server/wm/SurfaceAnimationRunner.java
++++ b/services/core/java/com/android/server/wm/SurfaceAnimationRunner.java
+@@ -67,7 +67,6 @@
+     private final AnimatorFactory mAnimatorFactory;
+     private final PowerManagerInternal mPowerManagerInternal;
+     private boolean mApplyScheduled;
+-    private long mVsyncId = -1;
+ 
+     @GuardedBy("mLock")
+     @VisibleForTesting
+@@ -194,15 +193,15 @@
+     }
+ 
+     @GuardedBy("mLock")
+-    private void startPendingAnimationsLocked(long vsyncId) {
++    private void startPendingAnimationsLocked() {
+         for (int i = mPendingAnimations.size() - 1; i >= 0; i--) {
+-            startAnimationLocked(mPendingAnimations.valueAt(i), vsyncId);
++            startAnimationLocked(mPendingAnimations.valueAt(i));
+         }
+         mPendingAnimations.clear();
+     }
+ 
+     @GuardedBy("mLock")
+-    private void startAnimationLocked(RunningAnimation a, long vsyncId) {
++    private void startAnimationLocked(RunningAnimation a) {
+         final ValueAnimator anim = mAnimatorFactory.makeAnimator();
+ 
+         // Animation length is already expected to be scaled.
+@@ -220,8 +219,7 @@
+                 }
+             }
+ 
+-            // Transaction will be applied in the commit phase.
+-            scheduleApplyTransaction(vsyncId);
++            scheduleApplyTransaction();
+         });
+ 
+         anim.addListener(new AnimatorListenerAdapter() {
+@@ -278,32 +276,19 @@
+                 // ones have finished (see b/227449117).
+                 return;
+             }
+-            startPendingAnimationsLocked(-1);
++            startPendingAnimationsLocked();
+         }
+         mPowerManagerInternal.setPowerBoost(Boost.INTERACTION, 0);
+     }
+ 
+     private void startAnimations(Choreographer.FrameData frameData) {
+-        synchronized (mLock) {
+-            if (!mPreProcessingAnimations.isEmpty()) {
+-                // We only want to start running animations once all mPreProcessingAnimations have
+-                // been processed to ensure preprocessed animations start in sync.
+-                // NOTE: This means we might delay running animations that require preprocessing if
+-                // new animations that also require preprocessing are requested before the previous
+-                // ones have finished (see b/227449117).
+-                return;
+-            }
+-            final long vsyncId = frameData.getPreferredFrameTimeline().getVsyncId();
+-            startPendingAnimationsLocked(vsyncId);
+-        }
+-        mPowerManagerInternal.setPowerBoost(Boost.INTERACTION, 0);
++        startAnimations(frameData.getFrameTimeNanos());
+     }
+ 
+-    private void scheduleApplyTransaction(long vsyncId) {
++    private void scheduleApplyTransaction() {
+         if (!mApplyScheduled) {
+             mChoreographer.postCallback(CALLBACK_TRAVERSAL, mApplyTransactionRunnable,
+                     null /* token */);
+-            mVsyncId = vsyncId;
+             mApplyScheduled = true;
+         }
+     }
+@@ -311,14 +296,9 @@
+     private void applyTransaction() {
+         mFrameTransaction.setAnimationTransaction();
+ 
+-        // If using legacy frame callback, or cancelling an animation, there won't be a vsyncId.
+-        if (mVsyncId == -1) {
+-            mVsyncId = mChoreographer.getVsyncId();
+-        }
+-
+-        mFrameTransaction.setFrameTimelineVsync(mVsyncId);
++        // The animator spans multiple frames. Use the traversal's VSYNC, not the start token.
++        mFrameTransaction.setFrameTimelineVsync(mChoreographer.getVsyncId());
+         mFrameTransaction.apply();
+-        mVsyncId = -1;
+         mApplyScheduled = false;
+     }
+ 
+@@ -357,4 +337,4 @@
+             return mAnimationHandler;
+         }
+     }
+-}
+\ No newline at end of file
++}

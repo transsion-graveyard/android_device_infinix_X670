@@ -7,12 +7,6 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/infinix/X670/device.mk)
-
-# Debug (WITH_ADB_INSECURE must be set before common_full_phone.mk)
-WITH_ADB_INSECURE := true
-PRODUCT_SYSTEM_PROPERTIES += \
-    persist.sys.ax_debug_enabled=1
-
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_NAME := lineage_X670

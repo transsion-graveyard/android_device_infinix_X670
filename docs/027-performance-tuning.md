@@ -118,3 +118,13 @@ Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 5
   - `org.lineageos.twelve`: cold launch `401 → 353 ms`, `p95: 89 → 34 ms`.
   - `com.android.deskclock`: cold launch `344 → 320 ms`, `p95: 16 → 10 ms`.
 - **Implementasi:** menambahkan `pm.dexopt.first-boot=speed` di `configs/props/system.prop` agar seluruh app langsung ter-compile AOT `speed` saat first boot (tanpa membengkakkan ukuran partisi `super`).
+
+## Update 2026-12-26 — Boost GPU Floor Saat `INTERACTION` / `LAUNCH` (`GPUMinFreqOPP`, `af7f85e`)
+- **Gejala:** pada grafik HWUI `visual_bars` (`debug.hwui.profile=visual_bars`) di `Launcher3`, batang oranye (`SwapBuffers → FrameCompleted` di `FrameInfoVisualizer.cpp:62-63`) dan merah (`IssueDrawCommandsStart → SwapBuffers`) tampak tebal/bergerigi meski `dumpsys gfxinfo` mencatat `0/336` jank.
+- **Akar masalah:** `init.mt6781.power.rc` menyetel `/sys/kernel/ged/hal/custom_boost_gpu_freq` ke `56` (`300 MHz`, OPP terendah) dan `powerhint.json` tidak menaikkan floor GPU saat sentuh/swipe/launch, sehingga GPU bolak-balik di `300 MHz ↔ 986 MHz`.
+- **Uji A/B live (`Launcher3`, 120 frame swipe):**
+  - `OPP 56` (`300 MHz`): `AVG red=1.51 ms`, `AVG orange=2.24 ms`, `AVG tot=4.52 ms`, `MAX tot=6.79 ms`.
+  - `OPP 40` (`560 MHz`): `AVG red=1.48 ms`, `AVG orange=1.34 ms`, `AVG tot=3.57 ms`, `MAX tot=4.96 ms`.
+  - `OPP 30` (`703 MHz`, dipilih): `AVG red=1.52 ms`, `AVG orange=1.13 ms` (**`-50%`**), `AVG tot=3.40 ms` (**`-25%`**), `MAX tot=6.13 ms`.
+  - `OPP 15` (`880 MHz`): `AVG red=1.53 ms`, `AVG orange=1.00 ms`, `AVG tot=3.28 ms`, `MAX tot=5.67 ms`.
+- **Implementasi (`af7f85e`):** menambahkan node `GPUMinFreqOPP` (`/sys/kernel/ged/hal/custom_boost_gpu_freq`, label `u:object_r:sysfs_ged:s0`, sudah diizinkan di `hal_power_default.te`, `DefaultIndex=1` / `56` saat idle) pada `INTERACTION` (`1000 ms`) dan `LAUNCH` (`3000 ms`) dengan nilai `30` (`703 MHz`). Idle tetap turun ke `300 MHz`.

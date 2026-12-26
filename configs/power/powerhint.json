@@ -76,6 +76,16 @@
       "ResetOnInit": true
     },
     {
+      "Name": "GPUMinFreqOPP",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "30",
+        "56"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
       "Name": "TABoostPerf",
       "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_boost",
       "Values": [
@@ -200,6 +210,12 @@
     },
     {
       "PowerHint": "LAUNCH",
+      "Node": "GPUMinFreqOPP",
+      "Duration": 3000,
+      "Value": "30"
+    },
+    {
+      "PowerHint": "LAUNCH",
       "Node": "GPUForceCPUBoost",
       "Duration": 3000,
       "Value": "1"
@@ -245,6 +261,12 @@
       "Node": "GPUBoostEnable",
       "Duration": 1000,
       "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinFreqOPP",
+      "Duration": 1000,
+      "Value": "30"
     },
     {
       "PowerHint": "INTERACTION",

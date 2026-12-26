@@ -1,0 +1,2 @@
+# Ignore non-blocking sysfs block device directory probe from fsck.exfat.
+dontaudit fsck_untrusted sysfs_devices_block:dir search;

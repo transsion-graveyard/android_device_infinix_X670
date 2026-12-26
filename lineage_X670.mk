@@ -32,3 +32,6 @@ AXION_PROCESSOR := MediaTek_Helio_G96
 # crDroid / Lineage exclusions
 TARGET_EXCLUDES_AUDIOFX := true
 TARGET_DISABLE_MATLOG := true
+
+# Include GMS
+WITH_GMS := true

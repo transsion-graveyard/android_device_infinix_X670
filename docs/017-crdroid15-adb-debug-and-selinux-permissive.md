@@ -36,3 +36,14 @@
   - `BOOT_OK=1` di `36s`.
   - Live `/proc/config.gz`: `CONFIG_SECURITY_SELINUX_BOOTPARAM=y` dan `CONFIG_SECURITY_SELINUX_DEVELOP=y`.
   - Verifikasi via `su`: `getenforce` → **`Permissive`** (`/sys/fs/selinux/enforce` = `0`).
+
+## Update 2026-12-26 — AxionOS / Android 16 QPR2 (`5f73f1e`)
+- **`WITH_ADB_INSECURE := true`:** wajib dideklarasikan **sebelum** `$(call inherit-product, vendor/lineage/config/common_full_phone.mk)` agar `vendor/lineage/config/common.mk:38-40` menulis `ro.adb.secure=0` ke `PRODUCT_SYSTEM_EXT_PROPERTIES` (**`system_ext.img`**) dan melewati `PRODUCT_NOT_DEBUGGABLE_IN_USERDEBUG := true`.
+- **`persist.sys.ax_debug_enabled=1` (`PRODUCT_SYSTEM_PROPERTIES` → `system.img`):** bukan sekadar verbosity `logcat`. Dibaca `init` di `system/core/init/property_service.cpp`:
+  - `update_sys_usb_config()` (baris `855–872`): menambahkan `adb` ke `persist.sys.usb.config` saat boot (redundan bila `ro.adb.secure=0`).
+  - `LoadDebugProperties()` (baris `1235–1260`, dipanggil baris `1654` sesudah `SetSafetyNetProps()` baris `1425`): menyetel `service.adb.root=1`, `ro.debuggable=1`, dan `ro.force.debuggable=1`.
+- **Gotcha `SetSafetyNetProps()`:** `LoadDebugProperties()` **tidak** mereset `ro.adb.secure` kembali ke `0`. Walau `system_ext/etc/build.prop` berisi `ro.adb.secure=0` dan `system/build.prop` berisi `persist.sys.ax_debug_enabled=1`, `SetSafetyNetProps()` tetap memaksa `ro.adb.secure=1` di memori saat runtime → `adb devices` tetap **`unauthorized`** pada `/data` baru.
+- **Workaround lokal (tanpa sentuh `system/core` & tanpa commit key):**
+  - Salin `adbkey.pub` lokal ke `device/infinix/X670/adb_keys` (masuk `.gitignore`).
+  - Rule kondisional `PRODUCT_COPY_FILES` (dijaga `wildcard`) menyalin ke `$(TARGET_COPY_OUT_PRODUCT)/etc/security/adb_keys` (**`product.img`**; `/adb_keys` adalah symlink dari `system/core/rootdir/create_root_structure.mk:36`).
+  - Terverifikasi: `adb devices` langsung `device` (`ro.debuggable=1`, `ro.adb.secure=1`) sehingga logcat bootloop bisa langsung diambil.

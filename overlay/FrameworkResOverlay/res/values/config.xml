@@ -6,45 +6,45 @@
     <!-- Array of light sensor lux values to define our levels for auto backlight brightness support.
          Control points must be strictly increasing; length must be 1 less than backlight values. -->
     <integer-array name="config_autoBrightnessLevels">
-        <item>128</item>
-        <item>256</item>
-        <item>384</item>
-        <item>512</item>
-        <item>640</item>
-        <item>768</item>
-        <item>896</item>
-        <item>1024</item>
-        <item>2048</item>
-        <item>4096</item>
-        <item>6144</item>
-        <item>8192</item>
-        <item>10240</item>
-        <item>12288</item>
-        <item>14336</item>
-        <item>16384</item>
-        <item>18432</item>
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+        <item>15</item>
+        <item>25</item>
+        <item>40</item>
+        <item>65</item>
+        <item>100</item>
+        <item>160</item>
+        <item>260</item>
+        <item>420</item>
+        <item>700</item>
+        <item>1200</item>
+        <item>2200</item>
+        <item>4500</item>
+        <item>9000</item>
     </integer-array>
 
     <!-- Array of output values for LCD backlight corresponding to the lux values in
          config_autoBrightnessLevels (length = levels + 1). -->
     <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>4</item>
         <item>8</item>
-        <item>64</item>
-        <item>98</item>
-        <item>104</item>
-        <item>110</item>
-        <item>116</item>
-        <item>122</item>
-        <item>128</item>
-        <item>134</item>
-        <item>182</item>
-        <item>255</item>
-        <item>255</item>
-        <item>255</item>
-        <item>255</item>
-        <item>255</item>
-        <item>255</item>
-        <item>255</item>
+        <item>12</item>
+        <item>18</item>
+        <item>26</item>
+        <item>36</item>
+        <item>46</item>
+        <item>58</item>
+        <item>70</item>
+        <item>84</item>
+        <item>100</item>
+        <item>118</item>
+        <item>138</item>
+        <item>160</item>
+        <item>185</item>
+        <item>212</item>
+        <item>238</item>
         <item>255</item>
     </integer-array>
 
@@ -58,10 +58,10 @@
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level (brightening). -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">2000</integer>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level (darkening). -->
-    <integer name="config_autoBrightnessDarkeningLightDebounce">3000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">1500</integer>
 
     <!-- Indicate whether to allow the device to suspend when the screen is off due to the
          proximity sensor. -->

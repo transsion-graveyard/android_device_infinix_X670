@@ -87,3 +87,15 @@ Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 5
   - `device_idle_min_deep_maintenance_time_ms`: `30000` → **`5000`**
   - `device_idle_idle_to_ms`: `3600000` → **`7200000`**
 - Diuji live via `adb shell settings put global device_idle_constants min_deep_maintenance_time=5000,idle_to=7200000` (`dumpsys deviceidle` terkonfirmasi `+5s0ms` dan `+2h0m0s0ms`).
+
+## Update 2026-12-26 — ADPF `uclamp` (`SCHED_FLAG_KEEP_PARAMS`), `task_profiles.json`, SELinux Enforcing & Display/PQ
+- **SELinux Enforcing (`ff08c6a`, `6af0673`, `e9ce751`):**
+  - `hal_power_default`: `mlstrustedsubject`, `appdomain:process { getsched setsched }`, serta `hal_graphics_composer_default`, `surfaceflinger`, `system_server` `process setsched` (`power_avc`: `939 → 0`).
+  - `hal_trancamserver_default` + `hal_trancamserver_hwservice` + `get_prop(..., hwservicemanager_prop)` (`TranssionCamera` cold launch `10,040 ms` timeout → `174–447 ms`, `0` denial).
+  - `hal_sensors_default`: `r_dir_file(..., sysfs_batteryinfo)` (`memsic_log`: `480 → 0`).
+- **ADPF `task_profiles.json` (`4acfb46`):** memetakan `SCHED_QOS_SENSITIVE_STANDARD`, `SCHED_QOS_SENSITIVE_EXTREME`, `PreferHighCapSet`, dan `SCHED_QOS_NONE` ke `JoinCgroup` (`cpu`/`cpuset` `top-app`/`foreground`) → `Failed to set/remove task profiles`: **`100+ → 0`**.
+- **Kernel `SCHED_FLAG_KEEP_PARAMS` (`1a450689a`):** `kernel/sched/core.c` melewati validasi `rt_policy(policy) != (attr->sched_priority != 0)` saat `SCHED_FLAG_KEEP_PARAMS` diset → `sched_setattr err=22`: **`1,200+ → 0`** (ADPF `uclamp` aktif penuh termasuk pada `RenderEngine`/`SCHED_FIFO`).
+- **Display/PQ props (`77ab47e`):** mengembalikan `ro.vendor.mtk_pq_support=2`, `ro.surface_flinger.has_HDR_display=false`, dan `ro.surface_flinger.force_hwc_copy_for_virtual_displays=true` → `SET_COLOR_TRANSFORM 0x2000000 err=8` (`164 → 0`) dan `m_PQSupport == 0` (`39 → 0`).
+- **Hasil Benchmark (Android 16 QPR2, `Enforcing`, `60Hz`):**
+  - Warm steady-state scroll: `Settings` **`0/100 (0.00%, p50=5 / p95=10 ms)`**, `DeskClock` **`0/103 (0.00%, p50=5 / p99=10 ms)`**, `Twelve` **`1/89 (1.12%, p50=6 / p95=11 ms)`**, `TranssionCamera` **`2/62 (3.23%, p50=11 / p90=15 ms)`**.
+  - Sustained 8-core load (`skynet.cputhrottlingtest`, `75.6°C`): LITTLE **`2000/2000 MHz` (100%)**, BIG **`1986/1986 MHz` (96.9%)**, `crash_lines = 0`, `power_avc = 0`, `memsic_sysfs_err = 0`.

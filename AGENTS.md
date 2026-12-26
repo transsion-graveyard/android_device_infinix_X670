@@ -41,7 +41,8 @@ android_device_infinix_X670/
 │   ├── audio/                 # XML policy & SpeechVol_AudioParam
 │   ├── keylayout/             # fts_gesture.kl
 │   ├── media/                 # media_codecs_c2.xml & config
-│   ├── power/                 # powerhint.json (AdpfConfig, DRAMBoost, PerfservCpuFreq)
+│   ├── permissions/           # default-permissions-transsion-camera.xml
+│   ├── power/                 # powerhint.json & task_profiles.json
 │   ├── props/                 # system.prop & vendor.prop
 │   ├── thermal/               # thermal_info_config.json
 │   ├── vintf/                 # manifest.xml & framework_compatibility_matrix.xml
@@ -52,7 +53,7 @@ android_device_infinix_X670/
 ├── rootdir/etc/init/hw/       # init.mt6781{,.connectivity,.power,.usb}.rc
 ├── sepolicy/                  # Vendor/private/public SELinux policy & contexts
 ├── shims/                     # fingerprint, fpsensor (log shim), tinyalsa (stop_threshold)
-├── vendor_logtag.mk           # 244 tag unik logcat (eng=I, lainnya=S)
+├── vendor_logtag.mk           # 247 tag unik logcat (eng=I, lainnya=S)
 └── vendorsetup.sh             # Auto-apply patches/ secara idempoten
 ```
 
@@ -73,10 +74,10 @@ android_device_infinix_X670/
 
 ### Boot, Multilib, SELinux & Baterai
 - **Multilib & boot (`docs/019`):** `boot_completed=1`, `zygote64` + linker ARM32 tersedia, crash buffer kosong.
-- **SELinux:** `androidboot.selinux=permissive` sudah dihapus dari `BoardConfig.mk` (target **Enforcing**). Label `/dev/fpsensor` (`fpsensor_device`), `/proc/gesture_function` (`proc_dt2w`), `vpud` (`vpud_native_exec`), serta rules `hal_power_default`, `hal_fingerprint_default`, `mtk_hal_camera`, `mtk_hal_usb` sudah masuk.
+- **SELinux:** `Enforcing` terverifikasi live (`boot_completed=1`, **0 denial vendor HAL**). Domain `hal_trancamserver_default` + `hal_trancamserver_hwservice` (`ff08c6a`), ADPF `hal_power_default` (`mlstrustedsubject`, `appdomain:process { getsched setsched }`, `hal_graphics_composer_default`/`surfaceflinger`/`system_server` `process setsched`, `e9ce751`), `hal_sensors_default` `r_dir_file(..., sysfs_batteryinfo)` (`6af0673`), serta `dontaudit` probe non-blocking sudah masuk.
 - **Baterai (`docs/020`):** `fuelgauged` (ARM32) + `fuelgauged_nvram` (ARM64) mengembalikan kapasitas `0–100` dari kernel ke UI. `nvram_daemon` + rc stock wajib jalan lebih awal untuk mengeset `vendor.service.nvram_init=Ready`.
 - **Offline charger:** blok `on charger` di `init.mt6781.power.rc` untuk `kpoc_charger`.
-- **Pending:** verifikasi boot **Enforcing** penuh di build terbaru (termasuk `product.img`), kalibrasi `fuelgauged_nvram`, dan uji `kpoc_charger`.
+- **Pending:** verifikasi boot penuh setelah rebuild `product.img` / `system.img` (termasuk `default-permissions-transsion-camera.xml` & drop debug flags `1e2c1f4`), kalibrasi `fuelgauged_nvram`, dan uji `kpoc_charger`.
 
 ### USB & Storage
 - **AIDL `IUsb` v3 (`docs/014`):** source-built `android.hardware.usb-service.mediatek-legacy` di `aidl/usb/` memakai `extcon0/state` + `mt_usb/usb_role/mt_usb-role-switch/role` (bukan `/sys/class/typec/`).
@@ -87,11 +88,12 @@ android_device_infinix_X670/
 
 ### Display, Power, Thermal & Performance
 - **Lights (`docs/018`):** source `android.hardware.light-service.lineage`; tidak perlu entri `file_contexts`/`manifest.xml` manual.
-- **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`; `pq@2.15-impl.so` juga memakai `replace_needed("libtinyxml2.so", "libtinyxml2-v34.so")` (`6688261`).
+- **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`; `pq@2.15-impl.so` juga memakai `replace_needed("libtinyxml2.so", "libtinyxml2-v34.so")` (`6688261`). Properti Display/PQ stock (`ro.vendor.mtk_pq_support=2`, `ro.surface_flinger.has_HDR_display=false`, `ro.surface_flinger.force_hwc_copy_for_virtual_displays=true`, `77ab47e`) menghilangkan warning `SET_COLOR_TRANSFORM` (`0x2000000 err=8`: `164 → 0`) dan `m_PQSupport == 0` (`39 → 0`).
+- **Backlight 10-bit (kernel `07e6782`):** `leds-mtk-disp.c` menskalakan `max_level` ke `trans_bits` (`0..1023`), `panel-edo-ili7835a-fhdp-dsi-cmd-x670.c` menerima `0..1023` langsung (hapus double-scaling/clamp `255`) + floor minimum aktif `8/1023` agar slider `0%` (`sysfs=1`) tidak blank.
 - **GPU:** `ro.hardware.egl=mali`, `chmod 0666 /dev/mali0` di `on post-fs`.
-- **Power/Thermal:** source AIDL `android.hardware.power-service.lineage-libperfmgr` + `android.hardware.thermal-service.mediatek` (wajib namespace `hardware/google/interfaces` dan `hardware/google/pixel`).
-- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
-- **RRO Overlays:** `FrameworkResOverlay` (termasuk Doze tuning `device_idle_min_deep_maintenance_time_ms=5000` & `device_idle_idle_to_ms=7200000`, `d5d9ea7`), `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (seluruh 3 RRO utama terverifikasi aktif `[x]`).
+- **Power/Thermal:** source AIDL `android.hardware.power-service.lineage-libperfmgr` + `android.hardware.thermal-service.mediatek` (wajib namespace `hardware/google/interfaces` dan `hardware/google/pixel`) + `configs/power/task_profiles.json` (`4acfb46`, `SCHED_QOS_SENSITIVE_*`, `PreferHighCapSet`, `SCHED_QOS_NONE`).
+- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), kernel `SCHED_FLAG_KEEP_PARAMS` (`1a450689a`, `sched_setattr err=22: 1,200+ → 0`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
+- **RRO Overlays:** `FrameworkResOverlay` (termasuk Doze tuning `d5d9ea7` & kurva auto-brightness `8506384`; `config_screenBrightnessSettingMinimumFloat` tetap stock `0.00392157`), `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (`android:targetName="TetheringConfig"` & escape `\\d`, `466d49e`).
 
 ### Wi-Fi & Bluetooth
 - **Wi-Fi (`docs/023`):** source `android.hardware.wifi-service`, `wpa_supplicant`, `hostapd`, `libwifi-hal-wrapper:64`; stock `libwifi-hal.so` di-rename `libwifi-hal-mtk.so` (`FIX_SONAME`). Membutuhkan `fm_cust.cfg`, `mt6631_fm_v1_{coeff,patch}.bin`, firmware BT, dan `remoteproc_scp` untuk WMT power-on. STA dan Hotspot SoftAP WPA2/WPA3 (`ap0`, `ro.vendor.wifi.sap.interface=ap0`, `WifiResOverlay`) terverifikasi.
@@ -106,7 +108,7 @@ android_device_infinix_X670/
 
 ### Camera
 - **HAL (`docs/021`):** `camerahalserver` + `libmtkcam_streaminfo_plugin-p1stt.so` (fix `Lost p1 done` / `WAIT_IRQ`) + `libaaa_ltm{,x}.so` + `libmtkperf_client_vendor` + tuning libs + stub `mtkpower@1.2` + `trancamserver@1.0` + `atms@1.0`/`bgservice@1.1`/`isphal@1.0`/`postproc@1.0` + `replace_needed("libutils.so", "libutils-v32.so")` di `camerahalserver` dan 4 lib `mtkcam`.
-- **Stock `TranssionCamera`:** wajib di `/system_ext/app/TranssionCamera/` (bukan `/data/app/` karena filtering `public.libraries.txt` di `libnativeloader`) beserta lib `/system_ext/lib64/` dan model AI `/vendor/data/camera/model/`.
+- **Stock `TranssionCamera`:** wajib di `/system_ext/app/TranssionCamera/` (bukan `/data/app/` karena filtering `public.libraries.txt` di `libnativeloader`) beserta lib `/system_ext/lib64/`, model AI `/vendor/data/camera/model/`, dan `configs/permissions/default-permissions-transsion-camera.xml` (`80f173f`). `vendor.trancamserver` berjalan di domain `hal_trancamserver_default` (`ff08c6a`, cold launch `10s` timeout → `~174–447 ms`).
 - **Camera2API RAW:** 2 lib yang di-pin di `proprietary-files.txt` (`libmtkcam_hwutils.so`, `libmtkcam_metastore.so`).
 
 ### Telephony / RIL / IMS
@@ -145,6 +147,9 @@ android_device_infinix_X670/
 - Pembaruan lokal terakhir pada kernel `4.19.325-cip121-st5+`:
   - `CONFIG_MTK_MDDP_SUPPORT=y` (untuk `/dev/mddp` / `tetheroffloadservice`)
   - Stub no-op ioctl `0x54` (`0xc00c6494`, `mtk_drm_ioctl_get_pq_caps`) untuk menghilangkan error `PQ: getDispPqCaps`
+  - Backport `CLOSE_RANGE_CLOEXEC` (Linux 5.11, `9d20108`) untuk `posix_spawn` Android 16 (`dnsmasq` hotspot fix)
+  - Fix 10-bit backlight scaling clamp (`leds-mtk-disp.c`) & floor minimum aktif `8/1023` (`panel-edo-ili7835a-fhdp-dsi-cmd-x670.c`, `07e6782`)
+  - `kernel/sched/core.c` (`1a450689a`): lewati validasi prioritas saat `SCHED_FLAG_KEEP_PARAMS` aktif (`sched_setattr err=22` untuk ADPF `uclamp` pada thread RT/`SCHED_FIFO`)
 - `TARGET_KERNEL_SOURCE := device/common/kernel-headers` (`device/infinix/X670-kernel/kernel-headers` sudah dihapus).
 - 16 modul runtime `*.ko` + `modules.load` dipasang via `BOARD_VENDOR_KERNEL_MODULES` (masuk ke `vendor/lib/modules/`, bukan `boot.img`/recovery). Jangan `insmod` modul `4.19.191` ke kernel `4.19.325` untuk WLAN/WMT (built-in).
 - Setelah mengganti `Image.gz`, hapus cache `out/target/product/X670/obj/PACKAGING/check_vintf_all_intermediates/kernel_configs.txt` dan `out/target/product/X670/kernel` agar `check_vintf_all` membaca config baru.

@@ -4,6 +4,8 @@ Panduan singkat dan terstruktur untuk agen AI maupun kontributor yang bekerja pa
 
 ## 1. Alur Kerja (Satu Layanan per Iterasi)
 
+**Mulai dari [docs/028-debug-workflow.md](docs/028-debug-workflow.md)** untuk melanjutkan debug X670. Panduan mencakup urutan baca, status build vs perangkat, protokol A/B, [SQL Perfetto](docs/028-frametimeline.sql), rollback dan checklist sebelum rilis. Baca [027](docs/027-performance-tuning.md) untuk hasil eksperimen.
+
 1. **Identifikasi.** Cek `git status --short`, `docs/021-charter-validation.md`, dan dokumen subsistem terkait. Pastikan produk `X670`, slot aktif, dan build yang terpasang; jangan gunakan ulang transport ID lama. Bedakan checkout lokal, working tree ROM, staging `out/`, image, overlay, dan file yang dilihat proses.
 2. **Buktikan gejala.** Telusuri dari lapisan terendah: node kernel & izin → ELF/linker → init `.rc` → VINTF & registrasi HAL → service framework → UI → fungsi nyata. Berhenti pada lapisan pertama yang gagal. `pm list features` dan status `running` saja tidak membuktikan fungsi.
 3. **Uji satu hipotesis.** Tulis prediksi sebelum mengedit. Bandingkan dengan device tree referensi, source ROM aktual, dump stock, dan perilaku hardware. Laporkan error pertama, bukan error turunannya. Periksa AVC denial walau mode Permissive; jangan membuat aturan SELinux luas dari satu denial.
@@ -47,9 +49,9 @@ android_device_infinix_X670/
 │   ├── thermal/               # thermal_info_config.json
 │   ├── vintf/                 # manifest.xml & framework_compatibility_matrix.xml
 │   └── public.libraries.txt
-├── docs/                      # Decision log (001–027) & indeks README.md
+├── docs/                      # Decision log, panduan debug 028 & indeks README.md
 ├── overlay/                   # RRO: Framework, SettingsProvider, SystemUI, Tethering, Wifi
-├── patches/frameworks_base/   # Patch deteksi cluster CPU dinamis (MT6781 6+2)
+├── patches/frameworks_base/   # VSYNC animasi
 ├── rootdir/etc/init/hw/       # init.mt6781{,.connectivity,.power,.usb}.rc
 ├── sepolicy/                  # Vendor/private/public SELinux policy & contexts
 ├── shims/                     # fingerprint, fpsensor (log shim), tinyalsa (stop_threshold)
@@ -87,17 +89,26 @@ android_device_infinix_X670/
 - **Pending:** uji ulang recovery USB OTG di build terbaru.
 
 ### Display, Power, Thermal & Performance
+- **Profiling setelah patch VSYNC (`docs/027`):** 80 siklus burst, 11/171 token App Deadline Missed beririsan dengan tunggu CPU >2 ms. ADPF Low tetap 0. Hint GPU tree mempercepat tercapainya ≥703 MHz pada sampel, tanpa perbaikan konsisten pada presentasi.
+- **Snapshot (`docs/027`):** 139/139 animasi memakai ulang token VSYNC awal. `patches/frameworks_base/0002` lolos build final dan uji sementara: 191/191 token berbeda per kelompok, belum terbukti lebih mulus. Patch CPU `0001` dihapus; JNI menerima daftar CPU dan Launcher teramati memakai mask `6-7`.
+- **Power HAL (`docs/027`):** burst lima aplikasi via JSON aktual, minimum interaksi 350 ms memperpanjang boost tanpa manfaat konsisten; tetap 100 ms. Files `verify→speed→verify` tidak menunjukkan keuntungan berulang.
+- **Burst lima aplikasi (`docs/027`):** 30 siklus, 2 drop SF dari 1.508 token, 428 token dengan layer late Buffer Stuffing termasuk 257 terkait leash. GPU floor tinggi belum konsisten membantu.
+- **Quickstep (`docs/027`):** 0/4.999 jank pada tiga kecepatan dan tiga GPU floor; uclamp manual SF 328 kembali 0 saat swipe, jangan anggap properti 165 sebagai nilai runtime tetap.
+- **Timing Fleur (`docs/027`):** 14+27,6 ms menurunkan median tetapi menambah jeda presentasi; kembali ke 20+27,6 ms. Bluetooth OFF sebelum restart lalu ON sesudahnya, tanpa fatal signal baru pada dua restart ini.
+- **Durasi SF (`docs/027`):** 16+16 dan 20+12 ms menambah jank drawer; pulihkan 20+27,6 ms. Tiga restart SF/Zygote masing-masing memicu abort Bluetooth AIDL lalu pulih ON, hindari pengulangan.
+- **Perfetto drawer (`docs/027`):** 89/91 tepat waktu, 2 lebih awal. Jadwal 47,6 ms sesuai 20 ms app + 27,6 ms SF; belum menguji pengurangan durasi.
+- **A/B drawer (`docs/027`, 26 Des):** floor manual OPP 56 → 0 menurunkan P95 render Quickstep 14,09 → 12,17 ms; P95 presentasi tetap ~47,63 ms. Vendor live belum memuat hint GPU baru.
 - **Lights (`docs/018`):** source `android.hardware.light-service.lineage`; tidak perlu entri `file_contexts`/`manifest.xml` manual.
 - **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`; `pq@2.15-impl.so` juga memakai `replace_needed("libtinyxml2.so", "libtinyxml2-v34.so")` (`6688261`). Properti Display/PQ stock (`ro.vendor.mtk_pq_support=2`, `ro.surface_flinger.has_HDR_display=false`, `ro.surface_flinger.force_hwc_copy_for_virtual_displays=true`, `77ab47e`) menghilangkan warning `SET_COLOR_TRANSFORM` (`0x2000000 err=8`: `164 → 0`) dan `m_PQSupport == 0` (`39 → 0`).
 - **Backlight 10-bit (kernel `07e6782`):** `leds-mtk-disp.c` menskalakan `max_level` ke `trans_bits` (`0..1023`), `panel-edo-ili7835a-fhdp-dsi-cmd-x670.c` menerima `0..1023` langsung (hapus double-scaling/clamp `255`) + floor minimum aktif `8/1023` agar slider `0%` (`sysfs=1`) tidak blank.
 - **GPU:** `ro.hardware.egl=mali`, `chmod 0666 /dev/mali0` di `on post-fs`.
 - **Power/Thermal:** source AIDL `android.hardware.power-service.lineage-libperfmgr` + `android.hardware.thermal-service.mediatek` (wajib namespace `hardware/google/interfaces` dan `hardware/google/pixel`) + `configs/power/task_profiles.json` (`4acfb46`, `SCHED_QOS_SENSITIVE_*`, `PreferHighCapSet`, `SCHED_QOS_NONE`). Kebijakan thermal stock MT6781 (`ctm_on=1` datar `85°C/75°C`, `mtktscpu-sysrst` `117°C`) ditulis langsung di `init.mt6781.power.rc` (`f4c5259`, tanpa blob `thermal_manager`).
-- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`, `GPUMinFreqOPP` `0`/`1004 MHz` saat `INTERACTION`/`LAUNCH` dan `30`/`703 MHz` saat `EXPENSIVE_RENDERING`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), `pm.dexopt.first-boot=speed` (`80a2eaf`), `pm.dexopt.install=speed`, kernel `SCHED_FLAG_KEEP_PARAMS` (`1a450689a`, `sched_setattr err=22: 1,200+ → 0`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
+- **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`, `GPUMinFreqOPP` `0`/`1004 MHz` saat `INTERACTION`/`LAUNCH` dan `30`/`703 MHz` saat `EXPENSIVE_RENDERING`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), `pm.dexopt.first-boot=speed` (`80a2eaf`), `pm.dexopt.install=speed`, kernel `SCHED_FLAG_KEEP_PARAMS` (`1a450689a`, `sched_setattr err=22: 1,200+ → 0`), `debug.sf.enable_adpf_cpu_hint=true`, dan `debug.hwui.use_hint_manager=true`.
 - **RRO Overlays:** `FrameworkResOverlay` (termasuk Doze tuning `d5d9ea7` & kurva auto-brightness `8506384`; `config_screenBrightnessSettingMinimumFloat` tetap stock `0.00392157`), `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (`android:targetName="TetheringConfig"` & escape `\\d`, `466d49e`).
 
 ### Wi-Fi & Bluetooth
 - **Wi-Fi (`docs/023`):** source `android.hardware.wifi-service`, `wpa_supplicant`, `hostapd`, `libwifi-hal-wrapper:64`; stock `libwifi-hal.so` di-rename `libwifi-hal-mtk.so` (`FIX_SONAME`). Membutuhkan `fm_cust.cfg`, `mt6631_fm_v1_{coeff,patch}.bin`, firmware BT, dan `remoteproc_scp` untuk WMT power-on. STA dan Hotspot SoftAP WPA2/WPA3 (`ap0`, `ro.vendor.wifi.sap.interface=ap0`, `WifiResOverlay`) terverifikasi.
-- **Bluetooth (`docs/024`):** source `android.hardware.bluetooth-service.mediatek` + stock `libbt-vendor.so`/`libbluetooth_mtk.so`. `LinkToDeath` berasal dari upstream `LineageOS/android_hardware_mediatek` (`011c4155`). Semua profil `bluetooth.profile.*` diaktifkan di `vendor.prop`. `state: ON/OFF/ON` terverifikasi; pairing & audio A2DP/SCO nyata belum diuji.
+- **Bluetooth (`docs/024`):** source `android.hardware.bluetooth-service.mediatek` + stock `libbt-vendor.so`/`libbluetooth_mtk.so`. Perubahan `LinkToDeath` upstream `011c4155` dikelola langsung di fork `hardware/mediatek` (`sixteen`) dengan izin pengguna. Uji restart SF/Zygote dengan BT ON dan OFF/ON lolos, PID HAL tetap. Proses uji aktif, vendor image masih lama. Pairing & A2DP/SCO belum diuji.
 
 ### Audio & Codec2 / Media
 - **Audio (`docs/025`):** `audio.primary.mt6781.so` + `run_64bit=true` + `libalsautils-v31.so` (`FIX_SONAME` + `replace_needed`) + **`libtinyxml2-v34.so`** (`replace_needed`, fix crash loop `SIGSEGV pc=0x0` `XMLDocument` `0x308` vs `0x370` di Android 16 QPR2, `6688261`) + `libMtkSpeechEnh.so`/`lib_speech_enh.so`/`lib_iir.so` + `vendor/firmware/fs1599.fsm` + `/dev/usip` (`0660 media:media`).

@@ -1,5 +1,7 @@
 # 027 — Performance Tuning (SurfaceFlinger, PowerHAL, Kernel, Affinity 6+2)
 
+Untuk mengulang pengujian, ikuti [028 — Alur debug dan serah terima](028-debug-workflow.md). Pisahkan hasil crDroid 15 dari pengukuran Axion Android 16.
+
 **Apa dan mengapa:** Menurunkan jank dan stutter animasi UI (swipe notification
 shade `SystemUI` serta cold launch + close 5 app setelah clear recents) pada
 **Infinix X670 (MT6781 / Helio G96, 6+2 core)** di crDroid 15 / Android 15
@@ -25,7 +27,7 @@ commit `90a6692` → `fc2df3b` → `b5e9ca8` → `1ef8033` → `dcf0a5e` → `14
    - `frameworks/base/core/jni/android_util_Process.cpp:237-263` meng-hardcode `small_cores={0,1,2,3}` dan `big_cores={4,5,6,7}`.
    - Di MT6781 (6+2: `cpu0..5 = 2000000`, `cpu6..7 = 2050000`), `SystemUIBoostFramework` mengunci `ndroid.systemui` ke `4-7` (di mana `cpu4`/`cpu5` masih LITTLE Cortex-A55).
    - `atrace` `40 MB` membuktikan **100% frame > `16.6 ms`** di `SystemUI` jatuh ke LITTLE core `cpu0`/`cpu1` (`22.86`, `19.66`, `17.45 ms`), sedangkan frame terlama di BIG core `cpu6` hanya **`15.08 ms`**.
-   - Patch minimal di `android_util_Process.cpp` (sedang di-bind-mount sementara ke `/system/lib64/libandroid_runtime.so`) mendeteksi cluster secara dinamis sekali per proses dari `cpuinfo_max_freq` (`small={0..5}`, `big={6,7}`).
+   - Patch lama di `android_util_Process.cpp` mendeteksi cluster secara dinamis sekali per proses dari `cpuinfo_max_freq` (`small={0..5}`, `big={6,7}`).
 5. **Bottleneck bandwidth memori & latency ramp CPU:**
    - `DVFSRC` X670: OPP0 = **`4266 MHz`**, OPP12 = `819 MHz` (5.2× lebih lambat).
    - Menambahkan **`DRAMBoost`** (`/proc/perfmgr/boost_ctrl/dram_ctrl/ddr=0`, idle `-1`) langsung memangkas jank `SystemUI` shade **`4.81% → 2.03%`** dan legacy jank **`9.97% → 3.39%`**.
@@ -50,7 +52,7 @@ commit `90a6692` → `fc2df3b` → `b5e9ca8` → `1ef8033` → `dcf0a5e` → `14
 
 ## Tindak Lanjut Persistensi
 - `init.mt6781.rc` dan `configs/powerhint.json` sudah di-commit di device tree (masuk otomatis pada rebuild `vendor.img` berikutnya).
-- Patch minimal `frameworks/base/core/jni/android_util_Process.cpp` disimpan di [patches/frameworks_base/0001-Process-detect-big-little-clusters-dynamically.patch](../patches/frameworks_base/0001-Process-detect-big-little-clusters-dynamically.patch) dan saat ini di-bind-mount sementara di `/system/lib64/libandroid_runtime.so` (masuk permanen saat rebuild `system.img`).
+- Patch CPU `0001` untuk crDroid 15 dihapus. Pada Axion Android 16, `Process.java:1391` mengubah mask menjadi daftar CPU dan `android_util_Process.cpp:559` meneruskan daftar tersebut ke `sched_setaffinity`. Tidak ada pembagian 4+4 di jalur ini. Pada 26 Des, tiga siklus Home ↔ Kalkulator memberi 108 sampel per main thread: Launcher 87× `0-7`, 21× `6-7`; SystemUI dan SF masing-masing 108× `0-7`. Ini izin penjadwalan, bukan bukti core tempat thread berjalan.
 - Uji A/B ulang **unpatched (`4-7`) + DT tuning** vs **patched (`6-7`) + DT tuning**:
   - Cold `Launcher3`: `1.71%` (`p99=73 ms`, `Slow issue=3`) → **`0.00%` (`p99=15 ms`, `Slow issue=0`)**.
   - Cold `SystemUI`: `4.19%` (`p95=21 / p99=34 ms`) → **`0.89%` (`p95=11 / p99=16 ms`)**.
@@ -143,3 +145,136 @@ Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 5
 - **Implementasi:**
   - `configs/power/powerhint.json`: `GPUMinFreqOPP` `Values=["0","30","56"]` (`DefaultIndex=2` / `300 MHz` idle); `LAUNCH` (`3000 ms`) & `INTERACTION` (`1000 ms`) → `"0"` (`1004 MHz`); `EXPENSIVE_RENDERING` → `"30"` (`703 MHz`, tanpa mengunci tegangan puncak pada sesi panjang).
   - `configs/props/system.prop`: menambahkan `pm.dexopt.install=speed` agar app user yang baru di-install tidak jatuh ke `verify`.
+
+## 2026-12-26 — A/B drawer QuickstepLauncher
+
+### Burst lima aplikasi
+
+**CPU, ADPF, DVFS dan tekanan memori (26 Des, setelah patch VSYNC).**
+Empat trace Perfetto 8,5 s per profil, masing-masing lima siklus aplikasi,
+urutan ABBA, thermal 0. Kolom tunggu menghitung token late App Deadline
+Missed dengan irisan >2 ms pada satu interval runnable (`R`/`R+`) main
+thread atau RenderThread proses yang sama. Ini korelasi, bukan atribusi.
+
+| Profil | SF late/drop/total | Token stuffing | Miss | Tunggu >2 ms |
+|---|---|---:|---:|---:|
+| Vendor | 0/0/956 | 168 | 40 | 3 |
+| Vendor + UclampMin_Low 100 | 1/0/952 | 187 | 45 | 3 |
+| Vendor dipulihkan | 0/0/970 | 187 | 43 | 5 |
+| JSON tree dengan hint GPU | 0/2/958 | 156 | 43 | 0 |
+
+P99 interval runnable SF main 0,083–0,095 ms pada tiga profil pertama;
+main lima aplikasi 1,60/2,08/2,28 ms, RenderThread 0,79/0,88/0,88 ms.
+Outlier 73,65 ms RenderThread Jam tidak beririsan dengan frame proses.
+Trace ADPF menunjukkan vote LOAD_UP/RESET sampai 512; `PowerHintSession.cpp`
+membatasi durasi vote, LOAD_DOWN memakai batas bawah. Tidak membuktikan
+penulis setiap perubahan clamp. Pertahankan Low 0.
+
+Selama 12 burst pertama, MemAvailable minimum 4.531.280 KiB dari sampel
+awal/akhir, tanpa major fault atau swap masuk/keluar baru. Delta PSI some
+memori 1 µs, I/O 28.922 µs. Belum mencakup kondisi RAM hampir habis.
+
+Counter frekuensi GPU tidak muncul di trace. Sampling GED ~10 ms untuk
+20 transisi per konfigurasi (vendor → tree → tree → vendor): sejak perintah
+ADB di perangkat sampai pertama terbaca ≥703 MHz, median/P95 110/210 ms
+→ 85/110 ms. Termasuk waktu dispatch, bukan latensi hardware atau layar.
+Tidak menambah boost. Mount dilepas, hash vendor awal dan Low 0 terverifikasi.
+
+**Koreksi interpretasi FrameTimeline (26 Des).** Di 28 trace (7 profil ×
+4 burst), kelompokkan `actual_frame_timeline_slice` per trace dan `layer_name`
+seperti `%SnapshotStartingWindow%leash%`. Semua 139 kelompok memiliki satu
+`surface_frame_token` untuk beberapa `display_frame_token`. Dari 1.470 token
+display yang dihitung per kelompok, 1.317 slice berlabel Buffer Stuffing.
+Contoh di `system_server`: satu token surface untuk sepuluh presentasi
+berjarak ~16,6 ms. Label ini tidak cukup untuk menyimpulkan antrean GPU.
+
+`SurfaceAnimationRunner.startAnimationLocked` menangkap ID awal untuk seluruh
+update. Patch `frameworks_base/0002` membaca VSYNC Choreographer saat transaksi
+diterapkan. `vendorsetup.sh`, reverse check, build `services.core.unboosted`
+dan pemeriksaan bytecode lolos. SHA-256 JAR/ART/ODEX/VDEX lama di Soong
+cocok dengan HP. Build final 58/58, bind sementara keempat file, restart
+Zygote, verifikasi `services.jar` di namespace system_server (`c0c3ce74`).
+Empat burst, 20 siklus, thermal 0: 18 animasi snapshot, 191 token surface
+untuk 191 token display per kelompok, 0 label Buffer Stuffing pada snapshot.
+Pembanding `afterhal`: 20 animasi, 188 label dari 210 frame. Semua layer
+digabung: 273 → 204 token stuffing, App Deadline Missed 41 → 44, drop SF
+0/956 → 1/1002. Atribusi terkoreksi; peningkatan visual belum terbukti.
+Mount dilepas, proses tetap memetakan build uji hingga restart. BCR mengalami
+NPE saat startup seperti sebelum patch; Bluetooth ON, boot selesai.
+
+**Power HAL dan ART, 26 Des.** Empat burst per profil setelah pemanasan,
+urutan ABBA, thermal 0. Tanpa override manual GPU. Token unik per trace,
+kolom layer hanya `Late Present`, dapat tumpang tindih.
+
+| Konfigurasi | Drop SF / token | Buffer Stuffing | App Deadline Missed |
+|---|---:|---:|---:|
+| Vendor awal | 1/976 | 291 | 44 |
+| JSON tree, minimum interaksi 100 ms | 1/957 | 295 | 40 |
+| JSON tree, minimum 350 ms | 1/961 | 297 | 43 |
+| Minimum 100 ms, INTERACTION OPP 30 | 1/963 | 308 | 44 |
+| Vendor dipulihkan | 0/956 | 273 | 41 |
+
+Bind JSON sementara + restart Power HAL. Floor aktual berubah 0→30→56.
+`INTERACTION` tercatat 75 kali untuk kedua minimum; durasi agregat
+4.950→16.505 ms tanpa perbaikan konsisten. Pertahankan 100 ms. Hash vendor
+awal dipulihkan, PID SF/system_server stabil. Uji Files saja, token layer
+`App Deadline Missed` / token Files: verify 15/78, speed 12/77, verify
+12/83. Efek speed tidak terisolasi. Filter kembali verify (reason cmdline).
+
+Uji lanjutan OPP 56, empat burst per profil setelah pemanasan, thermal 0.
+`debug.sf.disable_backpressure=1` → `0`: SF drop 2/1007 → 1/970,
+late SF 0 → 0, token SF dengan layer Buffer Stuffing 291 → 281,
+App Deadline Missed 39 → 39. Tidak ada perbaikan konsisten; pulihkan `1`.
+
+Enam trace Perfetto 8,5 s, dua urutan acak berpasangan per floor (56/30/0 lalu 0/30/56). Kalkulator, Jam, Files, Etar, Twelve via MAIN/LAUNCHER, tunggu 480 ms, cek fokus, HOME, tunggu 320 ms. Pemanasan dengan dialog izin dikeluarkan. Thermal 0. Ini mencakup task yang sudah hidup.
+
+| OPP | Token SF selesai | Late SF | Drop SF | Token layer late dengan Buffer Stuffing | Dengan App Deadline Missed |
+|---|---:|---:|---:|---:|---:|
+| 56 | 503 | 0 | 0 | 131 | 22 |
+| 30 | 507 | 0 | 2 | 154 | 23 |
+| 0 | 498 | 0 | 0 | 143 | 26 |
+
+Hitung `distinct display_frame_token` per trace dan kategori (dapat tumpang tindih), pisahkan SF dari layer. 257 dari 428 token Buffer Stuffing melibatkan nama layer `leash`. Belum terlihat manfaat konsisten dari floor tinggi; tidak menyamakan keterlambatan layer dengan drop display.
+
+### Uclamp dan tiga GPU floor
+
+`ro.surface_flinger.uclamp.min=165`, tetapi main thread SF idle terbaca 0, saat swipe pernah 512 lalu 0. Set manual 328 terbaca sebelum swipe dan kembali 0 pada sampel ~50 ms. Sesi ADPF SF aktif, rentang 0–512; penulis terakhir belum ditelusuri. Ini tidak menguji properti boot 328.
+
+Timing 20+27,6 ms, 12 blok per kecepatan, dua siklus per blok, empat blok per OPP, thermal 0. Delta jank Quickstep OPP 56/30/0: 0/1663, 0/1670, 0/1666. P95 IntendedVsync → FrameCompleted (ms, buffer maksimum 120 frame/blok):
+
+| Swipe | 56 | 30 | 0 |
+|---|---:|---:|---:|
+| 110 ms | 11,14 | 9,89 | 8,99 |
+| 220 ms | 10,98 | 9,58 | 8,65 |
+| 600 ms | 11,12 | 8,44 | 7,91 |
+
+Median presentasi ~47,60 ms di semua kombinasi. Floor bukan frekuensi konstan. Uji awal 600 ms dibuang karena drawer tetap terbuka; ulangi swipe turun y=330→2200 dan cek Normal tiap siklus. GPU kembali 56. Tidak ada bukti pengurangan jank lewat kenaikan floor di sini.
+
+### Uji lanjutan durasi SF (26 Des)
+
+Setel late/early/earlyGl sementara, HWC minimum tetap 23 ms. Setiap profil memakai protokol drawer di bawah. Per kolom urutan OPP 56 / 0, jank dari delta counter window Quickstep, presentasi dari 456 sampel valid per OPP.
+
+| App + SF (ms) | Jank baru | Median presentasi (ms) | P95 presentasi (ms) |
+|---|---|---|---|
+| 16 + 16 | 1 / 18 | 32,00 / 32,00 | 48,59 / 48,60 |
+| 20 + 12 | 9 / 1 | 48,59 / 48,59 | 48,63 / 48,62 |
+| 20 + 27,6 dipulihkan | 1 / 0 | 47,60 / 47,60 | 64,18 / 47,63 |
+
+Kedua kandidat ditolak. Variasi baseline setelah restart membatasi atribusi. Tiga restart SF memicu restart Zygote dan masing-masing satu abort inisialisasi Bluetooth AIDL, termasuk saat rollback; Bluetooth kembali ON. Hindari restart berulang. [Fleur 45289f6](https://github.com/mt6781-devs/android_device_xiaomi_fleur/blob/45289f6f6e94fc90870d27477d42a89c735fcff5/vendor.prop#L215) memakai offset app +8,4 / SF −10,933333 ms, ekuivalen nominal 14 + 27,6 ms menurut konversi `VsyncConfiguration.cpp` pada 60 Hz. Jangan campur offset dan durasi.
+
+### Uji timing Fleur
+
+Dua putaran protokol yang sama, hanya app 14 ms, SF 27,6 ms; fase live +8,400001/−10,933333 ms. Uclamp dan HWC tetap X670. Thermal 0 di 16 blok. Median presentasi 41,59–41,60 ms; P95 OPP 56/0 masing-masing 58,16/41,63 lalu 41,62/58,17 ms. Delta jank Quickstep 4/990 lalu 1/989. Selang presentasi 25–100 ms: 51/1.760 vs 22/1.759 pada dua pengukuran 20+27,6 ms (jank 1/1.996); jeda antar-frame saja tidak membuktikan deadline miss. Tolak untuk default. Rollback terverifikasi. Bluetooth tanpa koneksi dimatikan sebelum kedua restart dan diaktifkan lagi sesudahnya; tidak ada fatal signal baru.
+
+### Baseline awal
+
+X670 slot A, BP4A.251205.006, OpenGL. Vendor sama dengan staging, belum memuat `GPUMinFreqOPP`. Uji floor manual 56/0/0/56 dua putaran, dua siklus buka/tutup per blok (swipe 220 ms), status thermal 0. Floor kembali ke 56. Ini tidak menguji durasi hint HAL.
+
+| OPP | Frame Quickstep tersimpan | P95 IntendedVsync → FrameCompleted | P95 SwapBuffers → GpuCompleted | P95 IntendedVsync → DisplayPresentTime |
+|---|---:|---:|---:|---:|
+| 56 | 480 | 14,09 ms | 8,53 ms | 47,64 ms |
+| 0 | 480 | 12,17 ms | 6,51 ms | 47,63 ms |
+
+Pisahkan Taskbar; buffer menyimpan 120 frame per blok, 114 dengan waktu presentasi valid. Jank Quickstep bertambah 0 dari 1.002 frame. Selang presentasi 25–100 ms: 4/440 vs 4/439 pasangan valid dengan selang positif <100 ms. Belum ada bukti perbaikan pacing. Kolom `AVG gpu` lama mulai dari `IssueDrawCommandsStart`, berbeda dari estimasi HWUI di `FrameInfo.h:186–190`.
+
+Perfetto 6 detik, floor 56: nama proses kosong, cocokkan PID live dan layer Quickstep, hubungkan token surface ke awal jadwal aplikasi dan token display ke akhir frame SF. Dari 91 frame, 89 tepat waktu (rata-rata aplikasi selesai 8,23 ms, target tampil 47,58 ms, aktual 47,51 ms), dua lebih awal (`Prediction Error`, `SurfaceFlinger Scheduling`), nol terlambat. `dumpsys SurfaceFlinger` menunjukkan anggaran 20 ms aplikasi + 27,6 ms SF sesuai `configs/props/system.prop:35–42`. Ini jadwal pipeline, bukan ukuran latensi sentuh. Belum menguji anggaran lebih pendek.

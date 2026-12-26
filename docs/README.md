@@ -1,5 +1,7 @@
 # Android Device Tree for the Infinix NOTE 12 G96 (X670)
 
+**Melanjutkan debug?** Mulai dari [028 — Alur debug dan serah terima](028-debug-workflow.md).
+
 ## Device Specifications
 
 | Feature                  | Specification                                           |
@@ -65,6 +67,7 @@ Source: [GSMArena](https://www.gsmarena.com/infinix_note_12_g96-11526.php)
 | 025 | Audio MTK dan Bluetooth Audio | Musik + loudspeaker call OK; earpiece & BT vol 1/15 pending | [025-audio.md](025-audio.md) |
 | 026 | Hardware Media Codec2 (`c2.mtk.*` + `vpud`) | 13/13 HW codec + HW `h264` encode verified | [026-codec2.md](026-codec2.md) |
 | 027 | Performance Tuning (SF, PowerHAL, Kernel, Affinity 6+2) | Cold L3 `0.00%` / Cold SysUI `0.89%` / Shade `1.37%` | [027-performance-tuning.md](027-performance-tuning.md) |
+| 028 | Alur debug X670 dan serah terima | Baseline, A/B, Perfetto, rollback, uji rilis | [Panduan](028-debug-workflow.md) · [SQL](028-frametimeline.sql) |
 
 ## Copyright
 

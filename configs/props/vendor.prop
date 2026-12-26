@@ -3,7 +3,7 @@
 # Platform
 ro.soc.manufacturer=Mediatek
 ro.vendor.mediatek.platform=MT6781
-ro.product.marketname=Infinix NOTE 12
+vendor.usb.product=Infinix NOTE 12
 
 # Bluetooth
 ro.vendor.mtk.bt_sap_enable=true

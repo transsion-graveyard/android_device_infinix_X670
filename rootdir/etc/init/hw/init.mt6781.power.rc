@@ -77,6 +77,17 @@ on boot
 on property:sys.boot_completed=1
     setprop vendor.powerhal.init 1
 
+    # MT6781 thermal policy
+    write /proc/driver/thermal/clatm_setting "0 2000 10 15 1 570 0 200 0"
+    write /proc/driver/thermal/clatm_setting "1 1000 10 15 1 280 0 170 0"
+    write /proc/driver/thermal/clatm_cpu_min_opp "0 2 6 11 2 15 0 0"
+    write /proc/driver/thermal/clatm_cpu_min_opp "1 2 6 13 0 0 0 0"
+    write /proc/driver/thermal/clctm "1 85000 85000 41000 44000 75000 75000 85000 0 75000 0 500 500 13500"
+    write /proc/driver/thermal/sspm_thermal_throttle "0"
+    write /proc/mtkcooler/cpu_adaptive_0 "EXIT 6000"
+    write /proc/mtkcooler/cpu_adaptive_1 "mtktsAP 74000 EXIT 5000"
+    write /proc/driver/thermal/tzcpu "3 117000 0 mtktscpu-sysrst 68000 0 cpu_adaptive_0 56000 0 cpu_adaptive_1 0 0 no-cooler 0 0 no-cooler 0 0 no-cooler 0 0 no-cooler 0 0 no-cooler 0 0 no-cooler 0 0 no-cooler 200"
+
     # Scheduler and GPU DVFS
     write /proc/sys/kernel/sched_latency_ns 4000000
     write /proc/sys/kernel/sched_min_granularity_ns 500000

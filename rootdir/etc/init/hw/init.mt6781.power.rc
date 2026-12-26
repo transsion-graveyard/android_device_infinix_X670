@@ -29,6 +29,7 @@ on charger
     chmod 0660 /sys/power/wakeup_count
     start fuelgauged
     start fuelgauged_nvram
+    write /sys/devices/platform/bootdevice/clkgate_enable 1
 
 on fs
     # ZRAM
@@ -64,6 +65,7 @@ on post-fs-data
     chmod 0660 /proc/gesture_function
 
 on boot
+    write /sys/power/mem_sleep deep
     chown system system /sys/power/autosleep
     chown system system /sys/power/state
     chown system system /sys/power/wakeup_count
@@ -108,6 +110,7 @@ on property:sys.boot_completed=1
     write /dev/cpuctl/dex2oat/cpu.shares 512
 
     # UFS I/O tuning
+    write /sys/devices/platform/bootdevice/clkgate_enable 1
     write /sys/block/sda/queue/read_ahead_kb 256
     write /sys/block/sda/queue/iostats 0
     write /sys/block/sdb/queue/read_ahead_kb 256

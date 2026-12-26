@@ -3,6 +3,7 @@
     package="com.android.networkstack.tethering.overlay.x670">
     <overlay
         android:targetPackage="com.android.networkstack.tethering"
+        android:targetName="TetheringConfig"
         android:isStatic="true"
         android:priority="1" />
     <application android:hasCode="false" />

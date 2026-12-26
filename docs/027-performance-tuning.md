@@ -278,3 +278,48 @@ X670 slot A, BP4A.251205.006, OpenGL. Vendor sama dengan staging, belum memuat `
 Pisahkan Taskbar; buffer menyimpan 120 frame per blok, 114 dengan waktu presentasi valid. Jank Quickstep bertambah 0 dari 1.002 frame. Selang presentasi 25–100 ms: 4/440 vs 4/439 pasangan valid dengan selang positif <100 ms. Belum ada bukti perbaikan pacing. Kolom `AVG gpu` lama mulai dari `IssueDrawCommandsStart`, berbeda dari estimasi HWUI di `FrameInfo.h:186–190`.
 
 Perfetto 6 detik, floor 56: nama proses kosong, cocokkan PID live dan layer Quickstep, hubungkan token surface ke awal jadwal aplikasi dan token display ke akhir frame SF. Dari 91 frame, 89 tepat waktu (rata-rata aplikasi selesai 8,23 ms, target tampil 47,58 ms, aktual 47,51 ms), dua lebih awal (`Prediction Error`, `SurfaceFlinger Scheduling`), nol terlambat. `dumpsys SurfaceFlinger` menunjukkan anggaran 20 ms aplikasi + 27,6 ms SF sesuai `configs/props/system.prop:35–42`. Ini jadwal pipeline, bukan ukuran latensi sentuh. Belum menguji anggaran lebih pendek.
+
+### Validasi build bacon terintegrasi (26 Des)
+
+X670 slot `_a`, `BP4A.251205.006`, incremental `1798289107`, setelah flash
+`bacon` penuh dan format data. `sys.boot_completed=1`, SELinux `Enforcing`,
+`ro.boot.verifiedbootstate=green`, tanpa override mount (`/proc/1/mountinfo`
+cocok 0). SHA-256 live cocok dengan staging `out/target/product/X670`:
+`services.jar` `c0c3ce74…`, ART/ODEX/VDEX `a80f8600…`/`08642b6a…`/`c564ad7a…`,
+Bluetooth HAL `d446ff8c…`, `powerhint.json` `c87c3445…`; tiga file framework
+memakai hash pasangannya. `ro.zygote=zygote64`, linker ARM32 tersedia,
+`ro.build.version.security_patch=2026-12-01`. Bluetooth HAL PID 938 bertahan
+saat enable/disable dan mencetak `Bluetooth remote service has died` tanpa
+abort; crash buffer 0. `debug.sf.enable_adpf_cpu_hint=true`,
+`debug.hwui.use_hint_manager=true`, `vendor.powerhal.interaction.min=100`,
+`debug.sf.disable_backpressure=1`, durasi SF 20+27,6 ms; sesi ADPF HWUI aktif
+dengan `UclampMin_Low=0`, `GPUMinFreqOPP` idle 56, saat interaksi 0 lalu
+kembali 56; `EXPENSIVE_RENDERING`/`INTERACTION`/`LAUNCH` terhitung di Power
+HAL. `pm.dexopt.first-boot=install=speed`; lima aplikasi uji terkompilasi
+`status=speed reason=first-boot`. Satu kegagalan non-fungsional background
+dexopt: `MtkGbaService.apk` ditolak `dex2oat` (`header size 112 vs 120`), tanpa
+crash dan paket tetap terpasang.
+
+- Drawer 8 siklus buka/tutup: 0 jank dari 980 frame delta Quickstep, thermal 0,
+  floor kembali 56.
+- Burst lima aplikasi pasca-format (warm-up + 4 blok Perfetto 8,5 dtk):
+  blok warm-up `b0` sempat mencatat 42 SF `Late Present` (`Display HAL`/
+  `Unknown Jank`, counter missed +51). Pengulangan segera setelahnya (4 blok,
+  950 frame) dan seluruh blok `b0`–`b4` putaran kedua memberi SF late/drop 0,
+  layer Buffer Stuffing 0, App Deadline Missed 6–13/blok. Counter kumulatif
+  SF tetap 132 pada putaran kedua.
+- Trace drawer+Recents/Quick Settings 2 siklus: 302 frame SF, 0 late/drop,
+  layer stuffing/app miss 0; Settings scroll 8 swipe: 281 frame SF, 0 late/drop,
+  gfxinfo 1/299 jank kumulatif (0,33%). Snapshot layer di burst memakai satu
+  token VSYNC per layer (`snapshot_reused=0`).
+- Soak multitasking 3 menit (54 siklus drawer, lima aplikasi, Settings,
+  Recents, QS, kamera TranssionCamera): SF missed tetap 134, thermal 0, suhu
+  baterai 29–30 °C, MemAvailable 4,85–5,23 GB, crash 0, floor 0/56 berulang.
+  Kamera stock membuka Device 0 tanpa crash; Wi-Fi scan menemukan 2 AP; RIL
+  `LOADED,LOADED` dengan SIM1 LTE home dan SIM2 GSM home; fuel gauge 100%;
+  `fuelgauged_nvram` berhenti normal sebagai oneshot. Aperture meminta izin
+  kamera pertama (normal pasca-format).
+
+Belum diuji: soak 15–30 menit dengan suhu awal setara, discharge/deep sleep
+tanpa USB (baterai masih full charging), kalibrasi fuel gauge saat discharge,
+pairing/A2DP/SCO Bluetooth, volume earpiece panggilan, dan tes `kpoc_charger`.

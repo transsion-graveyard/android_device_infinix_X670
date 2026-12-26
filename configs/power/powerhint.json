@@ -79,10 +79,11 @@
       "Name": "GPUMinFreqOPP",
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
+        "0",
         "30",
         "56"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -212,7 +213,7 @@
       "PowerHint": "LAUNCH",
       "Node": "GPUMinFreqOPP",
       "Duration": 3000,
-      "Value": "30"
+      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
@@ -266,7 +267,7 @@
       "PowerHint": "INTERACTION",
       "Node": "GPUMinFreqOPP",
       "Duration": 1000,
-      "Value": "30"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
@@ -303,6 +304,12 @@
       "Node": "GPUGameMode",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUMinFreqOPP",
+      "Duration": 0,
+      "Value": "30"
     },
     {
       "PowerHint": "GAME_LOADING",

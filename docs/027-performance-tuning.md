@@ -109,3 +109,12 @@ Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 5
 - **Keamanan hardware:** shutdown darurat `mtktscpu-sysrst` tetap aktif di `117000 mC` (`117°C`) dan `cpu_adaptive_1` tetap aktif di `mtktsAP >= 74°C`.
 - **Verifikasi live:** readback `/proc/driver/thermal/{tzcpu,clctm,clatm_setting}` dan `dmesg` bersih tanpa error (`interval=200`, `Target Tj 0/2 = 85000`, `Exit Tj 0/2 = 75000`, `Enter_b=0`, `Exit_b=0`).
 - **Hasil uji ulang `skynet.cputhrottlingtest` (`15:00`, sambil charging):** **`No CPU thermal throttling detected`** — `Max 174,977 GIPS` (`+7.9%`), `Avg 171,477 GIPS` (`98.0%`, `+11.8%`), `Min 161,678 GIPS` (`+14.1%`), grafik hijau rata 15 menit tanpa dip biru/kuning/merah.
+
+## Update 2026-12-26 — First-Boot AOT Compilation (`pm.dexopt.first-boot=speed`)
+- **Temuan:** `Dialer`, `Twelve`, `DeskClock`, `TranssionCamera`, `Contacts`, `Messaging`, `DocumentsUI`, `Aperture`, `Glimpse`, dan `Jelly` berada di `[status=verify]` (hanya `Settings`, `SystemUI`, `Launcher3` yang `[status=speed]`), menyebabkan spike `Slow issue draw commands` saat startup dan pindah tab.
+- **Uji live (`cmd package compile -m speed -f`):**
+  - `com.android.dialer`: cold launch `327 → 248 ms` (`-24%`); tab switch jank **`17 (8.42%) → 1 (0.64%)`**, `p90: 38 → 15 ms`, `p95: 46 → 15 ms`, `p99: 65 → 30 ms`, `Slow issue draw commands: 17 → 0`, `Missed Vsync: 1 → 0`.
+  - `com.transsion.camera`: cold launch **`427 → 166 ms` (2.6×)**, `p95: 46 → 23 ms`, `p99: 200 → 65 ms`, jank `6.19% → 3.92%`.
+  - `org.lineageos.twelve`: cold launch `401 → 353 ms`, `p95: 89 → 34 ms`.
+  - `com.android.deskclock`: cold launch `344 → 320 ms`, `p95: 16 → 10 ms`.
+- **Implementasi:** menambahkan `pm.dexopt.first-boot=speed` di `configs/props/system.prop` agar seluruh app langsung ter-compile AOT `speed` saat first boot (tanpa membengkakkan ukuran partisi `super`).

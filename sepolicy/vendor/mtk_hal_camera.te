@@ -5,3 +5,9 @@ allow mtk_hal_camera vendor_data_file:dir { add_name write };
 allow mtk_hal_camera vendor_data_file:file create_file_perms;
 
 get_prop(mtk_hal_camera, graphics_config_writable_prop)
+
+allow mtk_hal_camera hal_trancamserver_hwservice:hwservice_manager find;
+
+# Debug path and prop probes
+dontaudit mtk_hal_camera { system_data_file shell_data_file }:dir search;
+dontaudit mtk_hal_camera default_prop:file read;

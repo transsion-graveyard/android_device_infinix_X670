@@ -1,0 +1,2 @@
+# Boot probe
+dontaudit fuelgauged_nvram sysfs_dt_firmware_android:dir search;

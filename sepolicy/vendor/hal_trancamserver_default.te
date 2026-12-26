@@ -1,0 +1,10 @@
+type hal_trancamserver_default, domain;
+type hal_trancamserver_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_trancamserver_default)
+hwbinder_use(hal_trancamserver_default)
+get_prop(hal_trancamserver_default, hwservicemanager_prop)
+
+add_hwservice(hal_trancamserver_default, hal_trancamserver_hwservice)
+binder_call(mtk_hal_camera, hal_trancamserver_default)
+binder_call(hal_trancamserver_default, mtk_hal_camera)

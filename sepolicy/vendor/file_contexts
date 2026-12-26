@@ -11,3 +11,6 @@
 
 # Fingerprint (fpsensor)
 /dev/fpsensor                                                                                    u:object_r:fpsensor_device:s0
+
+# Transsion camera HAL service
+/vendor/bin/hw/vendor\.transsion\.hardware\.trancam\.trancamserver@1\.0-service                  u:object_r:hal_trancamserver_default_exec:s0

@@ -1,0 +1,3 @@
+# Boot probes
+dontaudit hal_sensors_default { sysfs_dt_firmware_android gsi_metadata_file sysfs_batteryinfo }:dir search;
+dontaudit hal_sensors_default proc_cmdline:file read;

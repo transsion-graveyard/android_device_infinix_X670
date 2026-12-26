@@ -5,5 +5,10 @@ allow hal_power_default sysfs_ged:file rw_file_perms;
 allow hal_power_default proc_dt2w:file rw_file_perms;
 
 # ADPF / uclamp hints
+typeattribute hal_power_default mlstrustedsubject;
 allow hal_power_default self:capability sys_nice;
-allow hal_power_default platform_app:process setsched;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default surfaceflinger:process setsched;
+
+# Unlabeled sysfs idle_state probe
+dontaudit hal_power_default sysfs:file r_file_perms;

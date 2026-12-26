@@ -128,3 +128,18 @@ Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 5
   - `OPP 30` (`703 MHz`, dipilih): `AVG red=1.52 ms`, `AVG orange=1.13 ms` (**`-50%`**), `AVG tot=3.40 ms` (**`-25%`**), `MAX tot=6.13 ms`.
   - `OPP 15` (`880 MHz`): `AVG red=1.53 ms`, `AVG orange=1.00 ms`, `AVG tot=3.28 ms`, `MAX tot=5.67 ms`.
 - **Implementasi (`af7f85e`):** menambahkan node `GPUMinFreqOPP` (`/sys/kernel/ged/hal/custom_boost_gpu_freq`, label `u:object_r:sysfs_ged:s0`, sudah diizinkan di `hal_power_default.te`, `DefaultIndex=1` / `56` saat idle) pada `INTERACTION` (`1000 ms`) dan `LAUNCH` (`3000 ms`) dengan nilai `30` (`703 MHz`). Idle tetap turun ke `300 MHz`.
+
+## Update 2026-12-26 — `GPUMinFreqOPP` `OPP 0` (`1004 MHz`) & `pm.dexopt.install=speed`
+- **Temuan live (`ASALE37681000041`):** `/vendor/etc/powerhint.json` yang terpasang belum berisi `GPUMinFreqOPP` (`custom_boost_gpu_freq=56` / `300 MHz`) dan `pm.dexopt.install` masih `speed-profile`.
+- **A/B `Launcher3` app drawer open/close (`3×` swipe up/down, `240` frame, `60Hz`):**
+  - `OPP 56` (`300 MHz`): `p50/p90/p95/p99 = 6/9/10/14 ms`, `AVG swap(org)=3.08 ms`, `MAX swap(org)=10.71 ms`, `AVG gpu=4.91 ms`, `AVG tot=7.72 ms`.
+  - `OPP 30` (`703 MHz`): `p50/p90/p95/p99 = 5/8/9/11 ms`, `AVG swap(org)=2.46 ms`, `MAX swap(org)=5.32 ms`, `AVG gpu=4.28 ms`, `AVG tot=7.11 ms`.
+  - **`OPP 0` (`1004 MHz`):** `p50/p90/p95/p99 = 5/7/7/10 ms`, `AVG swap(org)=1.72 ms` (**`-44%`**), `MAX swap(org)=4.13 ms` (**`-61%`**), `AVG gpu=3.50 ms` (**`-29%`**), `AVG tot=6.26 ms` (**`-19%`**).
+  - Menambah `DRAMBoost=0` dan CPU max (`E_MAX_ALL`) tidak menghapus sisa spike `pre_draw ~10–12 ms` / `draw ~6–8 ms` saat warm app open/close di `Launcher3` (kerja main-thread/layout animasi `QuickstepLauncher`).
+- **A/B `KernelSU-Next` (Jetpack Compose, cold launch + swipe, `kqvdie.zeykvw.hpbcyd`):**
+  - Before (`[status=verify]` + GPU `300 MHz`): `3.51% (4/114)`, `p50/p90/p95/p99 = 7/15/29/150 ms`, `Slow UI=4`, `Slow bitmap=1`, `Slow issue=3`.
+  - `cmd package compile -m speed -f` + GPU `300 MHz`: `1.46% (2/137)`, `p50/p90/p95/p99 = 5/9/11/65 ms`, `Slow UI=2`, `Slow bitmap=0`, `Slow issue=0`, GPU `p90/p95/p99 = 7/7/8 ms`.
+  - `cmd package compile -m speed -f` + GPU `1004 MHz` (`OPP 0`): `1.46% (2/137)`, **`p50/p90/p95/p99 = 5/7/9/65 ms`**, `Slow UI=2`, `Slow bitmap=0`, `Slow issue=0`, GPU **`p50/p90/p95/p99 = 2/3/4/5 ms`**.
+- **Implementasi:**
+  - `configs/power/powerhint.json`: `GPUMinFreqOPP` `Values=["0","30","56"]` (`DefaultIndex=2` / `300 MHz` idle); `LAUNCH` (`3000 ms`) & `INTERACTION` (`1000 ms`) → `"0"` (`1004 MHz`); `EXPENSIVE_RENDERING` → `"30"` (`703 MHz`, tanpa mengunci tegangan puncak pada sesi panjang).
+  - `configs/props/system.prop`: menambahkan `pm.dexopt.install=speed` agar app user yang baru di-install tidak jatuh ke `verify`.

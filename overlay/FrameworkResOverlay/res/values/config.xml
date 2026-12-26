@@ -87,6 +87,12 @@
     <!-- Whether device supports double tap to wake. -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
+    <!-- Minimum time to stay in deep idle maintenance mode (milliseconds). -->
+    <integer name="device_idle_min_deep_maintenance_time_ms">5000</integer>
+
+    <!-- Initial timeout before triggering deep idle maintenance (milliseconds). -->
+    <integer name="device_idle_idle_to_ms">7200000</integer>
+
     <!-- List of biometric sensors on the device, in decreasing strength. Consumed by AuthService. -->
     <string-array name="config_biometric_sensors" translatable="false">
         <item>0:2:15</item>

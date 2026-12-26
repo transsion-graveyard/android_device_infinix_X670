@@ -77,3 +77,13 @@ Empat node berat tersebut dihapus dari `DISPLAY_UPDATE_IMMINENT` di `configs/pow
 
 *(Kernel `PPM_POLICY_THERMAL` sudah menangani capping ~`75°C`; daemon thermal stock
 belum diperlukan untuk mengatasi osilasi ini.)*
+
+## Update 2026-12-26 — Deep Sleep & Doze Overlay Tuning (`d5d9ea7`)
+Baseline `dumpsys batterystats --charged` pada build `BP1A.250505.005` (3h 10m 50s):
+- Screen-on: `2m 28s` (`1.3%`). Screen-off: `3h 08m 22s` (`98.7%`) dengan awake `1m 34.8s` (**`99.16%`** deep sleep screen-off; **`97.88%`** terhadap total waktu).
+- `63.1%` awake screen-off berasal dari `deviceidle_maint` (`59.8s`, 2× `30s` penuh meski 6 job sistem selesai dalam `60 ms`).
+- Wakeup periodik `330 mt6358-rtc:332 bat_temp_h` (17× tiap 10 menit) berasal dari `fuelgauged` (`FG_DAEMON_CMD_SET_FG_TIME` / `gm.tracking_timer`) dan hysteresis `±1°C` di `mtk_battery_core.c` (`fg_bat_new_ht`/`lt`), namun durasi riilnya hanya `~4.8s` / 3 jam (`0.04%`) sehingga kernel tidak diubah.
+- Diterapkan di `overlay/FrameworkResOverlay/res/values/config.xml` (`d5d9ea7`):
+  - `device_idle_min_deep_maintenance_time_ms`: `30000` → **`5000`**
+  - `device_idle_idle_to_ms`: `3600000` → **`7200000`**
+- Diuji live via `adb shell settings put global device_idle_constants min_deep_maintenance_time=5000,idle_to=7200000` (`dumpsys deviceidle` terkonfirmasi `+5s0ms` dan `+2h0m0s0ms`).

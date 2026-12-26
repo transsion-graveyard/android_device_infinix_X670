@@ -87,18 +87,18 @@ android_device_infinix_X670/
 
 ### Display, Power, Thermal & Performance
 - **Lights (`docs/018`):** source `android.hardware.light-service.lineage`; tidak perlu entri `file_contexts`/`manifest.xml` manual.
-- **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`.
+- **Display & PQ:** `hwcomposer.mt6781.so` + `libprocessgroup_shim.so`; **wajib** `chmod 0640` + `chown system system` `/dev/mtk_mdp` & `/dev/mdp_sync` di `on post-fs` (tanpa ini layer scaling blank). `pq@2.2-service` + `pq@2.15-impl.so` + `libaalservice.so` memakai `replace_needed("libutils.so", "libutils-v32.so")`; `pq@2.15-impl.so` juga memakai `replace_needed("libtinyxml2.so", "libtinyxml2-v34.so")` (`6688261`).
 - **GPU:** `ro.hardware.egl=mali`, `chmod 0666 /dev/mali0` di `on post-fs`.
 - **Power/Thermal:** source AIDL `android.hardware.power-service.lineage-libperfmgr` + `android.hardware.thermal-service.mediatek` (wajib namespace `hardware/google/interfaces` dan `hardware/google/pixel`).
 - **Tuning (`docs/027`):** properti durasi SurfaceFlinger stock (`use_phase_offsets_as_durations=1`; jangan campur dengan `*_phase_offset_ns`), `powerhint.json` (`AdpfConfig`, `DRAMBoost`, `PerfservCpuFreq`; `DISPLAY_UPDATE_IMMINENT` hanya `TABoostPerf=50` + `PreferIdle=1 1` agar tidak bentrok dengan `PPM_POLICY_THERMAL`), `debug.sf.enable_adpf_cpu_hint=true`, `debug.hwui.use_hint_manager=true`, dan patch `patches/frameworks_base/` untuk deteksi cluster `6+2` dinamis.
-- **RRO Overlays:** `FrameworkResOverlay`, `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (seluruh 3 RRO utama terverifikasi aktif `[x]`).
+- **RRO Overlays:** `FrameworkResOverlay` (termasuk Doze tuning `device_idle_min_deep_maintenance_time_ms=5000` & `device_idle_idle_to_ms=7200000`, `d5d9ea7`), `SystemUIResOverlay`, `WifiResOverlay`, `SettingsProviderResOverlay`, `TetheringResOverlay` (seluruh 3 RRO utama terverifikasi aktif `[x]`).
 
 ### Wi-Fi & Bluetooth
 - **Wi-Fi (`docs/023`):** source `android.hardware.wifi-service`, `wpa_supplicant`, `hostapd`, `libwifi-hal-wrapper:64`; stock `libwifi-hal.so` di-rename `libwifi-hal-mtk.so` (`FIX_SONAME`). Membutuhkan `fm_cust.cfg`, `mt6631_fm_v1_{coeff,patch}.bin`, firmware BT, dan `remoteproc_scp` untuk WMT power-on. STA dan Hotspot SoftAP WPA2/WPA3 (`ap0`, `ro.vendor.wifi.sap.interface=ap0`, `WifiResOverlay`) terverifikasi.
 - **Bluetooth (`docs/024`):** source `android.hardware.bluetooth-service.mediatek` + stock `libbt-vendor.so`/`libbluetooth_mtk.so`. `LinkToDeath` berasal dari upstream `LineageOS/android_hardware_mediatek` (`011c4155`). Semua profil `bluetooth.profile.*` diaktifkan di `vendor.prop`. `state: ON/OFF/ON` terverifikasi; pairing & audio A2DP/SCO nyata belum diuji.
 
 ### Audio & Codec2 / Media
-- **Audio (`docs/025`):** `audio.primary.mt6781.so` + `run_64bit=true` + `libalsautils-v31.so` (`FIX_SONAME` + `replace_needed`) + `libMtkSpeechEnh.so`/`lib_speech_enh.so`/`lib_iir.so` + `vendor/firmware/fs1599.fsm` + `/dev/usip` (`0660 media:media`).
+- **Audio (`docs/025`):** `audio.primary.mt6781.so` + `run_64bit=true` + `libalsautils-v31.so` (`FIX_SONAME` + `replace_needed`) + **`libtinyxml2-v34.so`** (`replace_needed`, fix crash loop `SIGSEGV pc=0x0` `XMLDocument` `0x308` vs `0x370` di Android 16 QPR2, `6688261`) + `libMtkSpeechEnh.so`/`lib_speech_enh.so`/`lib_iir.so` + `vendor/firmware/fs1599.fsm` + `/dev/usip` (`0660 media:media`).
 - **Fix `-EPIPE` `Hostless_Speech` (`pcm22p`) di 64-bit:** `shims/tinyalsa/` (`libtinyalsa_mtk_shim.so`, via `add_needed` di `extract-files.py`) mengisi `stop_threshold = ~0UL`.
 - **Volume & DTS:** `configs/audio/SpeechVol_AudioParam.xml` me-rescale indeks `0..6` ke rentang stock; `ro.config.media_vol_steps=15` di `system.prop`; `ro.audio.silent=0`, `ro.audio.usb.period_us=16000`; DTS libs + `vendor/etc/dts/*`.
 - **Pending:** volume panggilan **earpiece** (`scene:8000`) masih mati/terlalu pelan (loudspeaker OK); uji BT headset vol `1/15` setelah `system.img` baru.

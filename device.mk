@@ -15,7 +15,6 @@ PRODUCT_ENABLE_UFFD_GC := true
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
 # Virtual A/B & Dynamic Partitions
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
@@ -41,15 +40,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
-
-# Storage
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-
-# Allow userspace reboots
-$(call inherit-product, $(SRC_TARGET_DIR)/product/userspace_reboot.mk)
-
-# Dalvik heap
-$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # Boot control & fastbootd
 PRODUCT_PACKAGES += \
@@ -175,9 +165,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm-service-lazy.clearkey
 
-# IMS (VoLTE / VoWiFi)
-$(call inherit-product, vendor/mediatek/ims/ims.mk)
-
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.3-service \
@@ -273,8 +260,23 @@ PRODUCT_PACKAGES += \
     fstab.mt6781 \
     fstab.mt6781.ramdisk
 
+# Virtual A/B OTA
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+
+# Emulated storage (projid, casefold, sdcardfs=0)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Userspace reboot support
+$(call inherit-product, $(SRC_TARGET_DIR)/product/userspace_reboot.mk)
+
+# Dalvik heap tuning (6 GB RAM)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+
+# IMS (VoLTE / VoWiFi)
+$(call inherit-product, vendor/mediatek/ims/ims.mk)
+
 # Vendor log tag verbosity
 $(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
 
-# Proprietary vendor
+# Proprietary vendor blobs
 $(call inherit-product, vendor/infinix/X670/X670-vendor.mk)

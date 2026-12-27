@@ -59,6 +59,37 @@ Delta dari `uptime=662.27s` ke `29930.31s` (`29.268 s` total):
     - Sudah ditambahkan permanen ke `configs/props/vendor.prop` (belum di-rebuild/flash ke `vendor_a`; aktif saat ini lewat `persist.*`).
 - `R12_SCP2SPM_WAKEUP_B` turun menjadi **0** setelah pindah ke `deep`.
 
+## Soak 31 Menit Dual-LTE (`08:26:38 → 08:57:51`, `mem_sleep=s2idle [deep]`, `ps2_rat=Lf/Lt/W/G`)
+
+Delta dari `uptime=31406.13s` ke `33287.68s` (`1.881,6 s` total; `batterystats` layar mati `30m 45s` realtime / `8m 13s` uptime, Doze `93,4%`, partial wakelock `3,22 s`, discharge **`0 mAh`**):
+
+| Metrik | Hasil | Catatan |
+|---|---:|---|
+| `deep sleep` (layar mati) | **73,5%** (`22m 33s / 30m 46s`) | Naik dari 48,6% (`s2idle`) dan 65,2% (`deep` GSM+LTE) |
+| `suspend overhead` | +127,2 s (6,9%) | |
+| `wakeup165 [timerfd]` | +8,1 s (0,43%) | Tetap bersih |
+| `wakeup154 NETLINK` | +6,0 s (0,32%) | Tetap bersih |
+| `+EDMFAPP: 21001,9,1` (GSM 2G) | **0** | Tereliminasi 100% |
+| `+EDMFAPP: 21001,7,0` / `7,1` (LTE) | **2.258** / **1.971** | Burst SIB/cell-reselection LTE pada kedua SIM (`4.229` total) |
+| `WakeupInfo: unknown` (`CCIF_AP_DATA`) | **+277** dari `+285` suspend sukses (**97,2%**) | ~1 wakeup tiap **4,88 s** tidur; IRQ 28 `16.659 → 21.299` (`+4.640`) |
+| `wakeup37 ttyC0` | **+329,3 s** (`+5m 29s`) | `ac +311`, `ec +4.865`, `wc +595` (wakelock `HZ/2` = 500 ms per paket) |
+| `fail` / backoff | `+52` / `+43,3 s` | `failed_freeze +33`, `failed_suspend +11`, `failed_suspend_late +2`, `new backoffs +40` |
+
+## Soak 35 Menit Dual-LTE + Kernel `#142` (`port_proxy.c` `50 ms`, `09:10:06 → 09:45:57`)
+
+Patch `drivers/misc/mediatek/eccci/port/port_proxy.c:1012` (`__pm_wakeup_event(port->rx_wakelock, jiffies_to_msecs(HZ/2))` → `50` ms) di-build dan di-flash ke `boot_a` (`#142 SMP PREEMPT`, SHA-256 `f904b03d…`, `Enforcing`, `LTE,LTE`, crash buffer kosong).
+
+Delta dari `uptime=40.07s` ke `2203.37s` (`batterystats` layar mati `35m 12s` realtime / `7m 18s` uptime, Doze `94,0%`, partial wakelock `5,98 s`, discharge **`0 mAh`**):
+
+| Metrik | Hasil | Perbandingan vs 31 mnt (`HZ/2`) |
+|---|---:|---|
+| `deep sleep` (layar mati) | **79,3%** (`27m 53s / 35m 12s`) | Naik dari **73,5%** (dan 48,6% `s2idle`) |
+| `wakeup37 ttyC0` | **+144,2 s** (`6,8%`) | Turun ~62% dari `+329,3 s`; avg hold `~120 ms` (turun 5× dari `591 ms`) |
+| `suspend overhead` | +157,4 s (`7,4%`) | `348/353` (`98,6%`) bangun oleh `unknown` (`CCIF_AP_DATA` IRQ 28, `+4.964`) |
+| `backoff sleep` / `fail` | +54,9 s / `+81` | `failed_freeze=64`, `userspace-abort ttyC0=25`, `sync_time=15`, `ttyC0=8`, `new backoffs=68` |
+| `wakeup165 [timerfd]` / `NETLINK` | `0,48%` / `0,33%` | Tetap bersih |
+| `+EDMFAPP: 21001,7,0` / `7,1` (LTE) | **2.367** / **2.453** | `4.820` total; tetap menjadi penghalang utama di atas ~80% |
+
 ## Belum Diverifikasi / Tindak Lanjut
 
 1. **Rebuild & flash `vendor.img`** agar `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G` di `configs/props/vendor.prop` masuk ke image (saat ini sudah aktif di perangkat via `setprop persist.*`).

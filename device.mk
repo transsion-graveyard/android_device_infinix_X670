@@ -45,12 +45,18 @@ PRODUCT_SOONG_NAMESPACES += \
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
 
-# Boot control & fastbootd
+# Boot control
 PRODUCT_PACKAGES += \
     com.android.hardware.boot \
-    android.hardware.boot-service.default_recovery \
+    android.hardware.boot-service.default_recovery
+
+# Preloader
+PRODUCT_PACKAGES += \
     create_pl_dev \
-    create_pl_dev.recovery \
+    create_pl_dev.recovery
+
+# Fastbootd
+PRODUCT_PACKAGES += \
     fastbootd
 
 # A/B OTA update engine & postinstall
@@ -218,10 +224,13 @@ PRODUCT_PACKAGES += \
     libwifi-hal-wrapper:64 \
     wpa_supplicant
 
-# Gatekeeper & Keymaster
+# Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service \
-    android.hardware.gatekeeper@1.0-impl:64 \
+    android.hardware.gatekeeper@1.0-impl:64
+
+# Keymaster
+PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore.km41.xml
 
 # Health

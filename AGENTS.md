@@ -24,6 +24,7 @@ Panduan singkat dan terstruktur untuk agen AI maupun kontributor yang bekerja pa
 - **Jangan edit `vendor/infinix/X670` secara manual.** Ubah `proprietary-files.txt`, `proprietary-firmware.txt`, atau `extract-files.py`, lalu regenerate dengan `./extract-files.py <stock-dump>`.
 - **Selalu pakai `m -k 0` untuk full build.** Saat build penuh Soong/Make diperlukan, gunakan `m -k 0 <target>` agar seluruh error terkumpul dalam satu kali jalan.
 - **Selalu perbarui `docs/` dan `AGENTS.md`.** Setiap kali fitur selesai, bug diperbaiki, atau hasil uji berubah, langsung perbarui dokumen subsistem di `docs/` dan ringkasan status di file ini.
+- **Jangan tulis komentar acak/subjektif di file config/kode.** Pakai komentar singkat yang faktual saja (mis. label blok); penjelasan alasan, hasil uji, atau detail historis taruh di `docs/`.
 - **Jangan simpan data sensitif di repo.** Hindari hardcoded path PC lokal, username, hostname/port SSH, serial perangkat, atau key.
 
 ---

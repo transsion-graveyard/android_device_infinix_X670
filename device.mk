@@ -60,6 +60,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fastbootd
 
+# Kaeru LK
+$(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
+
 # A/B OTA update engine & postinstall
 PRODUCT_PACKAGES += \
     update_engine \

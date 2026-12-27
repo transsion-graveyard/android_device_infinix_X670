@@ -1,7 +1,7 @@
 # Unpinned blobs from Infinix/X670-GL/Infinix-X670:12/SP1A.210812.016/240224V150:user/release-keys
 
 gz.img;AB
-lk.img;AB
+lk.img;AB|65c8a1994a087ef6d88458c8b2229bbd78443f09
 logo.bin:logo.img;AB
 md1img.img;AB
 pi_img.img;AB

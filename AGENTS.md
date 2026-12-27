@@ -38,7 +38,6 @@ Panduan singkat dan terstruktur untuk agen AI maupun kontributor yang bekerja pa
 
 ```text
 android_device_infinix_X670/
-├── aidl/usb/                  # Source-built AIDL IUsb v3 (extcon backend)
 ├── configs/
 │   ├── audio/                 # XML policy & SpeechVol_AudioParam
 │   ├── keylayout/             # fts_gesture.kl
@@ -67,6 +66,7 @@ android_device_infinix_X670/
 | `device/common/kernel-headers` | `TARGET_KERNEL_SOURCE` (header stub terpisah) |
 | `device/mediatek/sepolicy_vndr` | SELinux vendor MediaTek (`sixteen-qpr2`) |
 | `vendor/mediatek/ims` | `ims.mk`, `mtk-ims`, `persist.dbg.*` (`sixteen-qpr2`) |
+| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/` |
 | `hardware/mediatek` | AIDL HAL MediaTek & `libaedv` (`sixteen`) |
 | `vendor/infinix/X670` | Hasil generasi `extract-files.py` (jangan edit manual) |
 
@@ -79,11 +79,11 @@ android_device_infinix_X670/
 - **SELinux:** `Enforcing` terverifikasi live (`boot_completed=1`, **0 denial vendor HAL**). Domain `hal_trancamserver_default` + `hal_trancamserver_hwservice` (`ff08c6a`), ADPF `hal_power_default` (`mlstrustedsubject`, `appdomain:process { getsched setsched }`, `hal_graphics_composer_default`/`surfaceflinger`/`system_server` `process setsched`, `e9ce751`), `hal_sensors_default` `r_dir_file(..., sysfs_batteryinfo)` (`6af0673`), serta `dontaudit` probe non-blocking sudah masuk.
 - **Baterai (`docs/020`):** `fuelgauged` (ARM32) + `fuelgauged_nvram` (ARM64) mengembalikan kapasitas `0–100` dari kernel ke UI. `nvram_daemon` + rc stock wajib jalan lebih awal untuk mengeset `vendor.service.nvram_init=Ready`.
 - **Offline charger:** blok `on charger` di `init.mt6781.power.rc` untuk `kpoc_charger`.
-- **Deep sleep (`docs/029`):** `write /sys/power/mem_sleep deep` (`on boot`) + `clkgate_enable 1` + 5 prop Fast Dormancy (`7a272a6`), `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G` (`a604340`), patch kernel `port_proxy.c:1012` `50 ms` (`#142` di `boot_a`), dan service oneshot `dmf_disable/` (`x670_dmf_disable`, `AT+EDMFAPP=21001,0,0` ke `/dev/socket/rild-atci` saat `sys.boot_completed=1`) sudah ter-flash di `vendor_a` (`lineage_X670-bp4a-user`, `Enforcing`, **0 denial**, `sent AT+EDMFAPP=21001,0,0 -> OK`). Dekompilasi `md1rom` menemukan byte enable global `0x22d3ca40` dan sintaks 3 argumen `(app_id, value_id, value)` sehingga `+EDMFAPP: 21001,7,0/1` turun dari `4.820 → 0` tanpa patch biner `md1img_a`. Progres deep sleep layar mati tanpa USB: `48,6%` (`s2idle`) → `65,2%` (`deep`) → `73,5%` (dual-LTE) → `79,3%` (`port_proxy` `50 ms`) → **`99,5%`** (`AT+EDMFAPP=21001,0,0`, **tanpa Power Save**: `15m 19,978s`, `uptime 5,017 s`, `0 mAh`, Doze `100%`, `ttyC0 127 ms`, `CCIF_AP_DATA +2` total, `+EDMFAPP 0`, crash `0`).
-- **Pending:** boot penuh `bacon` terintegrasi 26 Des sudah terverifikasi (hash, SELinux, Power/BT, kamera, Wi-Fi scan, soak 3 menit); sisa kalibrasi `fuelgauged_nvram` saat discharge, uji panggilan/SMS/data nyata pasca-`x670_dmf_disable`, soak semalaman, rebuild `product.img`/`bacon` untuk `TARGET_PREBUILT_BCR := false` (BCR mengecualikan `/product/priv-app/Bcr`), dan uji `kpoc_charger`.
+- **Deep sleep (`docs/029`):** `write /sys/power/mem_sleep deep` (`on boot`) + `clkgate_enable 1` + 5 prop Fast Dormancy (`7a272a6`), `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G` (`a604340`), patch kernel `port_proxy.c:1012` `50 ms` (`#142` di `boot_a`), dan service oneshot `x670_dmf_disable` (dipindah ke `vendor/TranssionParts/dmf_disable/`, `AT+EDMFAPP=21001,0,0` ke `/dev/socket/rild-atci` saat `sys.boot_completed=1`) sudah ter-flash di `vendor_a` (`lineage_X670-bp4a-user`, `Enforcing`, **0 denial**, `sent AT+EDMFAPP=21001,0,0 -> OK`). Dekompilasi `md1rom` menemukan byte enable global `0x22d3ca40` dan sintaks 3 argumen `(app_id, value_id, value)` sehingga `+EDMFAPP: 21001,7,0/1` turun dari `4.820 → 0` tanpa patch biner `md1img_a`. Progres deep sleep layar mati tanpa USB: `48,6%` (`s2idle`) → `65,2%` (`deep`) → `73,5%` (dual-LTE) → `79,3%` (`port_proxy` `50 ms`) → **`99,5%`** (`AT+EDMFAPP=21001,0,0`, tanpa Power Save: `15m 19,978s`, `uptime 5,017 s`, `0 mAh`, Doze `100%`, `ttyC0 127 ms`, `CCIF_AP_DATA +2` total, `+EDMFAPP 0`, crash `0`); verifikasi pasca-reboot service permanen `vendor_a`: **`98,2%`** (termasuk transisi masuk Doze, `0 mAh`, `ttyC0 192 ms`, `CCIF_AP_DATA +83`, `+EDMFAPP 0`, crash `0`).
+- **Pending:** boot penuh `bacon` terintegrasi 26 Des sudah terverifikasi (hash, SELinux, Power/BT, kamera, Wi-Fi scan, soak 3 menit); sisa kalibrasi `fuelgauged_nvram` saat discharge, uji panggilan/SMS/data nyata pasca-`x670_dmf_disable`, soak semalaman, build penuh untuk `vendor/TranssionParts` (`MtkBandLock` rootless), `TARGET_PREBUILT_BCR := false` (`product.img`), `BOARD_KERNEL_CMDLINE` baru (`boot.img`), dan uji `kpoc_charger`.
 
 ### USB & Storage
-- **AIDL `IUsb` v3 (`docs/014`):** source-built `android.hardware.usb-service.mediatek-legacy` di `aidl/usb/` memakai `extcon0/state` + `mt_usb/usb_role/mt_usb-role-switch/role` (bukan `/sys/class/typec/`).
+- **AIDL `IUsb` v3 (`docs/014`):** source-built `android.hardware.usb-service.mediatek-legacy` (sekarang di `vendor/TranssionParts/aidl/usb/`) memakai `extcon0/state` + `mt_usb/usb_role/mt_usb-role-switch/role` (bukan `/sys/class/typec/`).
 - **USB Gadget:** `init.mt6781.usb.rc` terverifikasi `ptp`, `rndis`, `mtp`, `adb`. Jangan gunakan syarat legacy `vendor.usb.ffs.{mtp,ptp}.ready=1`.
 - **Recovery OTG:** `init.recovery.usb.rc` (`sys.usb.configfs=1`, `events_dfl_poll_msecs 1000`), `fstab.mt6781` (`usbotg` `auto`), `BOARD_RAMDISK_USE_XZ := true`.
 - **Storage:** `emulated_storage.mk` wajib dipertahankan (`projid`, `casefold`, `sdcardfs=0`).

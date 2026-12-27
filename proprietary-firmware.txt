@@ -2,7 +2,7 @@
 
 gz.img;AB
 lk.img;AB|65c8a1994a087ef6d88458c8b2229bbd78443f09
-logo.bin:logo.img;AB
+logo.bin:logo.img;AB|e771af24eaadf6f0b94bdd2a48bd05c825a2c70e
 md1img.img;AB
 pi_img.img;AB
 preloader_x670_h814.bin:preloader_raw.img;AB

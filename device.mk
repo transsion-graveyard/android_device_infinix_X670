@@ -14,6 +14,9 @@ PRODUCT_ENABLE_UFFD_GC := true
 # System server dexopt filter
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
+# Generate .dm files during dexpreopt to reduce first-boot time
+PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
+
 # Virtual A/B & Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false

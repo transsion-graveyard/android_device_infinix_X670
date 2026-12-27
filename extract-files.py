@@ -22,6 +22,7 @@ namespace_imports = [
     "hardware/mediatek/libaedv",
     "hardware/mediatek/libmtkperf_client",
     "device/infinix/X670",
+    "vendor/TranssionParts",
 ]
 
 patchelf_version = "0_17_2"

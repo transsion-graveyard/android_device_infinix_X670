@@ -323,3 +323,14 @@ crash dan paket tetap terpasang.
 Belum diuji: soak 15–30 menit dengan suhu awal setara, discharge/deep sleep
 tanpa USB (baterai masih full charging), kalibrasi fuel gauge saat discharge,
 pairing/A2DP/SCO Bluetooth, volume earpiece panggilan, dan tes `kpoc_charger`.
+
+## Update 2026-12-27 — First-Boot Dex2oat All-Core & CPU Boost (`pm.dexopt.first-boot=speed` dipertahankan)
+- **Gejala:** first boot setelah sideload `user` build + format `/data` sangat lama.
+- **Temuan:**
+  - `configs/props/system.prop` mengunci `dalvik.vm.{boot,image}-dex2oat-threads=6` dan `dalvik.vm.{boot,image}-dex2oat-cpu-set=0,1,2,3,4,5` sehingga 2 big core Cortex-A76 (CPU 6–7) tidak ikut dipakai saat boot, sambil tetap menjalankan `pm.dexopt.first-boot=speed` (dengan `WITH_GMS=true`).
+  - `rootdir/etc/init/hw/init.mt6781.power.rc` belum memberi boot-time CPU boost (`scaling_min_freq`) sebelum `sys.boot_completed=1`.
+  - Source AOSP: `art/artd/artd.cc:2111-2124` dan `frameworks/native/cmds/installd/run_dex2oat.cpp:295,314` meneruskan `dalvik.vm.boot-dex2oat-{cpu-set,threads}` saat `PriorityClass::BOOT`; `frameworks/base/core/jni/AndroidRuntime.cpp:1074-1076` membaca `dalvik.vm.image-dex2oat-{threads,cpu-set}`; default AOSP `runtime_libart.mk:114` adalah `pm.dexopt.first-boot?=verify`.
+- **Perubahan (keputusan: tetap `pm.dexopt.first-boot=speed`):**
+  - `configs/props/system.prop`: naikkan `dalvik.vm.{boot,image}-dex2oat-threads=8` dan `dalvik.vm.{boot,image}-dex2oat-cpu-set=0,1,2,3,4,5,6,7` (runtime `dalvik.vm.dex2oat-*` tetap `6` / `0..5`).
+  - `rootdir/etc/init/hw/init.mt6781.power.rc`: tambah boost sementara `policy0/scaling_min_freq 2000000` dan `policy6/scaling_min_freq 2050000` di `on early-init`, `clkgate_enable 0` di `on init`, lalu reset `scaling_min_freq 0` di `on charger` dan `on property:sys.boot_completed=1` (`clkgate_enable 1` sudah ada di `sys.boot_completed=1`).
+- **Belum diuji:** waktu first boot nyata pasca-format `/data` dengan build baru yang memuat perubahan ini.

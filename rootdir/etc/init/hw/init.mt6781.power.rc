@@ -1,4 +1,11 @@
+on early-init
+    # Boot CPU boost
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 2000000
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 2050000
+
 on init
+    write /sys/devices/platform/bootdevice/clkgate_enable 0
+
     # Update cpusets
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground/boost/cpus 0-7
@@ -10,6 +17,10 @@ on late-init
     write /sys/kernel/rcu_expedited 1
 
 on charger
+    # Release boot CPU boost
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 0
+
     # Backlight and charger metadata
     write /sys/class/leds/lcd-backlight/brightness 1000
     write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
@@ -77,6 +88,10 @@ on boot
     chmod 0660 /sys/power/wakeup_count
 
 on property:sys.boot_completed=1
+    # Release boot CPU boost
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0
+    write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 0
+
     setprop vendor.powerhal.init 1
 
     # MT6781 thermal policy

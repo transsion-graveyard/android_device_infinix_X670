@@ -210,10 +210,15 @@ PRODUCT_PACKAGES += \
 # Overlays (RRO)
 PRODUCT_PACKAGES += \
     FrameworkResOverlay \
+    PowerOffAlarmResOverlay \
     SettingsProviderResOverlay \
     SystemUIResOverlay \
     TetheringResOverlay \
     WifiResOverlay
+
+# Power-off alarm
+PRODUCT_PACKAGES += \
+    PowerOffAlarm
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
@@ -262,6 +267,7 @@ PRODUCT_PACKAGES += \
     libtinyalsa_mtk_shim \
     mtk_atci_daemon \
     MtkBandLock \
+    PowerOffAlarmBridge \
     x670_dmf_disable
 
 # Init scripts

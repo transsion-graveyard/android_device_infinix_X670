@@ -150,8 +150,7 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default:64 \
     audio.r_submix.default:64 \
     audio.usb.default:64 \
-    libsqlite.vendor:64 \
-    libtinyalsa_mtk_shim
+    libsqlite.vendor:64
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/enginedefault/config/example/phone/audio_policy_engine_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_engine_configuration.xml \
@@ -182,9 +181,7 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.1-service \
-    fingerprint.fpsensor \
-    libfp_log_shim
+    android.hardware.biometrics.fingerprint@2.1-service
 
 # Lights
 PRODUCT_PACKAGES += \

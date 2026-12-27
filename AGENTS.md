@@ -53,7 +53,6 @@ android_device_infinix_X670/
 ├── patches/frameworks_base/   # VSYNC animasi
 ├── rootdir/etc/init/hw/       # init.mt6781{,.connectivity,.power,.usb}.rc
 ├── sepolicy/                  # Vendor/private/public SELinux policy & contexts
-├── shims/                     # fingerprint, fpsensor (log shim), tinyalsa (stop_threshold)
 ├── vendor_logtag.mk           # 247 tag unik logcat (eng=I, lainnya=S)
 └── vendorsetup.sh             # Auto-apply patches/ secara idempoten
 ```
@@ -66,7 +65,7 @@ android_device_infinix_X670/
 | `device/common/kernel-headers` | `TARGET_KERNEL_SOURCE` (header stub terpisah) |
 | `device/mediatek/sepolicy_vndr` | SELinux vendor MediaTek (`sixteen-qpr2`) |
 | `vendor/mediatek/ims` | `ims.mk`, `mtk-ims`, `persist.dbg.*` (`sixteen-qpr2`) |
-| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/` |
+| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/`, `shims/` |
 | `hardware/mediatek` | AIDL HAL MediaTek & `libaedv` (`sixteen`) |
 | `vendor/infinix/X670` | Hasil generasi `extract-files.py` (jangan edit manual) |
 

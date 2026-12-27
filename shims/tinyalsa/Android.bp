@@ -1,9 +1,0 @@
-cc_library_shared {
-    name: "libtinyalsa_mtk_shim",
-    srcs: ["tinyalsa_shim.c"],
-    shared_libs: [
-        "libtinyalsa",
-        "liblog",
-    ],
-    vendor: true,
-}

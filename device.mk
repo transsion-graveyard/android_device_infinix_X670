@@ -289,5 +289,5 @@ $(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
 # Proprietary vendor blobs
 $(call inherit-product, vendor/infinix/$(PRODUCT_DEVICE)/$(PRODUCT_DEVICE)-vendor.mk)
 
-# Shared Transsion/MediaTek parts (USB HAL, DMF disable, MtkBandLock)
+# Shared Transsion/MediaTek parts
 $(call inherit-product-if-exists, vendor/TranssionParts/parts.mk)

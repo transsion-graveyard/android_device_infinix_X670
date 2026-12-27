@@ -5,12 +5,12 @@
 #
 
 BOARD_VENDOR := Infinix
-PRODUCT_NAME := lineage_X670
 PRODUCT_DEVICE := X670
+PRODUCT_NAME := lineage_$(PRODUCT_DEVICE)
 PRODUCT_MANUFACTURER := Infinix
 PRODUCT_BRAND := Infinix
-PRODUCT_MODEL := Infinix X670
-PRODUCT_SYSTEM_NAME := X670
+PRODUCT_MODEL := $(PRODUCT_BRAND) $(PRODUCT_DEVICE)
+PRODUCT_SYSTEM_NAME := $(PRODUCT_DEVICE)
 
 PRODUCT_GMS_CLIENTID_BASE := android-transsion
 
@@ -40,7 +40,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
 # Device-specific configuration
-$(call inherit-product, device/infinix/X670/device.mk)
+$(call inherit-product, device/infinix/$(PRODUCT_DEVICE)/device.mk)
 
 # Common LineageOS configuration
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)

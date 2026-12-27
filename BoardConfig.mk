@@ -5,7 +5,7 @@
 #
 
 DEVICE_PATH := device/infinix/X670
-KERNEL_PATH := device/infinix/X670-kernel
+KERNEL_PATH := $(DEVICE_PATH)-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
 
 # Architecture
@@ -36,7 +36,7 @@ ART_BUILD_TARGET_DEBUG := false
 endif
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := X670
+TARGET_BOOTLOADER_BOARD_NAME := $(TARGET_DEVICE)
 TARGET_NO_BOOTLOADER := true
 
 # Platform
@@ -172,4 +172,4 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit from the proprietary version
-include vendor/infinix/X670/BoardConfigVendor.mk
+include vendor/infinix/$(TARGET_DEVICE)/BoardConfigVendor.mk

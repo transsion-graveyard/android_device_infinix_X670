@@ -69,6 +69,7 @@ Source: [GSMArena](https://www.gsmarena.com/infinix_note_12_g96-11526.php)
 | 027 | Performance Tuning (SF, PowerHAL, Kernel, Affinity 6+2) | Cold L3 `0.00%` / Cold SysUI `0.89%` / Shade `1.37%` | [027-performance-tuning.md](027-performance-tuning.md) |
 | 028 | Alur debug X670 dan serah terima | Baseline, A/B, Perfetto, rollback, uji rilis | [Panduan](028-debug-workflow.md) · [SQL](028-frametimeline.sql) |
 | 029 | Deep sleep (`deep` vs `s2idle`) & wakeup modem | `deep` flashed (`0` `R12_SCP2SPM`); `CCIF_AP_DATA`/`ttyC0` wakeup tersisa | [029-deep-sleep.md](029-deep-sleep.md) |
+| 030 | Offline charger (`kpoc_charger`) C11 di `vendor/TranssionParts` | Live verified (`logo_b` 61-slot, DRM, Power ON/OFF & long-press) | [030-kpoc-charger.md](030-kpoc-charger.md) |
 
 ## Copyright
 

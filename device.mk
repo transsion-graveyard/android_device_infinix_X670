@@ -252,6 +252,16 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     vndservicemanager
 
+# TranssionParts
+PRODUCT_PACKAGES += \
+    android.hardware.usb-service.mediatek-legacy \
+    fingerprint.fpsensor \
+    libfp_log_shim \
+    libtinyalsa_mtk_shim \
+    mtk_atci_daemon \
+    MtkBandLock \
+    x670_dmf_disable
+
 # Init scripts
 PRODUCT_PACKAGES += \
     init.mt6781.rc \

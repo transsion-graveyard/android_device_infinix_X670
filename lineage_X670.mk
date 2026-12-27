@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+BOARD_VENDOR := Infinix
 PRODUCT_NAME := lineage_X670
 PRODUCT_DEVICE := X670
 PRODUCT_MANUFACTURER := Infinix

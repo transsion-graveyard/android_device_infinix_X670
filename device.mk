@@ -40,7 +40,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     hardware/mediatek/libaedv \
-    hardware/mediatek/libmtkperf_client
+    hardware/mediatek/libmtkperf_client \
+    vendor/TranssionParts
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 31
@@ -295,6 +296,3 @@ $(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
 
 # Proprietary vendor blobs
 $(call inherit-product, vendor/infinix/X670/X670-vendor.mk)
-
-# Shared Transsion/MediaTek parts
-$(call inherit-product-if-exists, vendor/TranssionParts/parts.mk)

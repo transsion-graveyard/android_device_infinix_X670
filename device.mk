@@ -287,7 +287,7 @@ $(call inherit-product, vendor/mediatek/ims/ims.mk)
 $(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
 
 # Proprietary vendor blobs
-$(call inherit-product, vendor/infinix/$(PRODUCT_DEVICE)/$(PRODUCT_DEVICE)-vendor.mk)
+$(call inherit-product, vendor/$(DEVICE_VENDOR)/$(PRODUCT_DEVICE)/$(PRODUCT_DEVICE)-vendor.mk)
 
 # Shared Transsion/MediaTek parts
 $(call inherit-product-if-exists, vendor/TranssionParts/parts.mk)

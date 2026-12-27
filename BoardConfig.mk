@@ -4,7 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/infinix/X670
+DEVICE_VENDOR := infinix
+DEVICE_PATH := device/$(DEVICE_VENDOR)/$(TARGET_DEVICE)
 KERNEL_PATH := $(DEVICE_PATH)-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
 
@@ -172,4 +173,4 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit from the proprietary version
-include vendor/infinix/$(TARGET_DEVICE)/BoardConfigVendor.mk
+include vendor/$(DEVICE_VENDOR)/$(TARGET_DEVICE)/BoardConfigVendor.mk

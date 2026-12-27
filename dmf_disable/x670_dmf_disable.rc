@@ -1,0 +1,9 @@
+service vendor.x670_dmf_disable /vendor/bin/x670_dmf_disable
+    class late_start
+    user radio
+    group radio
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor.x670_dmf_disable

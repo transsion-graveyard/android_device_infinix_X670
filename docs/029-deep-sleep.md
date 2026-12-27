@@ -90,10 +90,32 @@ Delta dari `uptime=40.07s` ke `2203.37s` (`batterystats` layar mati `35m 12s` re
 | `wakeup165 [timerfd]` / `NETLINK` | `0,48%` / `0,33%` | Tetap bersih |
 | `+EDMFAPP: 21001,7,0` / `7,1` (LTE) | **2.367** / **2.453** | `4.820` total; tetap menjadi penghalang utama di atas ~80% |
 
+## Verifikasi Toggle Resmi `AT+EDMFAPP=21001,0,0` & `x670_dmf_disable` (`99,5%`)
+
+Dekompilasi read-only `md1rom` (`md1img_a`, MIPS16e LE, VA base `0x90000000`, offset file `0x200`; tanpa mem-patch biner bertanda tangan `cert1`/`cert2`):
+
+- **`dmf_custom_em_errc_eutra_rrc_message_s_handler` (`0x9029d478..0x9029d4d6`):** memeriksa dua byte enable global (`0x22d3ca39` dan **`0x22d3ca40`**) sebelum mengirim URC `+EDMFAPP: 21001,7,<ps_id>`. Jika `*(u8*)0x22d3ca40 == 0`, handler langsung `return`.
+- **Dispatcher AT (`0x9028fae8..0x9028fb92`):** membutuhkan **3 argumen integer** `(app_id, value_id, value)` pada offset `msg+8`, `msg+32` (tag `+40==2`), dan `msg+56` (tag `+64==2`). Itu sebabnya percobaan 1–2 argumen sebelumnya selalu mengembalikan `+CME ERROR: 50`.
+- **Handler `21001` (`0x9029a298..0x9029a300`):** `AT+EDMFAPP=21001,0,0` memanggil `0x9501a0d0(ps)` untuk tiap `ps` dengan `0x22f6318c[ps] == 0` lalu menyetel `*(u8*)0x22d3ca40 = 0` (`21001,0,1` mengembalikan ke `1`).
+
+Uji soak bersih layar mati tanpa USB dan tanpa koneksi TCP wireless ADB (dual-LTE `by.U` + `Telkomsel`, Wi-Fi ON, `batterystats`, crash buffer `0`):
+
+| Uji | Jendela | Deep sleep | `uptime` | `ttyC0` | `CCIF_AP_DATA` | `+EDMFAPP` | Doze | Discharge |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `21001,0,0` + Power Save ON | `15m 11,656s` | **99,5%** | `4,205 s` (`0,5%`) | `129 ms` (`3×`) | `+2` total | **`0`** | `100,0%` | `50 mAh` (`99→98%`) |
+| `21001,0,0` **tanpa Power Save** | `15m 19,978s` | **99,5%** | `5,017 s` (`0,5%`) | `127 ms` (`3×`) | `+2` total | **`0`** | `100,0%` | **`0 mAh`** (`98→98%`) |
+
+*(Catatan: selama TCP wireless ADB masih terhubung aktif, paket keepalive `wlan0` memicu `R12_CONN2AP_SPM_WAKEUP_B` 9/13 log SPM sehingga deep sleep terbaca `41,4%`; setelah `adb disconnect`, `R12_CONN2AP` turun ke hampir nol dan deep sleep langsung mencapai `99,5%`.)*
+
+### Permanenisasi di Device Tree (`vendor_a`)
+
+- **`dmf_disable/`** (`Android.bp`, `x670_dmf_disable.c`, `x670_dmf_disable.rc`): binary C kecil `vendor: true` (`liblog`) + init script terpisah `/vendor/etc/init/x670_dmf_disable.rc` (`class late_start`, `user radio`, `group radio`, `oneshot`, dipicu saat `sys.boot_completed=1`). Mengirim `RecordStream` 4-byte BE + `AT+EDMFAPP=21001,0,0` ke `/dev/socket/rild-atci` (`u:object_r:gsmrild_socket:s0`), retry maks 15× jeda 2 s.
+- **`sepolicy/vendor/x670_dmf_disable.te` + `file_contexts`:** hanya `gsmrild_socket:sock_file w_file_perms` + `unix_socket_connect(x670_dmf_disable, rild_atci, rild)`.
+- **`device.mk`:** ditambahkan di blok `# Modem DMF telemetry disable` terpisah.
+- **Verifikasi build & boot:** `host_init_verifier` exit `0`, `m -k 0 vendorimage` (`lineage_X670-bp4a-user`, `WITH_GMS=true`) sukses (`sepolicy_neverallows` & `apex_sepolicy_tests` lolos), di-flash ke `vendor_a` via `fastbootd` (sekalian membawa `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G`). Pasca-reboot: `Enforcing`, `mem_sleep=s2idle [deep]`, `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G`, `x670_dmf_disable: sent AT+EDMFAPP=21001,0,0 -> OK`, **0 AVC denial**, `EDMFAPP_10S=0`, crash buffer `0`, dual-LTE `IN_SERVICE`.
+
 ## Belum Diverifikasi / Tindak Lanjut
 
-1. **Rebuild & flash `vendor.img`** agar `persist.vendor.radio.mtk_ps2_rat=Lf/Lt/W/G` di `configs/props/vendor.prop` masuk ke image (saat ini sudah aktif di perangkat via `setprop persist.*`).
-2. **Soak layar mati tanpa USB** (15–30 menit dan semalaman) di Wi-Fi + data seluler dengan dual-LTE aktif untuk mengukur angka deep sleep sebenarnya (estimasi naik tajam dari 65,2%, tetapi `21001,7,0/1` masih muncul pada kedua SIM saat reselection/MIB/SIB).
-3. Evaluasi pemangkasan durasi `port->rx_wakelock` (`HZ/2` = 500 ms di `eccci/port/port_proxy.c:1012`) bila setelah soak dual-LTE wakeup `ttyC0` masih menahan deep sleep di bawah ~99% — butuh persetujuan modifikasi kernel dan uji stabilitas RIL/panggilan/SMS/data.
-4. Investigasi lanjutan apakah modul modem `DMF_CUST_TRANS_SIM_APP_ID` (`21001`) memiliki toggle konfigurasi resmi agar wakeup `21001,7,0/1` dapat dihilangkan sepenuhnya tanpa menyentuh NVRAM kalibrasi.
-5. Pertimbangkan `suspend-method = "system"` di `mt6781.dts` agar `mt6781_suspend_system_prompt()`/`reflect()` (`md_slp_duration`) teregistrasi bila `dtb` disinkronkan.
+1. Uji panggilan masuk/keluar, SMS, dan data seluler nyata untuk memastikan tidak ada efek samping dari helper `0x9501a0d0(ps)` saat `AT+EDMFAPP=21001,0,0`.
+2. Soak semalaman layar mati tanpa USB di kondisi pemakaian harian untuk mengonfirmasi konsumsi `%`/jam.
+3. Pertimbangkan `suspend-method = "system"` di `mt6781.dts` agar `mt6781_suspend_system_prompt()`/`reflect()` (`md_slp_duration`) teregistrasi bila `dtb` disinkronkan.

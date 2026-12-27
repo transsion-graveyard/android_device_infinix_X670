@@ -251,6 +251,10 @@ PRODUCT_PACKAGES += \
     pixelatoms-cpp \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub
 
+# Modem DMF telemetry disable
+PRODUCT_PACKAGES += \
+    x670_dmf_disable
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
     $(LOCAL_PATH)/configs/power/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json

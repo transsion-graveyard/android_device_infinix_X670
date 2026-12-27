@@ -1,7 +1,0 @@
-type x670_dmf_disable, domain;
-type x670_dmf_disable_exec, exec_type, vendor_file_type, file_type;
-
-init_daemon_domain(x670_dmf_disable)
-
-allow x670_dmf_disable gsmrild_socket:sock_file w_file_perms;
-unix_socket_connect(x670_dmf_disable, rild_atci, rild)

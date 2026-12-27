@@ -218,10 +218,6 @@ PRODUCT_PACKAGES += \
     libwifi-hal-wrapper:64 \
     wpa_supplicant
 
-# USB
-PRODUCT_PACKAGES += \
-    android.hardware.usb-service.mediatek-legacy
-
 # Gatekeeper & Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service \
@@ -241,10 +237,6 @@ PRODUCT_PACKAGES += \
     pixel-power-ext-V1-ndk \
     pixelatoms-cpp \
     vendor.mediatek.hardware.mtkpower@1.2-service.stub
-
-# Modem DMF telemetry disable
-PRODUCT_PACKAGES += \
-    x670_dmf_disable
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
@@ -287,3 +279,6 @@ $(call inherit-product, $(LOCAL_PATH)/vendor_logtag.mk)
 
 # Proprietary vendor blobs
 $(call inherit-product, vendor/infinix/X670/X670-vendor.mk)
+
+# Shared Transsion/MediaTek parts (USB HAL, DMF disable, MtkBandLock)
+$(call inherit-product-if-exists, vendor/TranssionParts/parts.mk)

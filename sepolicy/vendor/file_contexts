@@ -14,6 +14,3 @@
 
 # Transsion camera HAL service
 /vendor/bin/hw/vendor\.transsion\.hardware\.trancam\.trancamserver@1\.0-service                  u:object_r:hal_trancamserver_default_exec:s0
-
-# Disable Transsion DMF 21001 LTE RRC URC telemetry at boot
-/vendor/bin/x670_dmf_disable                                                                     u:object_r:x670_dmf_disable_exec:s0

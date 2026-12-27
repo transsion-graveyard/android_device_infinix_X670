@@ -924,11 +924,6 @@ vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
 vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
 vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
 
-# Offline Charger (kpoc_charger)
-system/bin/kpoc_charger
-system/etc/init/kpoc_charger.rc
-system/lib64/libshowlogo.so
-
 # Picture Quality
 vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc

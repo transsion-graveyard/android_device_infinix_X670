@@ -257,6 +257,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek-legacy \
     fingerprint.fpsensor \
+    kpoc_charger \
     libfp_log_shim \
     libtinyalsa_mtk_shim \
     mtk_atci_daemon \

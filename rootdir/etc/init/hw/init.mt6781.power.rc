@@ -21,14 +21,8 @@ on charger
     write /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq 0
     write /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq 0
 
-    # Backlight and charger metadata
-    write /sys/class/leds/lcd-backlight/brightness 1000
+    # Backlight trigger
     write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
-    mkdir /metadata/mtk_charger 0770 system system
-    restorecon_recursive /metadata/mtk_charger
-    write /metadata/mtk_charger/fast_charging_support 1
-    chown system system /metadata/mtk_charger/fast_charging_support
-    chmod 0660 /metadata/mtk_charger/fast_charging_support
     chown system system /sys/power/autosleep
     chown system system /sys/power/state
     chown system system /sys/power/wakeup_count

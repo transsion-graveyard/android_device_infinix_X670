@@ -20,6 +20,7 @@ PRODUCT_DEX_PREOPT_GENERATE_DM_FILES := true
 # Virtual A/B & Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
 
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS := \
@@ -265,6 +266,9 @@ PRODUCT_PACKAGES += \
 
 # Virtual A/B OTA
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota.mk)
+
+# Virtual A/B snapshot compression
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.mk)
 
 # Emulated storage (projid, casefold, sdcardfs=0)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)

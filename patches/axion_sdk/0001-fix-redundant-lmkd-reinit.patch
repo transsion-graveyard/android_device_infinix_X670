@@ -1,0 +1,22 @@
+diff --git a/ax_memory_server/src/com/android/server/am/AxMemoryManager.java b/ax_memory_server/src/com/android/server/am/AxMemoryManager.java
+--- a/ax_memory_server/src/com/android/server/am/AxMemoryManager.java
++++ b/ax_memory_server/src/com/android/server/am/AxMemoryManager.java
+@@ -860,7 +860,7 @@
+ 
+         if (isCamera) {
+             ProcessList.setCameraTop(1);
+-            if (curCachePercent != 0) {
++            if (curCachePercent != this.mCachePercentCamera) {
+                 SystemProperties.set(PROP_CACHE_PERCENT, Integer.toString(this.mCachePercentCamera));
+                 ProcessList.updateLmkProps();
+             }
+@@ -871,7 +871,8 @@
+             ProcessList.setCameraTop(0);
+         }
+ 
+-        if (curCachePercent == this.mCachePercentCamera) {
++        if (curCachePercent == this.mCachePercentCamera
++                && curCachePercent != this.mCachePercentDefault) {
+             SystemProperties.set(PROP_CACHE_PERCENT, Integer.toString(this.mCachePercentDefault));
+             ProcessList.updateLmkProps();
+         }

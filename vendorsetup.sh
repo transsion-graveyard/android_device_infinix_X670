@@ -14,7 +14,10 @@ _x670_apply_patches() {
     for repo_dir in "$patches_dir"/*/; do
         [ -d "$repo_dir" ] || continue
         repo_name="$(basename "$repo_dir")"
-        target_repo="${rom_root}/${repo_name//_//}"
+        case "$repo_name" in
+            axion_sdk) target_repo="${rom_root}/axion_sdk" ;;
+            *) target_repo="${rom_root}/${repo_name//_//}" ;;
+        esac
 
         if [ ! -d "$target_repo" ]; then
             echo "[X670] skip repo (not found): ${target_repo}"

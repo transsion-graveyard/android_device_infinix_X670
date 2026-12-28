@@ -44,6 +44,9 @@ on fs
     write /proc/sys/vm/swappiness 60
     write /sys/kernel/mm/swap/vma_ra_enabled false
     swapon_all /vendor/etc/fstab.mt6781
+    # Dirty writeback limits
+    write /proc/sys/vm/dirty_background_bytes 67108864
+    write /proc/sys/vm/dirty_bytes 268435456
 
 on post-fs-data
     # PowerHAL boost node permissions

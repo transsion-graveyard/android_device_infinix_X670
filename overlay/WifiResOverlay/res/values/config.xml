@@ -12,6 +12,9 @@
     <!-- Indicates that connected MAC randomization is supported on this device. -->
     <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
 
+    <!-- Suspend optimization. -->
+    <bool name="config_wifiSuspendOptimizationsEnabled" translatable="false">false</bool>
+
     <!-- Boolean indicating whether 802.11r Fast BSS Transition is enabled on this platform. -->
     <bool name="config_wifi_fast_bss_transition_enabled">true</bool>
 

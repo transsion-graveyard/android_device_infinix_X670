@@ -21,12 +21,12 @@ media.stagefright.thumbnail.prefer_hw_codecs=true
 dalvik.vm.usap_pool_enabled=true
 dalvik.vm.boot-dex2oat-threads=8
 dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
-dalvik.vm.dex2oat-threads=6
-dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.dex2oat-threads=8
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6,7
 dalvik.vm.image-dex2oat-threads=8
 dalvik.vm.image-dex2oat-cpu-set=0,1,2,3,4,5,6,7
 pm.dexopt.first-boot=speed
-pm.dexopt.install=speed
+pm.dexopt.install=speed-profile
 
 # Charger
 ro.charger.enable_suspend=true

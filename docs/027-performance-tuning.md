@@ -334,3 +334,17 @@ pairing/A2DP/SCO Bluetooth, volume earpiece panggilan, dan tes `kpoc_charger`.
   - `configs/props/system.prop`: naikkan `dalvik.vm.{boot,image}-dex2oat-threads=8` dan `dalvik.vm.{boot,image}-dex2oat-cpu-set=0,1,2,3,4,5,6,7` (runtime `dalvik.vm.dex2oat-*` tetap `6` / `0..5`).
   - `rootdir/etc/init/hw/init.mt6781.power.rc`: tambah boost sementara `policy0/scaling_min_freq 2000000` dan `policy6/scaling_min_freq 2050000` di `on early-init`, `clkgate_enable 0` di `on init`, lalu reset `scaling_min_freq 0` di `on charger` dan `on property:sys.boot_completed=1` (`clkgate_enable 1` sudah ada di `sys.boot_completed=1`).
 - **Belum diuji:** waktu first boot nyata pasca-format `/data` dengan build baru yang memuat perubahan ini.
+
+## Update 2026-12-31 — Install Dexopt (`pm.dexopt.install=speed-profile` + 8 core)
+- **Gejala:** install `com.google.android.youtube` (APK `217 MB` + `base.dm`) memakan **~68,5 detik** antara `PackageManager: No required verifiers` (`15:49:07.053`) dan `installation completed` (`15:50:15.528`), menghasilkan `base.odex` `217 MB` + `base.vdex` `71 MB` (`reason=install-dm`, `status=speed`).
+- **Akar masalah:** `pm.dexopt.install=speed` memicu full AOT saat install dan `dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5` mengunci `dex2oat` hanya di 6 core LITTLE (`policy0`). Di perangkat, `dalvik.vm.dex2oat-threads` juga teramati `8` (berebut 6 core).
+- **Benchmark live (`cmd package compile -f -m <filter> com.google.android.youtube`):**
+  | Filter | `cpu-set` | `threads` | Waktu | `base.odex` | `base.art` | `base.vdex` |
+  |---|---|---|---:|---:|---:|---:|
+  | `speed` (baseline install logcat) | `0..5` | `8` | ~68,5 s | 217 MB | — | 71 MB |
+  | `speed` | `0..7` | `8` | 36,68 s | 217 MB | — | 71 MB |
+  | `speed-profile` | `0..5` | `8` | 14,17 s | 26 MB | 4,2 MB | 71 MB |
+  | `speed-profile` | `0..7` | `8` | **7,55 s** | 26 MB | 4,2 MB | 71 MB |
+  | `verify` | `0..5` | `8` | 2,08 s | 545 KB | — | 71 MB |
+- **Perubahan:** `configs/props/system.prop` mengubah `pm.dexopt.install=speed-profile`, `dalvik.vm.dex2oat-threads=8`, dan `dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6,7`. `pm.dexopt.first-boot=speed` tetap dipertahankan.
+- **Status:** diuji live lewat `resetprop` (`speed-profile` + `0..7` memangkas compile YouTube **~68,5 s → 7,55 s**, hemat ~187 MB OAT); menunggu rebuild/flash `system.img` agar persisten.

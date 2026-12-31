@@ -72,6 +72,7 @@ Source: [GSMArena](https://www.gsmarena.com/infinix_note_12_g96-11526.php)
 | 030 | Offline charger (`kpoc_charger`) C11 di `vendor/TranssionParts` | Live verified (`logo_b` 61-slot, DRM, Power ON/OFF & long-press) | [030-kpoc-charger.md](030-kpoc-charger.md) |
 | 031 | PowerOffAlarm (`rtc`) & `PowerOffAlarmBridge` untuk Google Clock | Live verified (`SET`/`UPDATE`/`CANCEL`, `bootreason=rtc`, alarm berbunyi) | [031-poweroff-alarm.md](031-poweroff-alarm.md) |
 | 032 | `lmkd`, MGLRU, Droidspaces dan Docker | Resolved di kernel `#144` (Classic LRU + BPF netns bypass); `kaliw` `4.1 GB` & Juice Shop (`65532`) HTTP 200 | [032-lmkd-dirty-writeback.md](032-lmkd-dirty-writeback.md) |
+| 033 | Play Store (`ro.opengles.version` & dEQP) dan investigasi Play Integrity | App muncul kembali (user verified); cek ADB pasca-flash pending; Integrity tetap `BASIC` | [033-play-store-opengles-and-integrity.md](033-play-store-opengles-and-integrity.md) |
 
 ## Copyright
 

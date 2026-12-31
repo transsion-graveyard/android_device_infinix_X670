@@ -15,10 +15,11 @@
 
 | Pemeriksaan | Before | After |
 |---|---|---|
-| `getprop ro.opengles.version` | *(kosong; tidak ada di `build.prop`)* | `196610` (terverifikasi via `resetprop`; verifikasi pasca-flash via ADB **pending** — perangkat tidak terhubung saat cek terakhir) |
+| `getprop ro.opengles.version` | *(kosong; tidak ada di `build.prop`)* | `196610` (terverifikasi live pasca-flash `slot=_b`, `Enforcing`, `boot_completed=1`) |
 | `pm list features \| grep reqGlEsVersion` | `feature:reqGlEsVersion=0x0` | `feature:reqGlEsVersion=0x30002` |
-| `/vendor/etc/permissions/*deqp*` | tidak ada | `android.software.{opengles,vulkan}.deqp.level.xml` ditambahkan di `device.mk` (verifikasi live pasca-flash **pending**) |
-| Play Store (`org.mozilla.firefox`, `com.mobile.legends`) | `This app isn't compatible with your device anymore` / `This app is available only for your other devices` | **Dilaporkan muncul kembali di Play Store oleh pengguna** setelah perubahan diterapkan |
+| `/vendor/etc/permissions/*deqp*` | tidak ada | `android.software.opengles.deqp.level.xml` (`920 B`, feature `132383489`) & `android.software.vulkan.deqp.level.xml` (`915 B`, feature `132383489`) |
+| Crash buffer & AVC (`keymaster`/`keystore`/`mobicore`/`gatekeeper`) | — | Crash buffer kosong, 0 AVC denial |
+| Play Store (`org.mozilla.firefox`, `com.mobile.legends`) | `This app isn't compatible with your device anymore` / `This app is available only for your other devices` | **Muncul kembali di Play Store** (user verified) |
 
 Referensi yang dibandingkan:
 - Stock dump X670 (`vendor/build.prop:118`, `system/system/build.prop:78`): `ro.opengles.version=196610` + XML `opengles`/`vulkan` dEQP.

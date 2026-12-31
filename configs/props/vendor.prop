@@ -71,6 +71,15 @@ persist.vendor.mtk_wfc_support=1
 persist.vendor.mtk.volte.enable=1
 persist.vendor.mtk_ct_volte_support=3
 
+# Media / Codec2
+media.c2.dmabuf.padding=3072
+
+# NNAPI
+ro.vendor.mtk_nn_support=1
+ro.vendor.mtk_nn_baseline_support=1
+ro.vendor.mtk_nn.option=D,E,F,Z
+ro.vendor.mtk_nn_quant_preferred=1
+
 # PowerHAL
 vendor.powerhal.interaction.offset=0
 vendor.powerhal.interaction.min=100
@@ -102,8 +111,12 @@ ro.vendor.mtk.sensor.support=yes
 ro.crypto.volume.filenames_mode=aes-256-cts
 ro.frp.pst=/dev/block/by-name/frp
 
-# TEE / Gatekeeper
+# TEE / DRM / Gatekeeper
 ro.hardware.gatekeeper=trustonic
+ro.vendor.mtk_trustonic_tee_support=1
+ro.vendor.mtk_tee_gp_support=1
+ro.vendor.mtk_svp_on_mtee_support=1
+ro.vendor.mtk_sec_video_path_support=1
 
 # Wi-Fi
 ro.vendor.wlan.gen=gen4m

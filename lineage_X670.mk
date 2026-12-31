@@ -6,19 +6,20 @@
 
 PRODUCT_DEVICE := X670
 PRODUCT_NAME := lineage_$(PRODUCT_DEVICE)
-PRODUCT_MANUFACTURER := Infinix
+PRODUCT_MANUFACTURER := INFINIX
 PRODUCT_BRAND := Infinix
 PRODUCT_MODEL := $(PRODUCT_BRAND) $(PRODUCT_DEVICE)
 
-PRODUCT_SYSTEM_NAME := $(PRODUCT_DEVICE)
+PRODUCT_SYSTEM_NAME := X670-GL
 
 DEVICE_VENDOR := infinix
 
 PRODUCT_GMS_CLIENTID_BASE := android-transsion
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="sys_tssi_64_infinix-user 13 TP1A.220624.014 548390 release-key" \
+    BuildDesc="sys_tssi_64_infinix-user 13 TP1A.220624.014 548390 release-keys" \
     BuildFingerprint=Infinix/X670-GL/Infinix-X670:13/TP1A.220624.014/240224V556:user/release-keys \
+    DeviceName=Infinix-X670 \
     DeviceProduct=$(PRODUCT_SYSTEM_NAME)
 
 # AxionOS

@@ -348,3 +348,26 @@ pairing/A2DP/SCO Bluetooth, volume earpiece panggilan, dan tes `kpoc_charger`.
   | `verify` | `0..5` | `8` | 2,08 s | 545 KB | — | 71 MB |
 - **Perubahan:** `configs/props/system.prop` mengubah `pm.dexopt.install=speed-profile`, `dalvik.vm.dex2oat-threads=8`, dan `dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5,6,7`. `pm.dexopt.first-boot=speed` tetap dipertahankan.
 - **Status:** diuji live lewat `resetprop` (`speed-profile` + `0..7` memangkas compile YouTube **~68,5 s → 7,55 s**, hemat ~187 MB OAT); menunggu rebuild/flash `system.img` agar persisten.
+
+## Update 2027-01-02 — Dynamic DRAM DVFSRC Governor (`dram_governor`)
+- **Gejala:** benchmark DevCheck (`flar2.devcheck`) hanya **+6–7%** di atas median Infinix NOTE 12 (`1.337`) meski CPU (`2000/2050 MHz`) dan GPU (`1004 MHz`, OPP 0) sudah mencapai clock maksimum tanpa throttle `scaling_max_freq`.
+- **Akar masalah:**
+  - Selama beban CPU/campuran (`487–724%`), DVFSRC hanya di `819–1534 MHz` (`Vcore 650 mV`) dan `dram_ctrl/ddr` tetap `-1`.
+  - In-kernel `/proc/cm_mgr/dbg_cm_mgr` tidak aktif (`diff/cnt/max/avg = 0/0/0/0`, `cm_mgr_loop_count = 0`, bahkan dengan `cm_mgr_loading_enable=1` & `cm_mgr_perf_force_enable=1`).
+  - `DRAMBoost` di `configs/power/powerhint.json` sebelumnya hanya di `LAUNCH` (3s) dan `INTERACTION` (1s), dan `EXPENSIVE_RENDERING`/`GAME_LOADING`/`FIXED_PERFORMANCE` tidak dikirim oleh aplikasi/benchmark biasa.
+  - Selain itu, saat `LAUNCH`/`INTERACTION` berakhir, `libperfmgr` menulis `-1` ke `/proc/perfmgr/boost_ctrl/dram_ctrl/ddr` sehingga governor yang hanya menulis `"0"` saat transisi akan kehilangan boost (terbukti di Run G vs Run H dengan `REASSERT`).
+- **A/B Benchmark DevCheck (vs median stock `1.337`):**
+  | Run | Konfigurasi | Overall | CPU | MEMORY | DISK | GPU | Idle DDR / Vcore |
+  |---|---|---:|---:|---:|---:|---:|---|
+  | B | `dvfsrc_force_vcore_dvfs_opp=0` (pin) | 1.531 (+14,5%) | 2.234 | 1.461 | 4.238 | 398 | 4266 MHz / 800 mV |
+  | C | `powerhint.json` (`DRAMBoost` +3 hint) | 1.432 (+7,1%) | 2.154 | 1.279 | 4.013 | 380 | 819 MHz / 650 mV |
+  | D | `cpuset` `system-background`/`restricted` = `0-3` | 1.410 (+5,5%) | 2.127 | 1.260 | 3.933 | 375 | 819 MHz / 650 mV |
+  | E | `sda/queue/scheduler` = `none` | 1.438 (+7,6%) | 2.176 | 1.299 | 3.976 | 381 | 819 MHz / 650 mV |
+  | F | `dram_governor` v1 (`200 ms`, `cpu>=25%`, `hold=1500 ms`) | 1.494 (+11,7%) | 2.219 | 1.405 | 4.022 | 398 | 819 MHz / 650 mV |
+  | G | `dram_governor` v2 (`100 ms`, `cpu>=12%`, `hold=2500 ms`, tanpa reassert) | 1.459 (+9,1%) | 2.171 | 1.301 | 4.053 | 396 | 819 MHz / 650 mV |
+  | **H** | **`dram_governor` v3 (`200 ms`, `cpu>=12%`, `gpu>=20%`, `hold=2000 ms`, + `REASSERT`)** | **1.541 (+15,3%)** | **2.277** | **1.494** | **4.240** | **391** | **819 MHz / 650 mV** |
+- **Implementasi permanen:**
+  - `configs/power/powerhint.json`: tambah `DRAMBoost` (`"0"`, `Duration: 0`) di `FIXED_PERFORMANCE`, `EXPENSIVE_RENDERING`, dan `GAME_LOADING`.
+  - `vendor/TranssionParts/dram_governor/` (`Android.bp`, `dram_governor.c`, `dram_governor.rc`): C11 murni (hanya link `libc`), dijalankan sebagai `user system` / `group system` saat `sys.boot_completed=1`, membaca `/sys/module/ged/parameters/gpu_loading` (`0644 sysfs_ged`), `/proc/stat`, `/proc/diskstats`, `/sys/class/leds/lcd-backlight/brightness`, serta menulis & me-reassert `/proc/perfmgr/boost_ctrl/dram_ctrl/ddr`.
+  - `vendor/TranssionParts/sepolicy/vendor/dram_governor.te` + `file_contexts`, dan `device.mk` (`dram_governor`).
+- **Status:** ter-flash di `vendor.img` dan terverifikasi live (`boot_completed=1`, `Enforcing`, `vendor.dram_governor` `running` PID `3064`, `user system`, domain `u:r:dram_governor:s0`, binary `14.456 B`, hash `/vendor/etc/powerhint.json` `f1d17bd3…` cocok, **0 AVC denial**, crash buffer kosong). Skor DevCheck pasca-flash: **`1.529` (`+14,4%` vs median stock `1.337`)** — CPU `2.257`, MEMORY `1.471`, DISK `4.213`, GPU `391`; saat idle kembali `DDR 819 MHz / Vcore 650 mV / dram_ctrl=-1`. Uji deep sleep/discharge semalaman `pending`.

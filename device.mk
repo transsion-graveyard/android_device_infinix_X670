@@ -274,7 +274,8 @@ PRODUCT_PACKAGES += \
     MtkBandLock \
     PowerOffAlarmBridge \
     TranssionCamera \
-    x670_dmf_disable
+    x670_dmf_disable \
+    dram_governor
 
 # Init scripts
 PRODUCT_PACKAGES += \

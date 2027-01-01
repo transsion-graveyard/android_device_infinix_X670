@@ -69,7 +69,7 @@ android_device_infinix_X670/
 | `device/common/kernel-headers` | `TARGET_KERNEL_SOURCE` (header stub terpisah) |
 | `device/mediatek/sepolicy_vndr` | SELinux vendor MediaTek (`sixteen-qpr2`) |
 | `vendor/mediatek/ims` | `ims.mk`, `mtk-ims`, `persist.dbg.*` (`sixteen-qpr2`) |
-| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/`, `shims/`, plus APK `TranssionCamera/` (LFS) |
+| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `dram_governor/`, `MtkBandLock/`, `shims/`, plus APK `TranssionCamera/` (LFS) |
 | `hardware/mediatek` | AIDL HAL MediaTek & `libaedv` (`sixteen`) |
 | `vendor/infinix/X670` | Hasil generasi `extract-files.py` (jangan edit manual) |
 

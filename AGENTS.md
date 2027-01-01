@@ -69,7 +69,7 @@ android_device_infinix_X670/
 | `device/common/kernel-headers` | `TARGET_KERNEL_SOURCE` (header stub terpisah) |
 | `device/mediatek/sepolicy_vndr` | SELinux vendor MediaTek (`sixteen-qpr2`) |
 | `vendor/mediatek/ims` | `ims.mk`, `mtk-ims`, `persist.dbg.*` (`sixteen-qpr2`) |
-| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/`, `shims/` |
+| `vendor/TranssionParts` | Modul bersama zero-new-lib: `aidl/usb/`, `dmf_disable/`, `MtkBandLock/`, `shims/`, plus APK `TranssionCamera/` (LFS) |
 | `hardware/mediatek` | AIDL HAL MediaTek & `libaedv` (`sixteen`) |
 | `vendor/infinix/X670` | Hasil generasi `extract-files.py` (jangan edit manual) |
 
@@ -133,7 +133,7 @@ android_device_infinix_X670/
 
 ### Camera
 - **HAL (`docs/021`):** `camerahalserver` + `libmtkcam_streaminfo_plugin-p1stt.so` (fix `Lost p1 done` / `WAIT_IRQ`) + `libaaa_ltm{,x}.so` + `libmtkperf_client_vendor` + tuning libs + stub `mtkpower@1.2` + `trancamserver@1.0` + `atms@1.0`/`bgservice@1.1`/`isphal@1.0`/`postproc@1.0` + `replace_needed("libutils.so", "libutils-v32.so")` di `camerahalserver` dan 4 lib `mtkcam`.
-- **Stock `TranssionCamera`:** wajib di `/system_ext/app/TranssionCamera/` (bukan `/data/app/` karena filtering `public.libraries.txt` di `libnativeloader`) beserta lib `/system_ext/lib64/`, model AI `/vendor/data/camera/model/`, dan `configs/permissions/default-permissions-transsion-camera.xml` (`80f173f`). `vendor.trancamserver` berjalan di domain `hal_trancamserver_default` (`ff08c6a`, cold launch `10s` timeout → `~174–447 ms`).
+- **Stock `TranssionCamera`:** APK modul `TranssionCamera` di `vendor/TranssionParts/TranssionCamera/` (LFS); wajib terpasang di `/system_ext/app/TranssionCamera/` (bukan `/data/app/` karena filtering `public.libraries.txt` di `libnativeloader`) beserta lib `/system_ext/lib64/`, model AI `/vendor/data/camera/model/`, dan `configs/permissions/default-permissions-transsion-camera.xml` (`80f173f`). `vendor.trancamserver` berjalan di domain `hal_trancamserver_default` (`ff08c6a`, cold launch `10s` timeout → `~174–447 ms`).
 - **Camera2API RAW:** 2 lib yang di-pin di `proprietary-files.txt` (`libmtkcam_hwutils.so`, `libmtkcam_metastore.so`).
 
 ### Telephony / RIL / IMS

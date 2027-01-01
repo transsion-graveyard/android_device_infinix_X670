@@ -273,6 +273,7 @@ PRODUCT_PACKAGES += \
     mtk_atci_daemon \
     MtkBandLock \
     PowerOffAlarmBridge \
+    TranssionCamera \
     x670_dmf_disable
 
 # Init scripts

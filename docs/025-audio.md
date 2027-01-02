@@ -56,3 +56,20 @@ dan A2DP provider terdaftar.
   - Live bind-mount `libtinyxml2-v34.so` → `/vendor/lib64/libtinyxml2.so` langsung menghentikan crash loop (`sys.boot_completed=1`, `bootanim=stopped`, `vendor.audio-hal`/`audioserver`/`system_server` stabil, `AudioFlinger` `Hardware status: 0`).
   - Regenerasi `extract-files.py` terhadap dump stock `Infinix-Note-12-X670-13-11` sukses (`exit 0`), `vendor/infinix/X670/Android.bp` memakai `libtinyxml2-v34` di kedua modul dan `DT_NEEDED` cocok.
   - Perlu rebuild & flash `vendor.img` agar permanen tanpa bind-mount.
+
+## DTS Audio (`libdtsdsec.so`) & AOSP `libaudiopreprocessing.so`
+- **Gejala:** Volume maksimal (`15/15`, `DEVICE_CATEGORY_SPEAKER` = `0 dB`, `PlaybackVolDigi param_id=0` = `0 dB`, `PlaybackVolAna speaker_pga=10`) terasa kurang kencang dibanding stock. `AudioFlinger` menampilkan `0 Effect Chains` walaupun `libdtsaudio.so` dan `/vendor/etc/dts/` sudah terpasang.
+- **Akar masalah:**
+  1. Pipeline Aurisys aktif memakai `/vendor/etc/aurisys_config_fs.xml` (`fsm_audio` / `libfsmaudio.so`, bukan `mtk_bessound`), jadi `persist.vendor.audiohal.besloudness_state=1` tidak berefek pada playback speaker.
+  2. `vendor/etc/audio_effects.xml` stock merujuk `libaudiopreprocessing_mtk.so` (tidak tersedia di build AOSP/Lineage) dan tidak mengaktifkan `<postprocess>` untuk `dtsaudio`.
+  3. `vendor/lib64/libdtsdsec.so` belum ada di `proprietary-files.txt` sehingga `libdtsaudio.so` gagal `dlopen` (`DtsAudioLib_Create: Invalid License`).
+  4. `ro.tran_dts.support=1` dan `ro.vendor.tran_dts.support=1` belum disetel, serta `/data/vendor/audio/dts` belum diberi label SELinux untuk `hal_audio_default` (`avc: denied { write }`).
+- **Perbaikan (selaras `vlxlxlv/android_device_infinix_X6739`):**
+  - Tambahkan `vendor/lib64/libdtsdsec.so` di `proprietary-files.txt`, hapus `vendor/etc/audio_effects.xml` dari `proprietary-files.txt`, lalu regenerate `vendor/infinix/X670`.
+  - Override `$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml` via `configs/audio/audio_effects.xml` (`libaudiopreprocessing.so` + 3 UUID AOSP: `agc` `aa8130e0-...`, `aec` `bb392ec0-...`, `ns` `c06c8400-...`, dan `<postprocess><stream type="music"><apply effect="dtsaudio"/></stream></postprocess>`).
+  - Tambahkan `ro.tran_dts.support=1` (`configs/props/system.prop`), `ro.vendor.tran_dts.support=1` (`configs/props/vendor.prop`), serta `audio_vendor_data_file` + izin `hal_audio_default` di `sepolicy/vendor/`.
+- **Before vs After (uji live `tmpfs` `overlayfs` + bind mount, `Enforcing`):**
+  - **Before:** `0 Effect Chains`, 4 error `EffectsFactoryConfigLoader` (`libaudiopreprocessing_mtk.so`), `E dtssettings: Failed to dlopen libdtsdsec.so`, `E dtsaudio: DtsAudioLib_Create: Invalid License`, `addOutputSessionEffects(): failed to create Fx dtsaudio on session 69601`.
+  - **After (pasca-flash, `Enforcing`, tanpa bind mount/`overlayfs`):** `boot_completed=1`, `Hardware status: 0`, `ro.tran_dts.support=1`, `ro.vendor.tran_dts.support=1`, `libdtsdsec.so` (`197832` byte, `vendor_file`), `/vendor/etc/audio_effects.xml` (`2653` byte, `vendor_configs_file`), `/data/vendor/audio/dts/` dan `dts_audio_settings` (`1604` byte) + 6 file `current_*` otomatis terbuat dengan label `u:object_r:audio_vendor_data_file:s0`; `0` error `EffectsFactoryConfigLoader`/`dtsaudio`/`dtssettings`/`libdtsdsec`; `0` denial `/data/vendor/audio/dts` (hanya 1 denial lama non-blocking `hal_audio_default` `read` `sysfs_net:dir`).
+  - **Uji live sebelumnya (`overlayfs`+bind mount):** `1 Effect Chains` (`DTS Audio` / `Xperi Corp`, `UUID 146edfc0-7ed2-11e4-80eb-0002a5d5c51b`, `State 003`, `Enabled y`, `Status Engine: 000`), `D dtsaudio: eagle pipeline proc call 1000 ... ret 0`; suara lebih kencang (user-confirmed).
+  - **Catatan `DtsAudio.apk`:** APK stock `com.transsion.dtsaudio` sempat diuji install & launch, gagal cek lisensi IPC (`TRANSACTION_ERROR`, NPE reflection) karena service framework Transsion tidak ada di AOSP/LineageOS, sehingga sudah di-uninstall. `DTS Audio` berjalan langsung lewat `audio_effects.xml` `<postprocess>` tanpa APK tersebut.

@@ -47,10 +47,10 @@
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_SPEAKER_VOLUME_CURVE">
-    <!-- Speaker Media Volume Curve tuned for X670 (audible at low volume) -->
-        <point>1,-3800</point>
-        <point>20,-2200</point>
-        <point>60,-800</point>
+    <!-- Default is Speaker Media Volume Curve -->
+        <point>1,-5800</point>
+        <point>20,-4000</point>
+        <point>60,-1700</point>
         <point>100,0</point>
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_SPEAKER_SYSTEM_VOLUME_CURVE">

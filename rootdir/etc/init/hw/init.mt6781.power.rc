@@ -10,7 +10,7 @@ on init
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground/boost/cpus 0-7
     write /dev/cpuset/background/cpus 0-5
-    write /dev/cpuset/system-background/cpus 0-7
+    write /dev/cpuset/system-background/cpus 0-3
     write /dev/cpuset/top-app/cpus 0-7
 
 on late-init
@@ -107,12 +107,13 @@ on property:sys.boot_completed=1
     write /proc/sys/kernel/sched_latency_ns 4000000
     write /proc/sys/kernel/sched_min_granularity_ns 500000
     write /proc/sys/kernel/sched_migration_cost_ns 200000
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 20000
-    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 20000
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/down_rate_limit_us 15000
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/up_rate_limit_us 1000
+    write /sys/devices/system/cpu/cpufreq/policy6/schedutil/down_rate_limit_us 15000
     write /sys/kernel/ged/hal/dvfs_margin_value 130
     write /sys/kernel/ged/hal/timer_base_dvfs_margin 50
+    write /sys/kernel/ged/hal/loading_base_dvfs_step 4
     # Min GPU OPP 56 (300 MHz)
     write /sys/kernel/ged/hal/custom_boost_gpu_freq 56
 
@@ -134,9 +135,9 @@ on property:sys.boot_completed=1
     # Touch boost
     write /proc/perfmgr/tchbst/user/usrtch "enable 1"
     write /proc/perfmgr/tchbst/user/usrtch "eas_boost 50"
-    write /proc/perfmgr/tchbst/user/usrtch "touch_opp 0"
-    write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 0 0"
-    write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 1 0"
+    write /proc/perfmgr/tchbst/user/usrtch "touch_opp 9"
+    write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 0 9"
+    write /proc/perfmgr/tchbst/user/usrtch "cluster_opp 1 10"
     write /proc/perfmgr/tchbst/user/usrtch "duration 100000000"
     write /proc/perfmgr/tchbst/user/usrtch "active_time 100000"
     write /proc/perfmgr/tchbst/user/usrtch "time_to_last_touch 5000"

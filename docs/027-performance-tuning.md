@@ -371,3 +371,30 @@ pairing/A2DP/SCO Bluetooth, volume earpiece panggilan, dan tes `kpoc_charger`.
   - `vendor/TranssionParts/dram_governor/` (`Android.bp`, `dram_governor.c`, `dram_governor.rc`): C11 murni (hanya link `libc`), dijalankan sebagai `user system` / `group system` saat `sys.boot_completed=1`, membaca `/sys/module/ged/parameters/gpu_loading` (`0644 sysfs_ged`), `/proc/stat`, `/proc/diskstats`, `/sys/class/leds/lcd-backlight/brightness`, serta menulis & me-reassert `/proc/perfmgr/boost_ctrl/dram_ctrl/ddr`.
   - `vendor/TranssionParts/sepolicy/vendor/dram_governor.te` + `file_contexts`, dan `device.mk` (`dram_governor`).
 - **Status:** ter-flash di `vendor.img` dan terverifikasi live (`boot_completed=1`, `Enforcing`, `vendor.dram_governor` `running` PID `3064`, `user system`, domain `u:r:dram_governor:s0`, binary `14.456 B`, hash `/vendor/etc/powerhint.json` `f1d17bd3…` cocok, **0 AVC denial**, crash buffer kosong). Skor DevCheck pasca-flash: **`1.529` (`+14,4%` vs median stock `1.337`)** — CPU `2.257`, MEMORY `1.471`, DISK `4.213`, GPU `391`; saat idle kembali `DDR 819 MHz / Vcore 650 mV / dram_ctrl=-1`. Uji deep sleep/discharge semalaman `pending`.
+
+## Update 2027-01-02 — Thermal & Gaming Tuning (`powerhint.json`, `init.mt6781.power.rc`, 3-tier `dram_governor`, DT2W `ResetOnInit`)
+- **Gejala:** perangkat cepat panas saat memutar video dan bermain game ringan (`mtktscpu 50–61 °C`, `mtktsAP 44.6 °C`, `mtktswmt 48.0 °C`, `mtktspmic 46.4 °C`, `battery 39.0 °C`), dan kedua cluster CPU menghabiskan ~28–31% total uptime (60.7% / 62.6% selama match) terkunci di `2.00 / 2.05 GHz`. Selain itu DT2W mati setelah restart `vendor.power-hal-aidl` karena `DoubleTapToWake` memakai `"ResetOnInit": true, "DefaultIndex": 0` (`"cc2"` = OFF).
+- **Akar masalah:**
+  - `powerhint.json`: `INTERACTION` (`1000 ms`) & `LAUNCH` (`3000 ms`) mengunci `GPUMinFreqOPP=0` (`1004 MHz / 1.35 W`), `PerfservCpuFreq` (`1.80/1.923` & `2.00/2.05 GHz`, menyebabkan `PPM_POLICY_USER_LIMIT` priority 64 menimpa `PPM_POLICY_THERMAL` priority 1), dan `DRAMBoost=0`. Sebagai pembanding referensi GitHub (`mt6781-devs/android_device_xiaomi_fleur`, `realme-mt6781-dev/android_device_realme_spaced`), keduanya tidak mengunci `GPUMinFreqOPP=0` ataupun `PerfservCpuFreq` pada `INTERACTION` (`58 ms` / `120 ms`).
+  - `dram_governor.c` lama bersifat biner dengan `CPU_THRESH_PCT=12%`, sehingga mengunci `dram_ctrl/ddr=0` (`4266 MHz @ 800 mV`) hampir terus-menerus selama video/game.
+  - `init.mt6781.power.rc`: `system-background` masih `0-7`, `schedutil` `500/20000`, `loading_base_dvfs_step` belum diset (`0`), dan `usrtch` memaksa `touch_opp 0` / `cluster_opp 0/1 0`.
+- **Eksperimen otomatis (full `2.00/2.05 GHz` unlocked, beban stabil 30 s):**
+  | Config | Score | CPU Avg | CPU Peak | Δ Skin/AP | PMIC Peak |
+  |---|---:|---:|---:|---:|---:|
+  | A: baseline (`dram_gov` lama, `500/20000`, GED `step=0`) | `953` | `64.7 °C` | `68.6 °C` | `+2.5 °C` | `49.4 °C` |
+  | G2: `ddr=0` + `schedutil 1000/15000` + GED `step=4` | **`978`** | `63.1 °C` | `67.0 °C` | `+2.1 °C` | **`47.6 °C`** |
+  | G1: `ddr=1` (`3094 MHz @ 700 mV`) + `schedutil 1000/15000` + GED `step=4` | `921` | **`62.2 °C`** | **`65.1 °C`** | `+2.1 °C` | **`47.6 °C`** |
+- **Hasil match nyata (before vs after):**
+  | Sensor | Match 1 (Baseline) | Match 3 (Full + 3-tier `dram_gov` v2) | Selisih |
+  |---|---:|---:|---:|
+  | `mtktsAP` (skin/PCB) | `44.6 °C` | **`42.1 °C`** | **`-2.5 °C`** |
+  | `mtktsbtsmdpa` | `44.5 °C` | **`42.0 °C`** | **`-2.5 °C`** |
+  | `mtktswmt` | `48.0 °C` | **`43.0 °C`** | **`-5.0 °C`** |
+  | `mtktspmic` | `46.4 °C` | **`44.0 °C`** | **`-2.4 °C`** |
+  | `mtktscpu` | `49.7–50.8 °C` | **`47.4 °C`** | **`-2.3 s/d -3.4 °C`** |
+  | `battery` | `39.0 °C` | **`38.0 °C`** | **`-1.0 °C`** |
+- **Perubahan persisten:**
+  - `configs/power/powerhint.json`: `INTERACTION` `120 ms` (`1275000`/`1169000`, tanpa `GPUMinFreqOPP`/`DRAMBoost`/`PerfservCpuFreq`), `LAUNCH` `1500 ms` (tanpa `GPUMinFreqOPP`/`PerfservCpuFreq`), `EXPENSIVE_RENDERING` tanpa `DRAMBoost` (`GPUMinFreqOPP=30` tetap), dan `DoubleTapToWake` `"ResetOnInit": false`.
+  - `rootdir/etc/init/hw/init.mt6781.power.rc`: `system-background/cpus 0-3`, `schedutil` `1000/15000`, `loading_base_dvfs_step 4`, `usrtch` `touch_opp 9` / `cluster_opp 0 9` / `cluster_opp 1 10`. `clctm` dan `tzcpu` tetap stock (uji H3 `clctm 65/55` + `tzcpu 58/50` tidak mengungguli Match 3 pada match nyata).
+  - `vendor/TranssionParts/dram_governor/dram_governor.c`: 3-tier dinamis (`POLL_ON_MS=300`, `HOLD_MS=2000`; Tier 1 `ddr=1` `3094 MHz @ 700 mV` saat `CPU>=25%`/`GPU>=30%`/`IO>=256 sec`/`IOPS>=32`; Tier 2 `ddr=0` `4266 MHz @ 800 mV` saat `CPU>=45%`/`GPU>=60%`/`IO>=2048 sec`/`IOPS>=128`).
+- **Status:** terverifikasi live via bind mount (`dram_governor` dari `/tmp` `5e11f3ac…`, `u:r:dram_governor:s0`, 3 tier terverifikasi; `powerhint.json` tervalidasi JSON; DT2W terverifikasi `fts_gesture_suspend:Enter into gesture(suspend) successfully`). Rebuild/flash `vendor.img` `pending`.
